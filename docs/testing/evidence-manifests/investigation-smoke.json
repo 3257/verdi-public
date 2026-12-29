@@ -1,0 +1,16 @@
+{
+  "scenario": "investigation-smoke",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "investigation.run",
+    "investigation.saved",
+    "delta.parsed",
+    "review.reading.assert",
+    "overlap.assert",
+    "pr.reviews.assert",
+    "investigation.smoke.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

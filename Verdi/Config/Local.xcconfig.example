@@ -1,0 +1,10 @@
+// Copy to Local.xcconfig (gitignored) and set your own values.
+//
+// To sign with your own team, set all three. Verdi.xcconfig turns signing off, and a team
+// alone does not turn it on.
+// DEVELOPMENT_TEAM = ABCDE12345
+// CODE_SIGNING_ALLOWED = YES
+// CODE_SIGNING_REQUIRED = YES
+//
+// PRODUCT_BUNDLE_IDENTIFIER = com.verdi.app
+// SENTRY_DSN = https:/$()/examplePublicKey@o0.ingest.sentry.io/0

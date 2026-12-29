@@ -1,0 +1,10 @@
+{
+  "scenario": "main-smoke",
+  "required_ops": [
+    "scenario.start",
+    "notification.fixture.reused",
+    "screenshot",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

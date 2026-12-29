@@ -1,0 +1,15 @@
+{
+  "scenario": "provider-smoke",
+  "required_ops": [
+    "scenario.start",
+    "provider.start",
+    "provider.toolCall",
+    "provider.usage",
+    "review.output",
+    "readiness.check",
+    "delta.compute",
+    "provider.smoke.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

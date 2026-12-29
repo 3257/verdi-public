@@ -1,0 +1,15 @@
+{
+  "scenario": "finding-editing",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "finding.parsed",
+    "finding.feedback.assert",
+    "finding.reopen.assert",
+    "gh.postInlineComment",
+    "finding.post.captured",
+    "finding.editing.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

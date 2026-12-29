@@ -1,0 +1,12 @@
+// Shared build settings for the Verdi app target.
+// Personal overrides (your team, a different bundle id) go in Local.xcconfig next to this file;
+// it is gitignored and included when present. Copy Local.xcconfig.example to start.
+DEVELOPMENT_TEAM = ""
+PRODUCT_BUNDLE_IDENTIFIER = com.verdi.app
+CODE_SIGN_IDENTITY = "-"
+CODE_SIGN_STYLE = Manual
+CODE_SIGNING_REQUIRED = NO
+CODE_SIGNING_ALLOWED = NO
+SENTRY_DSN =
+
+#include? "Local.xcconfig"

@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "arch": "arm64",
+    "machine": "local-mac",
+    "osBuild": "25E253",
+    "xcodeVersion": "Xcode 26.3"
+  },
+  "phases": {
+    "architecture": {
+      "baselineSeconds": 0.036,
+      "samples": [
+        0.036
+      ],
+      "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+      "status": "passed",
+      "updatedAt": "2026-10-07T12:33:30Z"
+    },
+    "feature-flows": {
+      "baselineSeconds": 0.027,
+      "samples": [
+        0.027
+      ],
+      "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+      "status": "passed",
+      "updatedAt": "2026-10-07T12:33:30Z"
+    },
+    "script-tests": {
+      "baselineSeconds": 0.576,
+      "samples": [
+        0.576
+      ],
+      "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+      "status": "passed",
+      "updatedAt": "2026-10-07T12:33:30Z"
+    },
+    "ui-tests": {
+      "baselineSeconds": 1073.491,
+      "samples": [
+        1073.491
+      ],
+      "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+      "status": "passed",
+      "updatedAt": "2026-10-07T12:33:30Z"
+    },
+    "unit-tests": {
+      "baselineSeconds": 22.085,
+      "samples": [
+        22.085
+      ],
+      "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+      "status": "passed",
+      "updatedAt": "2026-10-07T12:33:30Z"
+    }
+  },
+  "sourceRevision": "2674eecc3058caa19a1fbf8a7481189e04fedd26",
+  "tolerance": 1.5,
+  "updatedAt": "2026-10-07T12:33:30Z"
+}

@@ -1,0 +1,18 @@
+{
+  "images" : [
+    { "filename" : "verdi-16.png", "idiom" : "mac", "scale" : "1x", "size" : "16x16" },
+    { "filename" : "verdi-16@2x.png", "idiom" : "mac", "scale" : "2x", "size" : "16x16" },
+    { "filename" : "verdi-32.png", "idiom" : "mac", "scale" : "1x", "size" : "32x32" },
+    { "filename" : "verdi-32@2x.png", "idiom" : "mac", "scale" : "2x", "size" : "32x32" },
+    { "filename" : "verdi-128.png", "idiom" : "mac", "scale" : "1x", "size" : "128x128" },
+    { "filename" : "verdi-128@2x.png", "idiom" : "mac", "scale" : "2x", "size" : "128x128" },
+    { "filename" : "verdi-256.png", "idiom" : "mac", "scale" : "1x", "size" : "256x256" },
+    { "filename" : "verdi-256@2x.png", "idiom" : "mac", "scale" : "2x", "size" : "256x256" },
+    { "filename" : "verdi-512.png", "idiom" : "mac", "scale" : "1x", "size" : "512x512" },
+    { "filename" : "verdi-512@2x.png", "idiom" : "mac", "scale" : "2x", "size" : "512x512" }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

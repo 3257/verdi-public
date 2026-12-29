@@ -1,0 +1,192 @@
+{
+  "recordedAt": "2026-10-09T15:44:30Z",
+  "sourceRevision": "a47f9a6",
+  "environment": {
+    "xcodeVersion": "Xcode 26.3",
+    "osBuild": "25E253",
+    "macOSVersion": "26.4.1",
+    "arch": "arm64"
+  },
+  "unitTests": {
+    "passed": 1243,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 22.0
+  },
+  "uiTests": {
+    "passed": 68,
+    "failed": 0,
+    "skipped": 1,
+    "seconds": 1268.8
+  },
+  "golden": {
+    "reproducible": 20,
+    "totalCollected": 20,
+    "matchedCommitted": 20,
+    "totalCommitted": 48
+  },
+  "accessibilityTour": {
+    "status": "passed",
+    "steps": 296,
+    "passed": 287,
+    "skipped": 9,
+    "seconds": 75.4
+  },
+  "focusedChecks": [
+    {
+      "name": "Background Settings AX subset (2026-10-22)",
+      "status": "passed",
+      "sourceRevision": "be45ade + background AX driver/runner working tree",
+      "assertions": [
+        "16 focused checks passed: Settings opening, all nine Settings panes, four Review subpages, CLI/custom effort transitions and native slider increment, repository Save/reopen and Cancel.",
+        "15 fixture-only app-rendered screenshots were captured. The fixture remained inactive at startup and after each checked action; no keyboard/mouse events or Xcode UI tests were used.",
+        "Evidence: /private/var/folders/sn/nvx23fy52clc3s2pkl8lz4k40000gn/T/verdi-settings-ax-tmhc3suj/results.json and index.html. A current ad hoc signed fixture build passed before the run.",
+        "Coverage is partial: search/text editing, native model/provider popup selection, relaunch persistence and golden comparison/repeatability remain pending. Earlier foreground attempts had runner/menu/capture failures and are not counted as passing these checks."
+      ]
+    },
+    {
+      "name": "Settings pages and effort sources (unit/build)",
+      "status": "passed",
+      "sourceRevision": "10c6678 + Settings redesign (2026-10-20 working tree)",
+      "assertions": [
+        "The focused SettingsSearchTests and InvestigationAvailabilityTests passed 29 tests (36 parameterized executions), zero failures or skips.",
+        "Search resolves review subpages, explicit provider setup requests retain one-shot routing, and all five effort levels preserve distinct inherited, CLI-default and custom values; existing repository/provider verification preference tests still pass.",
+        "Production app build and signed fixture build-for-testing passed. Evidence: Verdi/.derivedData/Logs/Test/Test-Verdi-2026.10.20_07-07-10-+0300.xcresult.",
+        "The focused UI attempts stopped before any test ran: testmanagerd required Enable UI Automation authentication, which was cancelled. New Settings UI assertions and golden capture/repeatability remain pending; no baselines were promoted and no full UI suite or paid provider was run."
+      ]
+    },
+    {
+      "name": "Automatic finding revalidation (unit)",
+      "status": "passed",
+      "sourceRevision": "main + automatic revalidation (2026-10-19 working tree)",
+      "assertions": [
+        "The focused InvestigationAvailabilityTests suite passed 21 tests with zero failures.",
+        "Automatic verification defaults off, saves per provider, inherits or overrides per repository, and an automatic-only repository override survives configuration coding.",
+        "Automatic candidate selection includes only Medium and High confidence findings.",
+        "Evidence: Verdi/.derivedData/Logs/Test/Test-Verdi-2026.10.19_09-14-50-+0300.xcresult. No full UI suite or paid-provider call was run."
+      ]
+    },
+    {
+      "name": "Repository revalidation override UI",
+      "status": "passed",
+      "sourceRevision": "main + automatic revalidation (2026-10-19 working tree)",
+      "assertions": [
+        "One targeted VerdiUITests case passed on macOS 26.5.1, build 25F80.",
+        "The fixture repository editor exposes model, effort and automatic revalidation selectors; selecting Haiku, Low and On for Medium/High confidence, saving and reopening retains all three choices; restoring Use global settings saves cleanly.",
+        "Evidence: Verdi/.derivedData/Logs/Test/Test-VerdiUITests-2026.10.19_09-21-03-+0300.xcresult. No broad UI suite was run."
+      ]
+    },
+    {
+      "name": "Repository revalidation overrides (unit)",
+      "status": "passed",
+      "sourceRevision": "37efd2f + repository revalidation overrides (2026-10-17 working tree)",
+      "assertions": [
+        "The focused investigation suite passed 20 tests (27 parameterized runs), zero failures or skips.",
+        "Repository model and effort override global choices independently; absent overrides inherit globals, explicit empty strings retain CLI-default semantics, and provider choices stay isolated.",
+        "Repository configuration coding preserves both provider override sets and the separate full-review effort; older records without overrides inherit global settings.",
+        "Evidence: Verdi/.derivedData/Logs/Test/Test-Verdi-2026.10.17_14-11-52-+0300.xcresult. No broad UI suite, golden capture or paid-provider call was run."
+      ]
+    },
+    {
+      "name": "Revalidation settings (unit)",
+      "status": "passed",
+      "sourceRevision": "37efd2f + revalidation settings (2026-10-17 working tree)",
+      "assertions": [
+        "The focused investigation and settings-search suites passed 25 tests (32 parameterized runs), zero failures or skips.",
+        "Model and effort preferences persist independently per provider, preserve explicit CLI-default selections, and default to the Balanced model and Medium effort.",
+        "Fresh and resumed requests use the captured preferences; changing stored settings does not alter a previously captured run snapshot. Revalidation and verification searches reach Review Settings.",
+        "Evidence: Verdi/.derivedData/Logs/Test/Test-Verdi-2026.10.17_13-12-44-+0300.xcresult. Native interaction and golden capture were not rerun for this settings addition; the earlier broad UI run was cancelled at the user's request."
+      ]
+    },
+    {
+      "name": "Finding verification cost controls (unit)",
+      "status": "passed",
+      "sourceRevision": "37efd2f + verification cost controls (2026-10-17 working tree)",
+      "assertions": [
+        "Focused investigation suites passed 21 tests (28 parameterized runs); the full hostless suite passed 1,253 tests with zero failures or skips on macOS 26.5.1, build 25F80.",
+        "Fresh and resumed verification requests explicitly select built-in Balanced models and medium effort; bundled requests cap the requested tool budget at ten.",
+        "Verification supplies complete relevant files within a 24,000-character inline budget while retaining pinned diff and checkout/API access; regular review context remains intact.",
+        "Individual, bundled and external-comment prompts request verdicts and evidence without patch generation. Paid-provider cost and accuracy have not been measured.",
+        "Evidence: Verdi/.derivedData/Logs/Test/Test-Verdi-2026.10.17_12-54-59-+0300.xcresult and Test-Verdi-2026.10.17_12-56-05-+0300.xcresult."
+      ]
+    },
+    {
+      "name": "First-run repository verification UI",
+      "status": "passed",
+      "sourceRevision": "a47f9a6 + concise verification guidance copy",
+      "assertions": [
+        "A seeded repository displays Verified; an unknown repository displays the recoverable warning and leaves Done enabled.",
+        "The no-repository Settings and Reopen setup actions route to their intended destinations.",
+        "Done displays and dismisses the first-review hint."
+      ]
+    },
+    {
+      "name": "Notes archive AX UI",
+      "status": "passed",
+      "sourceRevision": "3995e17",
+      "assertions": [
+        "Valid archive lists authenticated records.",
+        "Selected record opens the native save panel with its filename and outside-Git warning; cancellation leaves encrypted archive bytes unchanged.",
+        "Wrong password reports the authentication error and exposes no archive records."
+      ]
+    }
+  ],
+  "skips": [
+    {
+      "suite": "ui",
+      "name": "finding editor keyboard (testFindingEditorKeepsTypingSeparateFromNavigation)",
+      "reason": "macOS left the fixture app inactive for keyboard input; the foreground accessibility tour covers editing and saving a finding."
+    },
+    {
+      "suite": "tour",
+      "name": "custom preset effort and model controls",
+      "reason": "covered by the Review settings pane and preset XCUITests."
+    },
+    {
+      "suite": "tour",
+      "name": "preset focus area models",
+      "reason": "covered by preset XCUITests."
+    },
+    {
+      "suite": "tour",
+      "name": "repository team selection isolation",
+      "reason": "needs two team memberships; covered by unit tests and the query-editor team picker XCUITest."
+    },
+    {
+      "suite": "tour",
+      "name": "Dock badge",
+      "reason": "outside window content; integration-only."
+    },
+    {
+      "suite": "tour",
+      "name": "menu bar Open Verdi",
+      "reason": "outside window content; integration-only."
+    },
+    {
+      "suite": "tour",
+      "name": "two accounts coverage",
+      "reason": "needs two real GitHub accounts; integration-only."
+    },
+    {
+      "suite": "tour",
+      "name": "batch selection mode",
+      "reason": "AXUIElement does not expose the custom selection button in this layout; the XCUITest suite covers entering, selecting all and exiting batch mode."
+    },
+    {
+      "suite": "tour",
+      "name": "investigate by named action",
+      "reason": "covered by the investigation XCUITests."
+    },
+    {
+      "suite": "tour",
+      "name": "posting sheet resize",
+      "reason": "covered by the post-confirmation XCUITest and its golden baseline."
+    }
+  ],
+  "manualPending": [
+    "Deferred until GitHub transport/account routing can be exercised through mocks: live authentication, posting selected findings, review-thread reply/resolve, and two-account routing. No live writes are in scope.",
+    "Deferred until OS notification authorization, delivery, and activation routing can be driven through mocks; request no live permission prompts.",
+    "Deferred until Sentry delivery can be captured through a mock sink; consent and sanitization remain covered by tests.",
+    "Deferred until gh/provider readiness has a mock seam for a fresh-profile walkthrough; the fixture onboarding paths are already covered."
+  ]
+}

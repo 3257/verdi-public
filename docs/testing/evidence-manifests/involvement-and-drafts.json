@@ -1,0 +1,15 @@
+{
+  "scenario": "involvement-and-drafts",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "involvement.assert",
+    "involvement.team.assert",
+    "gh.listPRs",
+    "involvement.fixture.assert",
+    "watcher.decide.assert",
+    "involvement.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

@@ -1,0 +1,294 @@
+name: Verdi
+options:
+  bundleIdPrefix: com.verdi
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "26.3"
+  createIntermediateGroups: true
+
+packages:
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    from: 9.24.0
+  SessionReplayKit:
+    path: ../SessionReplayKit
+
+schemes:
+  Verdi:
+    build:
+      targets:
+        Verdi: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - VerdiTests
+  VerdiTests:
+    build:
+      targets:
+        VerdiTests: [test]
+        VerdiCore: [test]
+    test:
+      config: Debug
+      targets:
+        - VerdiTests
+  VerdiIntegrationTests:
+    build:
+      targets:
+        VerdiIntegrationTests: [test]
+        VerdiCore: [test]
+    test:
+      config: Debug
+      targets:
+        - VerdiIntegrationTests
+  VerdiUITests:
+    build:
+      targets:
+        VerdiUITests: [test]
+        VerdiFixtureApp: [test]
+    test:
+      config: Debug
+      targets:
+        - VerdiUITests
+  VerdiFixtureApp:
+    build:
+      targets:
+        VerdiFixtureApp: all
+    run:
+      config: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  Verdi:
+    type: application
+    platform: macOS
+    sources:
+      - path: VerdiLauncher
+      - path: Media.xcassets
+    dependencies:
+      - target: VerdiCore
+        embed: true
+      # The `verdi` command line tool ships inside the app. Not Contents/MacOS: on a
+      # case-insensitive volume `verdi` and the `Verdi` executable are the same file.
+      - target: VerdiCLI
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    # Team and bundle id live in the xcconfig so Local.xcconfig can override them per machine
+    configFiles:
+      Debug: Config/Verdi.xcconfig
+      Release: Config/Verdi.xcconfig
+    settings:
+      base:
+        # The shared framework retains the Verdi module; this target is its launcher.
+        PRODUCT_NAME: Verdi
+        PRODUCT_MODULE_NAME: VerdiLauncher
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: true
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: Verdi/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        COMBINE_HIDPI_IMAGES: true
+    # XcodeGen writes this file on every generate, so the keychain group must be declared here
+    entitlements:
+      path: Verdi/Verdi.entitlements
+      properties:
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.verdi.app
+          - $(AppIdentifierPrefix)com.extras.WorkSummary
+
+  # The shared module keeps existing Verdi imports and Swift type identities.
+  # Tests link this framework directly; production startup is never their test host.
+  VerdiCore:
+    type: framework
+    productName: Verdi
+    platform: macOS
+    sources:
+      - path: Verdi
+        type: group
+        excludes:
+          - "Services/Fake*.swift"
+          - "Services/Fixture*.swift"
+          - "VerdiFixtureApp.swift"
+          - "Info.plist"
+          - "*.entitlements"
+      # These files live in the repository root. The explicit group gives them a fixed name in
+      # the project; without it XcodeGen names their group after the checkout folder.
+      - path: ../FEATURES.md
+        buildPhase: resources
+        group: Repository
+      - path: ../PaletteLicenses.txt
+        buildPhase: resources
+        group: Repository
+      - path: ../LICENSE
+        buildPhase: resources
+        group: Repository
+      - path: ../NOTICE
+        buildPhase: resources
+        group: Repository
+      - path: ../THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+        group: Repository
+    dependencies:
+      - package: Sentry
+        product: Sentry
+      - package: SessionReplayKit
+        product: SessionReplayKit
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: Verdi
+        PRODUCT_NAME: Verdi
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.core
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_FILE: ""
+      configs:
+        Debug:
+          ENABLE_TESTABILITY: YES
+
+  # The `verdi` tool talks to the running app over a socket. It compiles only the shared
+  # protocol files and links no Verdi framework, so it carries no app code or Sentry.
+  VerdiCLI:
+    type: tool
+    platform: macOS
+    sources:
+      - path: VerdiCLI
+      - path: Verdi/Services/CLI/CLIProtocol.swift
+      - path: Verdi/Services/CLI/CLISocket.swift
+      - path: Verdi/Services/CLI/CLIArguments.swift
+      - path: Verdi/Services/CLI/CLIWriteArguments.swift
+      - path: Verdi/Services/CLI/CLIOutput.swift
+    configFiles:
+      Debug: Config/Verdi.xcconfig
+      Release: Config/Verdi.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: verdi
+        PRODUCT_MODULE_NAME: VerdiCLI
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.cli
+
+  VerdiFixtureApp:
+    type: application
+    platform: macOS
+    sources:
+      - path: Verdi
+        type: group
+      - path: Media.xcassets
+      - path: ../FEATURES.md
+        buildPhase: resources
+        group: Repository
+      - path: ../PaletteLicenses.txt
+        buildPhase: resources
+        group: Repository
+      - path: ../LICENSE
+        buildPhase: resources
+        group: Repository
+      - path: ../NOTICE
+        buildPhase: resources
+        group: Repository
+      - path: ../THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+        group: Repository
+    dependencies:
+      - package: Sentry
+        product: Sentry
+      - package: SessionReplayKit
+        product: SessionReplayKit
+    configFiles:
+      Debug: Config/Verdi.xcconfig
+      Release: Config/Verdi.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.fixture
+        PRODUCT_NAME: VerdiFixture
+        PRODUCT_MODULE_NAME: VerdiFixtureApp
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: true
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: Verdi/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        COMBINE_HIDPI_IMAGES: true
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG FIXTURE_RUNTIME
+    entitlements:
+      path: Verdi/VerdiFixtureApp.entitlements
+
+  VerdiTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: VerdiTests
+        type: group
+        excludes:
+          - "Fixtures/*"
+          - "Snapshots/*"
+      - path: VerdiTests/Fixtures
+        type: folder
+    dependencies:
+      - target: VerdiCore
+    postBuildScripts:
+      - name: Generate isolated smoke data
+        script: |
+          python3 "$SRCROOT/../scripts/generate_fixtures.py" \
+            --output-dir "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/VerdiUISmokeSeed/ui-smoke" \
+            --scenario ui-smoke
+        inputFiles:
+          - "$(SRCROOT)/../scripts/generate_fixtures.py"
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/VerdiUISmokeSeed/ui-smoke/store/Verdi/repositories.json"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.app.tests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+
+  VerdiIntegrationTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: VerdiIntegrationTests
+        type: group
+    dependencies:
+      - target: VerdiCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.app.integration-tests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+
+  VerdiUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: VerdiUITests
+        type: group
+    dependencies:
+      - target: VerdiFixtureApp
+    postBuildScripts:
+      - name: Generate isolated UI smoke data
+        script: |
+          python3 "$SRCROOT/../scripts/generate_fixtures.py" \
+            --output-dir "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/VerdiUISmokeSeed/ui-smoke" \
+            --scenario ui-smoke
+        inputFiles:
+          - "$(SRCROOT)/../scripts/generate_fixtures.py"
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/VerdiUISmokeSeed/ui-smoke/store/Verdi/repositories.json"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.app.ui-tests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_TARGET_NAME: VerdiFixtureApp

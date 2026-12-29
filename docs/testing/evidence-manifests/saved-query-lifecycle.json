@@ -1,0 +1,15 @@
+{
+  "scenario": "saved-query-lifecycle",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "query.store.loaded",
+    "query.store.added",
+    "query.store.persisted",
+    "query.store.reverted",
+    "query.store.deleted",
+    "query.lifecycle.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

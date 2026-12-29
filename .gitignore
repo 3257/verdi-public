@@ -1,0 +1,34 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.worktrees/
+
+# Personal Xcode signing overrides
+Verdi/Config/Local.xcconfig
+
+# Local UI walkthrough results (promote reviewed demo examples explicitly)
+artifacts/ui-tour/
+artifacts/ui-tests/
+# Local golden-capture and fixture working directories (baselines live under docs/testing)
+artifacts/golden/
+artifacts/fixtures/
+# Local build-time ledger (the committed baseline lives under docs/testing)
+artifacts/build-times/
+Verdi/.derivedData/
+scripts/__pycache__/
+scripts/tests/__pycache__/

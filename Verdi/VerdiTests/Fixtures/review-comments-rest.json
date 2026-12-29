@@ -1,0 +1,52 @@
+[
+  {
+    "id": 3001,
+    "user": { "login": "copilot-reviewer[bot]", "id": 9001, "type": "Bot" },
+    "body": "The fallback can return stale data.\n\n```suggestion\nreturn cache.value\n```",
+    "created_at": "2026-09-18T10:00:00Z",
+    "path": "Sources/Cache.swift",
+    "line": 27,
+    "in_reply_to_id": null,
+    "pull_request_review_id": 701
+  },
+  {
+    "id": 4001,
+    "user": { "login": "reviewer-one", "id": 9002, "type": "User" },
+    "body": "Should this update be atomic?",
+    "created_at": "2026-09-18T10:10:00Z",
+    "path": "Sources/Store.swift",
+    "line": 54,
+    "in_reply_to_id": null,
+    "pull_request_review_id": 702
+  },
+  {
+    "id": 4002,
+    "user": { "login": "author", "id": 9003, "type": "User" },
+    "body": "Yes; I moved both writes into the transaction.",
+    "created_at": "2026-09-18T10:20:00Z",
+    "path": "Sources/Store.swift",
+    "line": 54,
+    "in_reply_to_id": 4001,
+    "pull_request_review_id": 702
+  },
+  {
+    "id": 5001,
+    "user": { "login": "reviewer-two", "id": 9004, "type": "User" },
+    "body": "Please handle an empty value.",
+    "created_at": "2026-09-18T10:30:00Z",
+    "path": "Sources/Parser.swift",
+    "line": 81,
+    "in_reply_to_id": null,
+    "pull_request_review_id": 703
+  },
+  {
+    "id": 6001,
+    "user": { "login": "reviewer-one", "id": 9002, "type": "User" },
+    "body": "This old location needs another look.",
+    "created_at": "2026-09-18T10:40:00Z",
+    "path": "Sources/Legacy.swift",
+    "line": 12,
+    "in_reply_to_id": null,
+    "pull_request_review_id": 704
+  }
+]

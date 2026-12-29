@@ -1,0 +1,14 @@
+{
+  "scenario": "notes-lifecycle",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "notes.store.loaded",
+    "notes.applicable.assert",
+    "notes.toggle.assert",
+    "notes.tombstone.assert",
+    "notes.lifecycle.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}

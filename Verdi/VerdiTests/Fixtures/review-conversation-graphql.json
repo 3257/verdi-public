@@ -1,0 +1,142 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "commits": {
+          "pageInfo": { "hasNextPage": false },
+          "nodes": [
+            { "commit": {
+              "oid": "abc123",
+              "messageHeadline": "Fix retry ordering",
+              "committedDate": "2026-09-18T08:00:00Z",
+              "url": "https://github.com/example/project/commit/abc123",
+              "author": { "user": { "login": "mira" }, "name": "Mira" }
+            } }
+          ]
+        },
+        "comments": {
+          "pageInfo": { "hasNextPage": false },
+          "nodes": [
+            {
+              "id": "IC_1001",
+              "author": { "login": "reviewer-one", "__typename": "User" },
+              "body": "Could we document this behavior?",
+              "createdAt": "2026-09-18T09:00:00Z",
+              "url": "https://github.com/example/project/pull/42#issuecomment-1001"
+            }
+          ]
+        },
+        "reviews": {
+          "pageInfo": { "hasNextPage": false },
+          "nodes": [
+            {
+              "id": "PRR_2001",
+              "author": { "login": "reviewer-two", "__typename": "User" },
+              "body": "## Summary\n\nThe change is **close**.\n\n- Add a regression test",
+              "submittedAt": "2026-09-18T09:30:00Z",
+              "url": "https://github.com/example/project/pull/42#pullrequestreview-2001",
+              "state": "COMMENTED"
+            }
+          ]
+        },
+        "reviewThreads": {
+          "pageInfo": { "hasNextPage": false },
+          "nodes": [
+            {
+              "id": "PRRT_bot_3001",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "Sources/Cache.swift",
+              "line": 27,
+              "originalLine": 25,
+              "comments": {
+                "pageInfo": { "hasNextPage": false },
+                "nodes": [
+                  {
+                    "id": "PRRC_3001",
+                    "author": { "login": "copilot-reviewer[bot]", "__typename": "Bot" },
+                    "body": "The fallback can return stale data.\n\n```suggestion\nreturn cache.value\n```",
+                    "createdAt": "2026-09-18T10:00:00Z",
+                    "url": "https://github.com/example/project/pull/42#discussion_r3001",
+                    "replyTo": null
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_human_4001",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "Sources/Store.swift",
+              "line": 54,
+              "originalLine": 54,
+              "comments": {
+                "pageInfo": { "hasNextPage": false },
+                "nodes": [
+                  {
+                    "id": "PRRC_4001",
+                    "author": { "login": "reviewer-one", "__typename": "User" },
+                    "body": "Should this update be atomic?",
+                    "createdAt": "2026-09-18T10:10:00Z",
+                    "url": "https://github.com/example/project/pull/42#discussion_r4001",
+                    "replyTo": null
+                  },
+                  {
+                    "id": "PRRC_4002",
+                    "author": { "login": "author", "__typename": "User" },
+                    "body": "Yes; I moved both writes into the transaction.",
+                    "createdAt": "2026-09-18T10:20:00Z",
+                    "url": "https://github.com/example/project/pull/42#discussion_r4002",
+                    "replyTo": { "id": "PRRC_4001" }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_resolved_5001",
+              "isResolved": true,
+              "isOutdated": false,
+              "path": "Sources/Parser.swift",
+              "line": 81,
+              "originalLine": 81,
+              "comments": {
+                "pageInfo": { "hasNextPage": false },
+                "nodes": [
+                  {
+                    "id": "PRRC_5001",
+                    "author": { "login": "reviewer-two", "__typename": "User" },
+                    "body": "Please handle an empty value.",
+                    "createdAt": "2026-09-18T10:30:00Z",
+                    "url": "https://github.com/example/project/pull/42#discussion_r5001",
+                    "replyTo": null
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_outdated_6001",
+              "isResolved": false,
+              "isOutdated": true,
+              "path": "Sources/Legacy.swift",
+              "line": null,
+              "originalLine": 12,
+              "comments": {
+                "pageInfo": { "hasNextPage": false },
+                "nodes": [
+                  {
+                    "id": "PRRC_6001",
+                    "author": { "login": "reviewer-one", "__typename": "User" },
+                    "body": "This old location needs another look.",
+                    "createdAt": "2026-09-18T10:40:00Z",
+                    "url": "https://github.com/example/project/pull/42#discussion_r6001",
+                    "replyTo": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

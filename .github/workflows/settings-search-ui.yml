@@ -1,0 +1,63 @@
+name: Settings Search UI
+
+on:
+  pull_request:
+    paths:
+      - 'Verdi/Verdi/Views/SettingsView.swift'
+      - 'Verdi/Verdi/Views/Settings/**'
+      - 'Verdi/VerdiUITests/VerdiUITests.swift'
+      - '.github/workflows/settings-search-ui.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  settings-search:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: |
+          cd Verdi
+          xcodegen generate
+      - name: Exercise nested Settings search in the fixture app
+        run: |
+          mkdir -p artifacts/ui-tests
+          xcodebuild -quiet \
+            -project Verdi/Verdi.xcodeproj \
+            -scheme VerdiUITests \
+            -destination 'platform=macOS' \
+            -derivedDataPath Verdi/.derivedData \
+            -parallel-testing-enabled NO \
+            -resultBundlePath artifacts/ui-tests/settings-search.xcresult \
+            -only-testing:VerdiUITests/VerdiUITests/testSettingsFeatureSearchFiltersPanesAndClears \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM='' \
+            test
+      - name: Capture Settings golden candidates
+        env:
+          GOLDEN_DERIVED_DATA: Verdi/.derivedData
+        run: scripts/golden_ui.sh run --group settings --out artifacts/golden/settings-search
+      - name: Upload UI result bundle
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: settings-search-ui-result
+          path: artifacts/ui-tests/settings-search.xcresult
+          retention-days: 7
+      - name: Upload Settings capture candidates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: settings-search-golden-candidates
+          path: |
+            artifacts/golden/settings-search/
+            artifacts/golden/settings-search.xcresult/
+          retention-days: 7

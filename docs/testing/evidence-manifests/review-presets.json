@@ -1,0 +1,13 @@
+{
+  "scenario": "review-presets",
+  "required_ops": [
+    "scenario.start",
+    "screenshot",
+    "preset.store.loaded",
+    "preset.update.assert",
+    "preset.delete.assert",
+    "preset.lifecycle.done",
+    "scenario.assertions",
+    "scenario.complete"
+  ]
+}
