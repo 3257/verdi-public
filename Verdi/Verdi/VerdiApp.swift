@@ -11,7 +11,6 @@ public struct VerdiApp: App {
     public init() {
         // Before any store or service starts: a second copy must not touch them
         SingleInstance.handOverIfAlreadyRunning()
-        AppIdentity.migrateBeforeStorageInitialization()
         CredentialStoreProvider.useProductionStore()
         _appearance = State(initialValue: AppAppearanceSettings.shared)
 #if DEBUG

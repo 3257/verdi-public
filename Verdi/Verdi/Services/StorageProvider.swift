@@ -59,7 +59,7 @@ final class ApplicationSupportStorage: StorageProvider {
         let base = baseDirectory
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         return base
-            .appendingPathComponent(AppIdentity.storageDirectory(for: subdirectory))
+            .appendingPathComponent(subdirectory)
             .appendingPathComponent(filename)
     }
 

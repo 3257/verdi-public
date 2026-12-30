@@ -308,18 +308,12 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         }
 
         let current = readUnifiedItem(service: AppIdentity.keychainService)
-        let legacy = readUnifiedItem(service: AppIdentity.legacyKeychainService)
-        switch Self.unifiedLoadDecision(currentStatus: current.status, current: current.credentials,
-                                        legacyStatus: legacy.status, legacy: legacy.credentials) {
+        switch Self.unifiedLoadDecision(currentStatus: current.status, current: current.credentials) {
         case .unreadable:
             Logger.warning("Credentials", "Keychain read failed; credentials left untouched",
-                           context: ["status": "\(current.status)", "legacyStatus": "\(legacy.status)"])
+                           context: ["status": "\(current.status)"])
             return nil
-        case let .use(credentials, writeCurrent, deleteLegacy):
-            let written = !writeCurrent || saveUnifiedCredentials(credentials)
-            if deleteLegacy, written {
-                deleteUnifiedItem(service: AppIdentity.legacyKeychainService)
-            }
+        case let .use(credentials):
             credentialsCache = credentials
             return credentials
         case .absent:
@@ -351,18 +345,6 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
             ? (result as? Data).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) }
             : nil
         return (status, credentials)
-    }
-
-    private func deleteUnifiedItem(service: String) {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: Self.unifiedKeychainKey
-        ]
-        let status = SecItemDelete(query as CFDictionary)
-        if status != errSecSuccess, status != errSecItemNotFound {
-            Logger.warning("Credentials", "Keychain delete failed", context: ["status": "\(status)"])
-        }
     }
 
     /// Updates the item in place, so a failed write never leaves the user with no item at all.
@@ -400,8 +382,7 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         ]
 
         for key in legacyKeys {
-            if let value = legacyKeychainValue(for: key, service: AppIdentity.keychainService)
-                ?? legacyKeychainValue(for: key, service: AppIdentity.legacyKeychainService) {
+            if let value = legacyKeychainValue(for: key, service: AppIdentity.keychainService) {
                 credentials[key] = value
             }
         }
@@ -484,34 +465,22 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
 // MARK: - Cold Load Decision
 
 extension CredentialStore {
-    /// What a cold load does with the current unified item and the one saved under the
-    /// pre-rename WorkSummary service.
+    /// What a cold load does with the unified item.
     enum UnifiedLoadDecision: Equatable {
         /// A read failed for a reason other than "not found". Writing now could replace
         /// credentials that exist but could not be read, so nothing may be written.
         case unreadable
-        /// Neither unified item exists.
         case absent
-        case use([String: String], writeCurrent: Bool, deleteLegacy: Bool)
+        case use([String: String])
     }
 
-    /// The current item always wins once it exists, so a deleted token never comes back from the
-    /// legacy item. The legacy item is migrated only while the current one is absent, and is
-    /// deleted once the current item holds the credentials.
-    static func unifiedLoadDecision(
-        currentStatus: OSStatus, current: [String: String]?,
-        legacyStatus: OSStatus, legacy: [String: String]?
-    ) -> UnifiedLoadDecision {
+    static func unifiedLoadDecision(currentStatus: OSStatus, current: [String: String]?) -> UnifiedLoadDecision {
         if currentStatus == errSecSuccess, let current {
-            return .use(current, writeCurrent: false, deleteLegacy: legacyStatus == errSecSuccess)
+            return .use(current)
         }
         // An item that exists but does not decode cannot be recovered; treat it as absent so the
         // next save replaces it.
         guard currentStatus == errSecSuccess || currentStatus == errSecItemNotFound else { return .unreadable }
-        if legacyStatus == errSecSuccess, let legacy {
-            return .use(legacy, writeCurrent: true, deleteLegacy: true)
-        }
-        guard legacyStatus == errSecSuccess || legacyStatus == errSecItemNotFound else { return .unreadable }
         return .absent
     }
 }

@@ -491,7 +491,7 @@ final class ReviewedPRStore {
     nonisolated static func productionReviewsDirectory() -> URL {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         return appSupport
-            .appendingPathComponent(AppIdentity.storageDirectory(for: Self.defaultSubdirectory))
+            .appendingPathComponent(Self.defaultSubdirectory)
             .appendingPathComponent(Self.reviewsFolder)
     }
 
