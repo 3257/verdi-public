@@ -6,7 +6,7 @@ The app and its Xcode project live in `Verdi/`. `VerdiCore` contains shared prod
 
 The Xcode project is generated from `Verdi/project.yml` with XcodeGen. Edit the YAML and regenerate; do not hand-edit the project file.
 
-Package versions are pinned in `Verdi/Verdi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`. It is the only tracked file in that folder. When you update a package, commit the changed file.
+The app uses no remote package, so a build downloads nothing. If you add one, commit the `Package.resolved` file that Xcode writes under `Verdi/Verdi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`; `Verdi/.gitignore` already allows it.
 
 ## Build
 

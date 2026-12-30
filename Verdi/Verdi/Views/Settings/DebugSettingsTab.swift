@@ -39,14 +39,6 @@ struct DebugSettingsTab: View {
                 .id("debug.commands")
                 .settingsSearchSection("debug.commands")
 
-            #if DEBUG
-            SettingsSection("Crash Reporting") {
-                crashReportingSection
-            }
-            .id("debug.crashes")
-            .settingsSearchSection("debug.crashes")
-            #endif
-
         }
         .formStyle(.grouped)
         .overlay(alignment: .bottom) {
@@ -182,45 +174,6 @@ struct DebugSettingsTab: View {
             }
         }
     }
-
-    // MARK: - Crash Reporting Section
-
-    #if DEBUG
-    private var crashReportingSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                SettingsLabel("Sentry Status", systemImage: "flame")
-                Spacer()
-                SettingsSearchableText(CrashReportingService.shared.isConfigured ? "Connected" : "Not Configured")
-                    .foregroundStyle(CrashReportingService.shared.isConfigured ? Color.appSuccess : Color.appWarning)
-            }
-
-            SettingsSearchableText("Test non-fatal reporting or trigger a test crash. The crash test will terminate the app.")
-                .font(AppTypography.font(.caption))
-                .foregroundStyle(.secondary)
-
-            HStack(spacing: 12) {
-                Button {
-                    let testError = NSError(
-                        domain: "com.verdi.test",
-                        code: 42,
-                        userInfo: [NSLocalizedDescriptionKey: "Test non-fatal error from Debug settings"]
-                    )
-                    CrashReportingService.shared.recordError(testError, userInfo: ["source": "DebugSettingsTab"])
-                    CrashReportingService.shared.log("Test log message from Debug settings")
-                } label: {
-                    SettingsLabel("Log Non-Fatal Error", systemImage: "exclamationmark.triangle")
-                }
-
-                Button(role: .destructive) {
-                    CrashReportingService.shared.triggerTestCrash()
-                } label: {
-                    SettingsLabel("Test Crash", systemImage: "bolt.fill")
-                }
-            }
-        }
-    }
-    #endif
 
     // MARK: - Toast
 

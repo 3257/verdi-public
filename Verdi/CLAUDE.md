@@ -109,8 +109,7 @@ recognizable.
 ### Dependencies
 
 Managed via Swift Package Manager:
-- Sentry (optional crash and non-fatal reporting; configured with `SENTRY_DSN`)
-- SessionReplayKit (local)
+- SessionReplayKit (local). The app has no third-party package.
 
 ### Repository Structure
 
@@ -150,7 +149,6 @@ verdi/
 - `async/await` for all async operations
 - `gh` CLI for GitHub operations
 - Keychain for credential storage
-- Sentry for optional crash reporting
 - SessionReplayKit for event tracking
 
 ## Scope: GitHub pull requests only
@@ -194,8 +192,8 @@ The project maintains four documentation files that must stay aligned:
   `docs/testing/FIXTURE_COVERAGE.md`; extend the existing regression test when behavior changes.
   Keep unit/service assertions, fixture UI assertions, and integration boundaries at their proper
   layer. Fixture data and storage stay disposable; never add XCTest detection or test-only behavior
-  to production startup/views. Live GitHub writes, real-account checks, OS permission prompts, and
-  Sentry delivery are deferred until safe mock seams exist.
+  to production startup/views. Live GitHub writes, real-account checks and OS permission prompts
+  are deferred until safe mock seams exist.
 - For focused work, run its test first, then `python3 scripts/verify_all.py`. Before handoff run
   `scripts/test_all.sh --ui`, update `docs/testing/validation-results.json` from successful results,
   regenerate `docs/testing/VALIDATION_REPORT.md`, and check the generated report. The Notes archive
@@ -737,11 +735,9 @@ Do not edit `project.pbxproj` by hand or by script; change `project.yml` and reg
 
 ### Signing
 - Team and bundle id live in `Config/Verdi.xcconfig` (committed default) and can be overridden per machine in `Config/Local.xcconfig` (gitignored; copy `Local.xcconfig.example`). Build settings in the xcconfig win over nothing in the pbxproj, which is why they are not set in `project.yml`.
-- `GENERATE_INFOPLIST_FILE` is off for the app. Sentry is optional and reads its DSN from the `SENTRY_DSN` Info.plist key, populated by the matching build setting.
+- `GENERATE_INFOPLIST_FILE` is off for the app.
 
-## Crash reporting provider (optional)
-
-`CrashReportingProvider` is the SDK boundary; `CrashReportingService.shared` is the app-facing entry point. The Sentry provider reads its own `SENTRY_DSN` from Info.plist, so changing SDKs does not change app startup or logging callers. Set `SENTRY_DSN` in `Config/Local.xcconfig` for local reporting or pass it as an Xcode build setting in CI. Without a DSN or opt-in consent, errors and session events stay local. Sentry starts during app initialization only when both are present; unit tests and fixture runs skip it. Turning consent off closes Sentry. Default PII collection stays disabled; explicitly assigned user context can be sent while consent is enabled. Reported non-fatal errors retain only domain and code; descriptions and `userInfo` stay local.
+Verdi sends no diagnostics to any service. `Logger` writes to os.log and the local session recorder only.
 
 ## Xcode Gotchas
 

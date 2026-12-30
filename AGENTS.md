@@ -68,8 +68,7 @@ app and its storage; planned flow coverage is not evidence that a UI walkthrough
   check and an explicit reason.
 - Keep every offline run disposable: fixture UI data belongs under a per-run temporary root, and
   fixture-only setup belongs in `VerdiFixtureApp`/the fixture scripts—not production startup
-  or views. Live GitHub writes, real-account routing, OS permission prompts, and external Sentry
-  delivery stay deferred until their boundaries can be safely mocked; do not run against live
+  or views. Live GitHub writes, real-account routing, and OS permission prompts stay deferred until their boundaries can be safely mocked; do not run against live
   services to complete a checklist.
 - Run the narrowest affected test first, then `python3 scripts/verify_all.py`. Before handoff run
   `scripts/test_all.sh --ui`; update `docs/testing/validation-results.json` only from successful

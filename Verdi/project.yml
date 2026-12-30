@@ -7,9 +7,6 @@ options:
   createIntermediateGroups: true
 
 packages:
-  Sentry:
-    url: https://github.com/getsentry/sentry-cocoa
-    from: 9.24.0
   SessionReplayKit:
     path: ../SessionReplayKit
 
@@ -139,8 +136,6 @@ targets:
         buildPhase: resources
         group: Repository
     dependencies:
-      - package: Sentry
-        product: Sentry
       - package: SessionReplayKit
         product: SessionReplayKit
     settings:
@@ -155,7 +150,7 @@ targets:
           ENABLE_TESTABILITY: YES
 
   # The `verdi` tool talks to the running app over a socket. It compiles only the shared
-  # protocol files and links no Verdi framework, so it carries no app code or Sentry.
+  # protocol files and links no Verdi framework, so it carries no app code.
   VerdiCLI:
     type: tool
     platform: macOS
@@ -198,8 +193,6 @@ targets:
         buildPhase: resources
         group: Repository
     dependencies:
-      - package: Sentry
-        product: Sentry
       - package: SessionReplayKit
         product: SessionReplayKit
     configFiles:

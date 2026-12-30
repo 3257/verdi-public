@@ -3,6 +3,14 @@
 Verdi has no tagged release yet. These notes describe changes on `main`, one section per change,
 newest first. The sections have no version numbers or dates.
 
+## No crash reporting
+
+Verdi no longer includes the Sentry SDK, and it sends no crash reports or diagnostics to any
+service. The "Help improve Verdi" choice is gone from setup and from Settings → General, and the
+crash test actions are gone from the Debug pane. The app has no third-party package now.
+
+In the Query Filters section, the ticket prefix filter is described as a title prefix filter.
+
 ## Settings follow-ups
 
 A repository's review effort now says, under the effort control, when it replaces the effort that

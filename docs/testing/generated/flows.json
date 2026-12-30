@@ -6,7 +6,7 @@
       "kind": "document",
       "title": "FEATURES",
       "source": "FEATURES.md",
-      "sha256": "030d23f9de95d5f75f9814fa27a926c3e5d134d4db8a312da1e426a397105484",
+      "sha256": "51185fc7ba70d0f6cd27aea4493af062e8a974e859f48525e5bf121c4f9d595f",
       "children": [
         {
           "kind": "section",
@@ -925,8 +925,8 @@
               "children": [
                 {
                   "kind": "feature",
-                  "title": "Diagnostics consent in setup",
-                  "description": "A skippable guide offers an optional diagnostics choice that defaults off while connecting GitHub, selecting a review provider and adding the first repository.",
+                  "title": "Setup guide",
+                  "description": "A skippable guide connects GitHub, selects a review provider and adds the first repository.",
                   "line": 163,
                   "children": []
                 },
@@ -939,51 +939,44 @@
                 },
                 {
                   "kind": "feature",
-                  "title": "Crash reporting consent",
-                  "description": "A single optional \"Help improve Verdi\" choice appears in first-run setup and Settings → General. It defaults off; only an explicit opt-in enables configured Sentry reporting. The same choice gates future usage signals; Verdi currently sends no usage analytics. Local diagnostics remain available when off.",
+                  "title": "No diagnostics leave the Mac",
+                  "description": "Verdi sends no crash reports, usage analytics or log lines to any service. Session logs and command history stay local until you copy them.",
                   "line": 165,
                   "children": []
                 },
                 {
                   "kind": "feature",
-                  "title": "Crash reporting",
-                  "description": "When enabled and configured with `SENTRY_DSN`, Sentry receives crashes, non-fatal error domains and codes, and breadcrumbs of the app's log lines, which name repositories and PR numbers. The Sentry SDK's own records of network requests are off. Arbitrary error details stay local, default PII collection is disabled, and without consent or a DSN diagnostics stay local.",
-                  "line": 166,
-                  "children": []
-                },
-                {
-                  "kind": "feature",
                   "title": "Debug pane",
-                  "description": "Recording on or off, copy or clear the session logs, session statistics, Sentry test actions, and Recent Commands: every gh, git and provider command the app ran, with exit status, a \"failures only\" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).",
-                  "line": 167,
+                  "description": "Recording on or off, copy or clear the session logs, session statistics, and Recent Commands: every gh, git and provider command the app ran, with exit status, a \"failures only\" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).",
+                  "line": 166,
                   "children": []
                 },
                 {
                   "kind": "feature",
                   "title": "Stale lock sweep",
                   "description": "Worktree locks left behind by a crash are released at launch, and can be released by hand from Settings → Review.",
-                  "line": 168,
+                  "line": 167,
                   "children": []
                 },
                 {
                   "kind": "feature",
                   "title": "Bug report in one click",
                   "description": "Settings → Debug → Copy bug report gathers versions, the settings that shape behaviour, the Health results, the recent commands and the session log into one block, with home folder names, e-mail addresses and tokens removed. Every command the app runs is also written to the session log as it finishes.",
-                  "line": 169,
+                  "line": 168,
                   "children": []
                 },
                 {
                   "kind": "feature",
                   "title": "Errors you can reproduce",
                   "description": "A failed post shows the message, the exact command that failed and a likely cause (moved repository, missing scope, comment outside the diff, rate limit), with Copy details.",
-                  "line": 170,
+                  "line": 169,
                   "children": []
                 },
                 {
                   "kind": "feature",
                   "title": "Versioned storage",
                   "description": "Every JSON file the app writes carries a schema version, so a later change of shape migrates old data instead of losing it. A file the app cannot decode is copied beside itself as a timestamped `<name>.unreadable-…` copy, one per distinct version, so a corrupt or newer file is preserved rather than silently destroyed. Reviews, presets, saved queries, repositories and feedback then stay in memory and the unreadable file is not overwritten. Reviewed PRs and Repositories settings say so, with Try Again, which keeps what was added meanwhile, and Start New List, which saves from then on.",
-                  "line": 171,
+                  "line": 170,
                   "children": []
                 }
               ]
@@ -2720,8 +2713,7 @@
       "source": "FEATURES.md",
       "line": 147,
       "flows": [
-        "first-run-onboarding",
-        "crash-reporting"
+        "first-run-onboarding"
       ],
       "planning_status": "mapped",
       "execution_status": "not_run"
@@ -2919,9 +2911,9 @@
       "execution_status": "not_run"
     },
     {
-      "id": "diagnostics-consent-in-setup-3e5ca123",
-      "name": "Diagnostics consent in setup",
-      "description": "A skippable guide offers an optional diagnostics choice that defaults off while connecting GitHub, selecting a review provider and adding the first repository.",
+      "id": "setup-guide-0f57df94",
+      "name": "Setup guide",
+      "description": "A skippable guide connects GitHub, selects a review provider and adds the first repository.",
       "hierarchy": [
         "Verdi features",
         "Diagnostics"
@@ -2951,9 +2943,9 @@
       "execution_status": "not_run"
     },
     {
-      "id": "crash-reporting-consent-84c6f080",
-      "name": "Crash reporting consent",
-      "description": "A single optional \"Help improve Verdi\" choice appears in first-run setup and Settings → General. It defaults off; only an explicit opt-in enables configured Sentry reporting. The same choice gates future usage signals; Verdi currently sends no usage analytics. Local diagnostics remain available when off.",
+      "id": "no-diagnostics-leave-the-mac-65b8097f",
+      "name": "No diagnostics leave the Mac",
+      "description": "Verdi sends no crash reports, usage analytics or log lines to any service. Session logs and command history stay local until you copy them.",
       "hierarchy": [
         "Verdi features",
         "Diagnostics"
@@ -2961,23 +2953,7 @@
       "source": "FEATURES.md",
       "line": 165,
       "flows": [
-        "crash-reporting"
-      ],
-      "planning_status": "mapped",
-      "execution_status": "not_run"
-    },
-    {
-      "id": "crash-reporting-18b56232",
-      "name": "Crash reporting",
-      "description": "When enabled and configured with `SENTRY_DSN`, Sentry receives crashes, non-fatal error domains and codes, and breadcrumbs of the app's log lines, which name repositories and PR numbers. The Sentry SDK's own records of network requests are off. Arbitrary error details stay local, default PII collection is disabled, and without consent or a DSN diagnostics stay local.",
-      "hierarchy": [
-        "Verdi features",
-        "Diagnostics"
-      ],
-      "source": "FEATURES.md",
-      "line": 166,
-      "flows": [
-        "crash-reporting"
+        "no-remote-diagnostics"
       ],
       "planning_status": "mapped",
       "execution_status": "not_run"
@@ -2985,13 +2961,13 @@
     {
       "id": "debug-pane-72586272",
       "name": "Debug pane",
-      "description": "Recording on or off, copy or clear the session logs, session statistics, Sentry test actions, and Recent Commands: every gh, git and provider command the app ran, with exit status, a \"failures only\" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).",
+      "description": "Recording on or off, copy or clear the session logs, session statistics, and Recent Commands: every gh, git and provider command the app ran, with exit status, a \"failures only\" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).",
       "hierarchy": [
         "Verdi features",
         "Diagnostics"
       ],
       "source": "FEATURES.md",
-      "line": 167,
+      "line": 166,
       "flows": [
         "session-and-debug"
       ],
@@ -3007,7 +2983,7 @@
         "Diagnostics"
       ],
       "source": "FEATURES.md",
-      "line": 168,
+      "line": 167,
       "flows": [
         "worktree-lifecycle"
       ],
@@ -3023,7 +2999,7 @@
         "Diagnostics"
       ],
       "source": "FEATURES.md",
-      "line": 169,
+      "line": 168,
       "flows": [
         "bug-report"
       ],
@@ -3039,7 +3015,7 @@
         "Diagnostics"
       ],
       "source": "FEATURES.md",
-      "line": 170,
+      "line": 169,
       "flows": [
         "posting-and-fallback"
       ],
@@ -3055,7 +3031,7 @@
         "Diagnostics"
       ],
       "source": "FEATURES.md",
-      "line": 171,
+      "line": 170,
       "flows": [
         "storage-migrations"
       ],
@@ -3070,7 +3046,7 @@
       "mode": "manual",
       "features": [
         "First-run setup",
-        "Diagnostics consent in setup"
+        "Setup guide"
       ],
       "preconditions": "Use a disposable fresh profile with no configured repositories, reviews or saved queries. Exercise fixture states for missing gh/provider, provider sign-in required, ready prerequisites, Skip, Done and reopening Settings. Live GitHub and provider accounts are deferred; do not use a real profile to complete this flow.",
       "steps": [
@@ -3111,7 +3087,7 @@
       "cleanup": "Remove only the disposable test profile and its app data after confirming the configured profile still opens normally.",
       "feature_ids": [
         "first-run-setup-23b5848f",
-        "diagnostics-consent-in-setup-3e5ca123"
+        "setup-guide-0f57df94"
       ],
       "status": "planned"
     },
@@ -5301,63 +5277,35 @@
       "status": "planned"
     },
     {
-      "id": "crash-reporting",
-      "title": "Validate optional Sentry configuration",
+      "id": "no-remote-diagnostics",
+      "title": "Confirm that no diagnostics leave the Mac",
       "mode": "manual",
       "features": [
-        "First-run setup",
-        "Crash reporting consent",
-        "Crash reporting"
+        "No diagnostics leave the Mac"
       ],
-      "preconditions": "Dedicated test app build/config and approved telemetry destination; isolated local recorder.",
+      "preconditions": "A build from this repository and a network monitor that records the app's outgoing connections.",
       "steps": [
         {
-          "action": "Launch a fresh install with a test SENTRY_DSN and inspect first-run setup.",
-          "expected": "Help improve Verdi is off by default; skipping setup records a decline and Sentry remains inactive.",
+          "action": "Complete first-run setup and open Settings → General and Debug.",
+          "expected": "No diagnostics or crash reporting choice appears.",
           "id": "01",
           "status": "not_run",
-          "screenshot": "screenshots/crash-reporting/01.png",
+          "screenshot": "screenshots/no-remote-diagnostics/01.png",
           "actual": null
         },
         {
-          "action": "Enable the choice in first-run setup, then disable it again in Settings → General.",
-          "expected": "The setting persists across relaunch, Sentry collection follows the explicit choice, and the local diagnostic recorder remains available.",
+          "action": "Run a fixture review and trigger a logged error, while the monitor records connections.",
+          "expected": "The app connects only to GitHub and the configured review provider; the error appears in the local session log.",
           "id": "02",
           "status": "not_run",
-          "screenshot": "screenshots/crash-reporting/02.png",
-          "actual": null
-        },
-        {
-          "action": "Launch without SENTRY_DSN and trigger a controlled nonfatal fixture.",
-          "expected": "App works and local diagnostic evidence exists without remote reporting.",
-          "id": "03",
-          "status": "not_run",
-          "screenshot": "screenshots/crash-reporting/03.png",
-          "actual": null
-        },
-        {
-          "action": "Launch configured test build and send a test nonfatal event.",
-          "expected": "With consent enabled, the event and expected breadcrumbs appear at the test telemetry destination.",
-          "id": "04",
-          "status": "not_run",
-          "screenshot": "screenshots/crash-reporting/04.png",
-          "actual": null
-        },
-        {
-          "action": "Trigger a controlled crash, relaunch and inspect reporting.",
-          "expected": "Crash is delivered after relaunch with the intended test context.",
-          "id": "05",
-          "status": "not_run",
-          "screenshot": "screenshots/crash-reporting/05.png",
+          "screenshot": "screenshots/no-remote-diagnostics/02.png",
           "actual": null
         }
       ],
-      "evidence": "Crash/nonfatal report IDs and local logs; OS crash dialog screenshot optional. This is excluded from fast tours.",
-      "cleanup": "Close only test app and remove test telemetry/config according to test environment policy.",
+      "evidence": "The monitor's connection list and the local session log. This is excluded from fast tours.",
+      "cleanup": "Stop the monitor and close only the test app.",
       "feature_ids": [
-        "first-run-setup-23b5848f",
-        "crash-reporting-consent-84c6f080",
-        "crash-reporting-18b56232"
+        "no-diagnostics-leave-the-mac-65b8097f"
       ],
       "status": "planned"
     },
@@ -5552,11 +5500,11 @@
   ],
   "changed_sources": [],
   "summary": {
-    "features": 129,
-    "mapped": 129,
+    "features": 128,
+    "mapped": 128,
     "needs_flow": 0,
     "flows": 49,
-    "screenshot_checkpoints": 186,
+    "screenshot_checkpoints": 183,
     "sources_needing_review": 0,
     "executed": 0
   }

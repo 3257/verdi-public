@@ -2219,24 +2219,24 @@ final class VerdiUITests: XCTestCase {
 
     func testGeneralSettingTogglePersistsAcrossRelaunch() {
         openSettings()
-        let consent = app.switches["telemetry-consent-toggle"]
-        XCTAssertTrue(consent.waitForExistence(timeout: 5),
-                      "General settings should offer the telemetry consent toggle")
-        revealInSettings(consent)
-        let before = (consent.value as? NSNumber)?.intValue
-        consent.click()
-        let after = (consent.value as? NSNumber)?.intValue
-        XCTAssertNotEqual(after, before, "Toggling consent should change its value")
+        let teamFilter = app.switches["team-filter-toggle"]
+        XCTAssertTrue(teamFilter.waitForExistence(timeout: 5),
+                      "General settings should offer the team filter toggle")
+        revealInSettings(teamFilter)
+        let before = (teamFilter.value as? NSNumber)?.intValue
+        teamFilter.click()
+        let after = (teamFilter.value as? NSNumber)?.intValue
+        XCTAssertNotEqual(after, before, "Toggling the team filter should change its value")
 
         app.terminate()
         app.launchArguments.append("--ui-fixture-preserve-preferences")
         launchAndWaitForMainWindow()
         openSettings()
-        let restored = app.switches["telemetry-consent-toggle"]
+        let restored = app.switches["team-filter-toggle"]
         XCTAssertTrue(restored.waitForExistence(timeout: 5))
         revealInSettings(restored)
         XCTAssertEqual((restored.value as? NSNumber)?.intValue, after,
-                       "The consent preference should survive a relaunch")
+                       "The team filter preference should survive a relaunch")
     }
 
     func testRepositorySeveritySchemeReachesFindingsList() {
@@ -2392,13 +2392,13 @@ final class VerdiUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Agent Context"].exists,
                        "Search should hide unrelated sections from the right pane")
 
-        pasteText("privacy and diagnostics", into: search, identifier: "settings-search")
-        let privacyResult = app.buttons["settings-result-general.privacy"]
-        XCTAssertTrue(privacyResult.waitForExistence(timeout: 3))
-        privacyResult.click()
-        let privacyHeading = app.staticTexts["Privacy and diagnostics"]
-        assertHittable(privacyHeading, "Searching inside General should reveal its privacy section")
-        XCTAssertFalse(app.staticTexts["Query Filters"].exists,
+        pasteText("query filters", into: search, identifier: "settings-search")
+        let filtersResult = app.buttons["settings-result-general.filters"]
+        XCTAssertTrue(filtersResult.waitForExistence(timeout: 3))
+        filtersResult.click()
+        let filtersHeading = app.staticTexts["Query Filters"]
+        assertHittable(filtersHeading, "Searching inside General should reveal its query filters section")
+        XCTAssertFalse(app.staticTexts["AI Features"].exists,
                        "General should show only the section matching the active search")
 
         pasteText("palette", into: search, identifier: "settings-search")

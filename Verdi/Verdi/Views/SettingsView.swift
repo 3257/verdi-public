@@ -132,7 +132,6 @@ struct SettingsSearchItem: Identifiable, Hashable {
         item("general.integrations", "Integrations and GitHub account", .general, "general.integrations", "authentication token feature flags"),
         item("general.github-token", "GitHub token profiles", .general, "general.integrations", "credentials authentication PAT"),
         item("general.ai", "AI Features", .general, "general.ai", "agent switches"),
-        item("general.privacy", "Privacy and diagnostics", .general, "general.privacy", "telemetry crash reporting consent"),
         item("general.filters", "Query Filters", .general, "general.filters", "team ticket prefix"),
         item("general.appearance", "Appearance", .general, "general.appearance", "palette colors text size typography"),
         item("general.palette", "Palette", .general, "general.appearance", "theme colors"),
@@ -184,7 +183,6 @@ struct SettingsSearchItem: Identifiable, Hashable {
         item("debug.bug-report", "Copy bug report", .debug, "debug.export", "diagnostics support"),
         item("debug.statistics", "Session Statistics", .debug, "debug.statistics", "events buffer"),
         item("debug.commands", "Recent Commands", .debug, "debug.commands", "process log"),
-        item("debug.crashes", "Crash Reporting", .debug, "debug.crashes", "sentry test crash non-fatal reports"),
         item("about.features", "Features and version", .about, "about.features", "about help feature list")
     ]
 
