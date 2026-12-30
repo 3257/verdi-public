@@ -104,7 +104,6 @@ targets:
       properties:
         keychain-access-groups:
           - $(AppIdentifierPrefix)com.verdi.app
-          - $(AppIdentifierPrefix)com.extras.WorkSummary
 
   # The shared module keeps existing Verdi imports and Swift type identities.
   # Tests link this framework directly; production startup is never their test host.

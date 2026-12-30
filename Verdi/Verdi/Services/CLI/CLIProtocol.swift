@@ -14,8 +14,6 @@ enum CLIProtocol {
     static let socketEnvironmentKey = "VERDI_SOCKET"
     static let appBundleIdentifier = "com.verdi.app"
 
-    /// `~/Library/Application Support/Verdi/cli.sock`. Fixed on purpose: the app's storage folder
-    /// can still be the legacy `WorkSummary` one, which the tool has no way to know.
     static var defaultSocketPath: String {
         let home = FileManager.default.homeDirectoryForCurrentUser
         return home.appending(path: "Library/Application Support/Verdi/cli.sock").path

@@ -1,9 +1,8 @@
 # Verdi
 
 The app is called **Verdi** and builds as `Verdi.app`. Its bundle identifier is `com.verdi.app`,
-Swift module, Xcode project, targets and schemes use Verdi names. At first launch, the app copies
-UserDefaults, Application Support data and Keychain credentials from the previous WorkSummary
-identity, keeps the old data in place, and recognizes old `WorkSummary` worktree locks.
+Swift module, Xcode project, targets and schemes use Verdi names. Worktree code still recognizes
+old `WorkSummary` worktree locks and a `worktrees` folder that links to the old `WorkSummary` folder.
 
 A macOS app for AI-powered GitHub pull request reviews.
 
@@ -101,10 +100,7 @@ Every JSON file is wrapped in a version envelope: `{"schemaVersion": n, "payload
 
 Tokens saved in Settings (GitHub, Bitrise) are stored in macOS Keychain under service
 `com.verdi.credentials`. In the default mode the `gh` CLI holds the GitHub credentials.
-The first launch copies legacy WorkSummary defaults, support data and credentials. It preserves
-the original defaults and support data; the legacy Keychain item is deleted once the current item
-holds its credentials, so a deleted token cannot return from it. New worktree locks use the `Verdi` prefix; existing `WorkSummary` locks remain
-recognizable.
+New worktree locks use the `Verdi` prefix; existing `WorkSummary` locks remain recognizable.
 
 ### Dependencies
 
@@ -629,7 +625,7 @@ Configures subprocess environment with proper PATH and HOME for GUI app context.
 **CredentialStore.swift** - GitHub tokens in Keychain; `GITHUB_REPO` can set the default repository from the environment or shell config
 
 ### Storage Hierarchy:
-1. Keychain (service: "com.verdi.credentials"), key `github_token` (legacy) or `<instance prefix>_token`; all keys live in one `all_credentials` item. `CredentialStore.unifiedLoadDecision` decides a cold load: the current item wins once it exists; the old `com.worksummary.credentials` item is migrated only while the current one is absent and deleted after the current item holds the credentials. A read that fails with anything but `errSecItemNotFound` (locked Keychain, denied prompt) writes nothing and blocks saves until a later read succeeds. Writes use `SecItemUpdate`, then `SecItemAdd` on `errSecItemNotFound`.
+1. Keychain (service: "com.verdi.credentials"), key `github_token` (legacy) or `<instance prefix>_token`; all keys live in one `all_credentials` item. `CredentialStore.unifiedLoadDecision` decides a cold load: an existing item is used as it is. A read that fails with anything but `errSecItemNotFound` (locked Keychain, denied prompt) writes nothing and blocks saves until a later read succeeds. Writes use `SecItemUpdate`, then `SecItemAdd` on `errSecItemNotFound`.
 The default connection mode (gh CLI session) needs no token at all; see GitHub Integration above. `github_repo` in the Keychain / `GITHUB_REPO` in the environment or shell config name a default repository. GitHub token modes use only the token saved in Settings; inherited shell token variables are cleared.
 
 ## Persistence

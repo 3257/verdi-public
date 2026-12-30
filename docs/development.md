@@ -51,9 +51,9 @@ python3 scripts/showcase_video.py /path/to/frames
 
 ## Local data and diagnostics
 
-App records live in `~/Library/Application Support/Verdi/`, including repositories, queries, reviews, notes, watcher events, and worktree slots. Tokens that you save in Settings live in Keychain, not those JSON files. Diagnostic sharing is opt-in.
+App records live in `~/Library/Application Support/Verdi/`, including repositories, queries, reviews, notes, watcher events, and worktree slots. Tokens that you save in Settings live in Keychain, not those JSON files. No diagnostics leave the Mac.
 
-Before its public release, the app had the name WorkSummary and the bundle identifier `com.extras.WorkSummary`. The first launch copies that app's preferences, records and Keychain credentials and keeps the original records. For this reason the entitlements list the `com.extras.WorkSummary` Keychain group, and some internal labels keep the `com.extras` prefix. A new installation has nothing to migrate, and the step does nothing. See [Privacy](PRIVACY.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+Before its public release, the app had the name WorkSummary. Worktree code still accepts a `worktrees` folder that links to the old `WorkSummary` folder and worktree locks with the old prefix, and some internal labels keep the `com.extras` prefix. A new installation uses none of them.
 
 To inspect a local UI run's screenshots, open its gallery under `artifacts/ui-tests/<run-id>/`. To export named XCTest attachments:
 

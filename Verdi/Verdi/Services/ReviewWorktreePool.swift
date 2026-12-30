@@ -209,7 +209,7 @@ actor ReviewWorktreePool {
     nonisolated static var defaultRootDirectory: URL {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         return appSupport
-            .appending(path: AppIdentity.storageDirectory(for: "Verdi"))
+            .appending(path: "Verdi")
             .appending(path: "worktrees")
     }
 

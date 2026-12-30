@@ -18,7 +18,7 @@ func fixtureAwareSupportFileURL(_ fileName: String) -> URL {
     }
 #endif
     return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appending(path: AppIdentity.storageDirectory(for: "Verdi")).appending(path: fileName)
+        .appending(path: "Verdi").appending(path: fileName)
 }
 
 /// Storage seam: the fixture binary (`FIXTURE_RUNTIME`) redirects stores under the
