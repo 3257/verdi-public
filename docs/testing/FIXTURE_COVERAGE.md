@@ -136,13 +136,3 @@ Rules that keep the deal with production code:
   `runInvestigationSmoke`).
 - Seeds are a contract: if a scenario cannot load them, fix the generator, not
   the assertions. The `FixtureSchemaTests` unit suite pins the shapes inline.
-
-## AX click-driving (local only)
-
-`scripts/ui-tour/fixture_ax_check.py` attaches `AXDriver` to a held fixture app
-(`--ui-fixture-hold`), checks window geometry, tree size and PR-row exposure,
-and writes `artifacts/ui-tour/ax-check-<scenario>.json`. Exit codes: 0 pass, 1
-fail, 2 blocked (locked screen, headless session, missing Accessibility
-permission). CI never runs it. Extend per-flow with `assert-present` selectors;
-the authoring rules above apply — selectors must describe real accessibility,
-never test-only identifiers.
