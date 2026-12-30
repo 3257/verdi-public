@@ -80,10 +80,10 @@ struct ReviewedPRFateTests {
         review.postedRecommendationIds = []
         review.postedVerdict = "APPROVE"
         #expect(review.hasPostedReview)
-        let group = PRReviewGroup(id: "1-o/r", prNumber: "1", prTitle: "Test", prURL: review.prURL,
+        let group = PRReviewGroup(id: "1-o/r", prNumber: "1", prTitle: "Test",
                                   repoPath: "o/r", author: "author", reviews: [unposted, review], latest: unposted)
         #expect(group.postingStatusLabel == "Earlier review posted")
-        let latestPosted = PRReviewGroup(id: "1-o/r", prNumber: "1", prTitle: "Test", prURL: review.prURL,
+        let latestPosted = PRReviewGroup(id: "1-o/r", prNumber: "1", prTitle: "Test",
                                          repoPath: "o/r", author: "author", reviews: [review, unposted], latest: review)
         #expect(latestPosted.postingStatusLabel == "Posted")
     }

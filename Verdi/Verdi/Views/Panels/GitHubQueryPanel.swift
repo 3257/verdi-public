@@ -211,7 +211,6 @@ struct GitHubQueryPanel: View {
                 isLoading: viewModel.isLoading,
                 isLoadingMore: viewModel.isLoadingMore,
                 canLoadMore: viewModel.canLoadMore,
-                errorMessage: viewModel.errorMessage,
                 searchText: windowStateStore.searchTextBinding(scope: filterScope),
                 repoFilter: Binding(
                     get: { storedRepoFilter.isEmpty ? nil : storedRepoFilter },

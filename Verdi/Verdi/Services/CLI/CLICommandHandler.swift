@@ -151,7 +151,7 @@ final class CLICommandHandler {
         let query = ParsedQuery(
             source: .github, ticketPrefix: nil,
             dateRange: DateInterval(start: now.addingTimeInterval(-365 * 86_400), end: now),
-            state: .open, purpose: "cli", rawQuery: allOpen ? "open" : "needs me",
+            state: .open, purpose: "cli",
             involvement: allOpen ? .any : .needsMe
         )
         let listings = await Self.list(repoPaths, query: query, using: dependencies.listPullRequests)

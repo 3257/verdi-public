@@ -8,12 +8,10 @@ import Foundation
 ///   fate-<number>.json   — PR fate response
 /// Posts and mutations are recorded in operations.jsonl and return success.
 final class FakeGitHubService: @unchecked Sendable {
-    private let credentialStore: CredentialStoreProtocol
     private let repoPath: String
     private let fixtureDir: URL
 
-    init(credentialStore: CredentialStoreProtocol, repoPath: String) {
-        self.credentialStore = credentialStore
+    init(repoPath: String) {
         self.repoPath = repoPath
         let safeRepo = repoPath.replacingOccurrences(of: "/", with: "__")
         self.fixtureDir = (FixtureContext.shared?.fixtureRoot ?? URL(fileURLWithPath: "/"))

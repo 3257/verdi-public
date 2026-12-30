@@ -399,9 +399,6 @@ struct PRDiffView: View {
                                 targetLine: file.displayPath == diff.files[safe: selectedFileIndex]?.displayPath ? targetLineInView : nil,
                                 isSelectable: !isReviewDelta && isSelectionEnabled,
                                 store: isReviewDelta ? nil : store,
-                                reviewId: isReviewDelta ? nil : reviewId,
-                                prNumber: prNumber,
-                                repoPath: repoPath,
                                 review: isReviewDelta ? nil : review,
                                 externalThreads: isReviewDelta ? [] : externalThreads(for: file),
                                 externalConversationIsReviewSnapshot: conversationIsReviewSnapshot,
@@ -1196,7 +1193,7 @@ struct PRDiffView: View {
 
     /// Initialize expansion state based on which files have recommendations
     /// Only expands files that have at least one recommendation, keeping others collapsed
-    private func initializeFileExpansion(_ diff: PRDiff) {
+    private func initializeFileExpansion() {
         var filesToExpand = Set(recommendations.compactMap { $0.file })
         if showExternalComments {
             filesToExpand.formUnion(externalThreads.compactMap(\.filePath))
@@ -1238,7 +1235,7 @@ struct PRDiffView: View {
         loadedDiffKey = diffKey
         isLoading = false
         // Only files with findings start expanded
-        initializeFileExpansion(loadedDiff)
+        initializeFileExpansion()
 
         if let file = initialFile,
            let index = loadedDiff.files.firstIndex(where: { $0.displayPath == file }) {
@@ -1294,9 +1291,6 @@ struct FileDiffSection: View {
     var targetLine: Int?
     var isSelectable: Bool
     var store: ReviewedPRStore?
-    var reviewId: UUID?
-    let prNumber: String
-    let repoPath: String
     /// Set when the findings belong to a saved review, which is what Investigate needs
     var review: ReviewedPR?
     /// GitHub inline discussion captured before the review. These are read-only context and never

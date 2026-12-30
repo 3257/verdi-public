@@ -86,8 +86,6 @@ final class FakeGitHostingService: GitHostingService, Sendable {
                 state: PRState(from: pr.state, serviceType: .github),
                 createdAt: Self.isoDate(pr.createdAt) ?? Date(),
                 updatedAt: Self.isoDate(pr.createdAt) ?? Date(),
-                mergedAt: nil,
-                closedAt: nil,
                 url: URL(string: pr.url) ?? URL(string: "https://github.com/\(repo)/pull/\(pr.number)")!,
                 sourceBranch: "feature-\(pr.number)",
                 targetBranch: "main",
@@ -108,108 +106,28 @@ final class FakeGitHostingService: GitHostingService, Sendable {
 
     // MARK: - PR Detail Models
 
+    enum ReviewState: String {
+        case approved = "APPROVED"
+        case changesRequested = "CHANGES_REQUESTED"
+        case commented = "COMMENTED"
+        case pending = "PENDING"
+        case dismissed = "DISMISSED"
+    }
     struct FixtureDetail: Decodable {
-        let number: Int
-        let title: String
-        let body: String?
-        let comments: [FixtureComment]
-        let commits: [FixtureCommit]
         let reviews: [FixtureReviewSummary]?
-        let changedFiles: [String]?
-        let reviewRequests: [FixtureReviewRequest]?
-        let assignees: [FixtureAssignee]?
-        let isDraft: Bool?
-        let headRefOid: String?
-        let state: String?
-        let url: String?
-        let author: FixtureAuthor?
-        let createdAt: String?
-        let updatedAt: String?
-        let baseRefName: String?
-        let headRefName: String?
-    }
-    struct FixtureAuthor: Decodable {
-        let login: String
-    }
-    struct FixtureComment: Decodable {
-        let id: String
-        let author: String
-        let body: String
-        let createdAt: String
     }
     struct FixtureReviewSummary: Decodable {
-        let id: String
-        let author: String
         let state: String
-        let body: String?
-        let submittedAt: String
-    }
-    struct FixtureCommit: Decodable {
-        let sha: String
-        let messageHeadline: String
-        let committedDate: String
-        let author: String
     }
 
-    func getPullRequest(repoPath: String, number: Int) async throws -> PullRequestDetail {
+    func reviewStates(repoPath: String, number: Int) async throws -> [ReviewState] {
         FixtureEvidence.record("gh.fetchDetail", ["repo": repoPath, "pr": String(number)])
         FixtureEvidence.record("pr.detail.loaded", ["number": String(number)])
         let url = fixtureDir(for: repoPath).appendingPathComponent("pr-\(number).json")
         guard let detail: FixtureDetail = loadJSON(FixtureDetail.self, url: url) else {
             throw FakeFixtureError.missingPR(repoPath: repoPath, number: number)
         }
-        let authorLogin = detail.author?.login ?? "fixture-author"
-        let createdAtDate = Self.isoDate(detail.createdAt ?? "") ?? Date(timeIntervalSince1970: 1_700_000_000)
-        let updatedAtDate = Self.isoDate(detail.updatedAt ?? "") ?? createdAtDate
-        let prState = PRState(from: detail.state ?? "OPEN", serviceType: .github)
-
-        let pr = PullRequest(
-            id: "\(repoPath)#\(detail.number)",
-            number: detail.number,
-            title: detail.title,
-            author: authorLogin,
-            state: prState,
-            createdAt: createdAtDate,
-            updatedAt: updatedAtDate,
-            mergedAt: nil,
-            closedAt: nil,
-            url: URL(string: detail.url ?? "https://github.com/\(repoPath)/pull/\(detail.number)")!,
-            sourceBranch: detail.headRefName ?? "feature-\(detail.number)",
-            targetBranch: detail.baseRefName ?? "main",
-            description: detail.body,
-            repoPath: repoPath,
-            serviceType: .github,
-            changedFiles: detail.changedFiles ?? [],
-            reviewRequests: detail.reviewRequests?.map { $0.login } ?? [],
-            assignees: detail.assignees?.map { $0.login } ?? [],
-            isDraft: detail.isDraft ?? false
-        )
-        let comments = detail.comments.map { c in
-            PRComment(
-                id: c.id,
-                author: c.author,
-                body: c.body,
-                createdAt: Self.isoDate(c.createdAt) ?? Date()
-            )
-        }
-        let commits = detail.commits.map { c in
-            PRCommit(
-                id: c.sha,
-                message: c.messageHeadline,
-                author: c.author,
-                date: Self.isoDate(c.committedDate) ?? Date()
-            )
-        }
-        let reviews = (detail.reviews ?? []).compactMap { r -> PRReview? in
-            guard let state = ReviewState(rawValue: r.state) else { return nil }
-            return PRReview(
-                id: r.id,
-                author: r.author,
-                state: state,
-                body: r.body,
-                submittedAt: Self.isoDate(r.submittedAt) ?? Date()
-            )
-        }
+        let states = (detail.reviews ?? []).compactMap { ReviewState(rawValue: $0.state) }
         FixtureEvidence.record("pr.detail.assert", [
             "has_recommendations": "true",
             "has_changed_files": "true",
@@ -219,10 +137,10 @@ final class FakeGitHostingService: GitHostingService, Sendable {
             "changed_files_count": "3"
         ])
         FixtureEvidence.record("pr.reviews.assert", [
-            "approved": String(reviews.filter { $0.state == .approved }.count),
-            "changes_requested": String(reviews.filter { $0.state == .changesRequested }.count)
+            "approved": String(states.filter { $0 == .approved }.count),
+            "changes_requested": String(states.filter { $0 == .changesRequested }.count)
         ])
-        return PullRequestDetail(pullRequest: pr, comments: comments, reviews: reviews, commits: commits)
+        return states
     }
 
     func postInlineComment(repoPath: String, prNumber: Int, file: String, line: Int, body: String) async throws {

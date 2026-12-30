@@ -31,7 +31,6 @@ enum ClaudeConfigSettings {
     struct Account: Equatable, Sendable {
         let email: String?
         let organization: String?
-        let displayName: String?
 
         var label: String {
             [email, organization.map { "(\($0))" }].compactMap { $0 }.joined(separator: " ")
@@ -115,8 +114,7 @@ enum ClaudeConfigSettings {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let account = root["oauthAccount"] as? [String: Any] else { return nil }
         return Account(email: account["emailAddress"] as? String,
-                       organization: account["organizationName"] as? String,
-                       displayName: account["displayName"] as? String)
+                       organization: account["organizationName"] as? String)
     }
 
     // MARK: Current state

@@ -615,7 +615,6 @@ private struct CenterHarness {
     var changedInstructionFiles: [String]? = []
     var answer = ReviewTerminalInstructionPrompt.Choice.cancel
     private(set) var center: ReviewTerminalCenter!
-    private var leasePath: URL
 
     private final class MemoryStorage: StorageProvider, @unchecked Sendable {
         var data: Data?
@@ -627,7 +626,6 @@ private struct CenterHarness {
         root = FileManager.default.temporaryDirectory.appending(path: "verdi-terminal-center-\(UUID())")
         savedDirectory = root.appending(path: "slot-1")
         otherDirectory = root.appending(path: "slot-2")
-        leasePath = savedDirectory
         for folder in [savedDirectory, otherDirectory] {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         }
@@ -650,10 +648,8 @@ private struct CenterHarness {
     }
 
     mutating func start(_ option: ReviewTerminalOption, leasePath: URL) async {
-        self.leasePath = leasePath
         let calls = calls
         let root = root
-        let leasePath = leasePath
         let changedInstructionFiles = changedInstructionFiles
         let answer = answer
         center = ReviewTerminalCenter(dependencies: .init(

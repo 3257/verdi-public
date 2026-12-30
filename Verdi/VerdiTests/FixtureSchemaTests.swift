@@ -126,7 +126,7 @@ struct FixtureSchemaTests {
                 createdAt: Date(timeIntervalSince1970: 1_700_000_000), updatedAt: nil,
                 url: URL(string: "https://github.com/fixture/repo-a/pull/\(id)")!,
                 status: "open", description: nil, repoPath: "fixture/repo-a",
-                branch: "x", components: [], serviceType: .github
+                branch: "x", serviceType: .github
             )
             w.reviewRequests = requests
             w.assignees = assignees

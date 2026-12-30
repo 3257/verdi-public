@@ -301,7 +301,6 @@ struct SavedGitHubQuery: Identifiable, Codable, Hashable {
             dateRange: DateInterval(start: startDate, end: now),
             state: queryState,
             purpose: name,
-            rawQuery: name,
             involvement: involvement,
             requestedTeamPaths: requestedTeamPaths,
             states: chosen.count > 1 ? chosen : []

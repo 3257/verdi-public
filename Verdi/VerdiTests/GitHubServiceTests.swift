@@ -295,8 +295,7 @@ struct GitHubServiceTests {
             ticketPrefix: prefix,
             dateRange: DateInterval(start: startDate, end: now),
             state: state,
-            purpose: "test",
-            rawQuery: "test query"
+            purpose: "test"
         )
     }
 }

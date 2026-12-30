@@ -1851,21 +1851,6 @@ struct ReviewConversationTests {
         #expect(roundTrip == [saved])
     }
 
-    @Test("The corresponding REST fixture maps the same inline comments and replies")
-    func restFixtureMatchesGraphQLConversation() throws {
-        let comments = try GitHubRESTService.jsonDecoder.decode(
-            [GitHubRESTService.GitHubReviewComment].self,
-            from: Self.fixture("review-comments-rest")
-        ).map { $0.toPRComment() }
-
-        #expect(comments.count == 5)
-        #expect(comments.first?.author == "copilot-reviewer[bot]")
-        #expect(comments.first?.body.contains("```suggestion") == true)
-        #expect(comments.first?.body.hasPrefix("[Sources/Cache.swift:27]") == true)
-        #expect(comments.first(where: { $0.id == "4002" })?.author == "author")
-        #expect(comments.first(where: { $0.id == "5001" })?.body.hasPrefix("[Sources/Parser.swift:81]") == true)
-    }
-
     @Test("Prompt treats discussion as untrusted evidence and labels settled threads")
     func conversationPromptLabelsSettledThreads() {
         let person = ReviewConversationComment(

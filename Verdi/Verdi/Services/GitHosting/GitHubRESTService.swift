@@ -5,16 +5,7 @@ import Foundation
 /// This service uses the GitHub REST API directly instead of the gh CLI.
 /// Authentication is via Personal Access Token (PAT) stored in CredentialStore.
 ///
-/// Endpoints used:
-/// - `GET /repos/{owner}/{repo}/pulls` - List PRs
-/// - `GET /search/issues?q=is:pr+...` - Search PRs
-/// - `GET /repos/{owner}/{repo}/pulls/{number}` - PR details
-/// - `GET /repos/{owner}/{repo}/pulls/{number}/reviews` - Reviews
-/// - `GET /repos/{owner}/{repo}/pulls/{number}/comments` - Review comments
-/// - `GET /repos/{owner}/{repo}/issues/{number}/comments` - General comments
-/// - `GET /repos/{owner}/{repo}/branches` - Branches
-/// - `POST /repos/{owner}/{repo}/issues/{number}/comments` - Post comment
-/// - `POST /repos/{owner}/{repo}/pulls/{number}/comments` - Post inline comment
+/// It only lists pull requests, through `GET /search/issues`.
 final class GitHubRESTService: GitHostingService, Sendable {
 
     // MARK: - GitHostingService Properties
@@ -132,172 +123,21 @@ final class GitHubRESTService: GitHostingService, Sendable {
         return parts.joined(separator: " ")
     }
 
-    func getPullRequest(repoPath: String, number: Int) async throws -> PullRequestDetail {
-        // Fetch PR details
-        let prData = try await request(path: "/repos/\(repoPath)/pulls/\(number)")
-        let prResponse = try Self.jsonDecoder.decode(GitHubPullRequest.self, from: prData)
-        let pullRequest = prResponse.toPullRequest(repoPath: repoPath)
-
-        // Fetch reviews, comments, and commits in parallel
-        async let reviewsTask = fetchReviews(repoPath: repoPath, number: number)
-        async let commentsTask = fetchAllComments(repoPath: repoPath, number: number)
-        async let commitsTask = fetchCommits(repoPath: repoPath, number: number)
-
-        let (reviews, comments, commits) = try await (reviewsTask, commentsTask, commitsTask)
-
-        return PullRequestDetail(
-            pullRequest: pullRequest,
-            comments: comments,
-            reviews: reviews,
-            commits: commits
-        )
-    }
-
-    /// Fetch reviews for a PR
-    private func fetchReviews(repoPath: String, number: Int) async throws -> [PRReview] {
-        let data = try await request(path: "/repos/\(repoPath)/pulls/\(number)/reviews")
-        let reviews = try Self.jsonDecoder.decode([GitHubReview].self, from: data)
-        return reviews.map { $0.toPRReview() }
-    }
-
-    /// Fetch all comments (issue comments + review comments) for a PR
-    private func fetchAllComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        // Fetch issue comments (general PR comments)
-        async let issueCommentsTask = fetchIssueComments(repoPath: repoPath, number: number)
-        // Fetch review comments (inline comments)
-        async let reviewCommentsTask = fetchReviewComments(repoPath: repoPath, number: number)
-
-        let (issueComments, reviewComments) = try await (issueCommentsTask, reviewCommentsTask)
-
-        // Combine and sort by date
-        var allComments = issueComments + reviewComments
-        allComments.sort { $0.createdAt < $1.createdAt }
-        return allComments
-    }
-
-    /// Fetch issue comments (general PR comments)
-    private func fetchIssueComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        let data = try await request(path: "/repos/\(repoPath)/issues/\(number)/comments")
-        let comments = try Self.jsonDecoder.decode([GitHubComment].self, from: data)
-        return comments.map { $0.toPRComment() }
-    }
-
-    /// Fetch review comments (inline comments)
-    private func fetchReviewComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        let data = try await request(path: "/repos/\(repoPath)/pulls/\(number)/comments")
-        let comments = try Self.jsonDecoder.decode([GitHubReviewComment].self, from: data)
-        return comments.map { $0.toPRComment() }
-    }
-
-    /// Fetch commits for a PR
-    private func fetchCommits(repoPath: String, number: Int) async throws -> [PRCommit] {
-        let data = try await request(path: "/repos/\(repoPath)/pulls/\(number)/commits")
-        let commits = try Self.jsonDecoder.decode([GitHubCommit].self, from: data)
-        return commits.map { $0.toPRCommit() }
-    }
-
-    func getPullRequestComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        return try await fetchAllComments(repoPath: repoPath, number: number)
-    }
-
-    func getPullRequestReviews(repoPath: String, number: Int) async throws -> [PRReview] {
-        return try await fetchReviews(repoPath: repoPath, number: number)
-    }
-
-    // MARK: - Branch Operations
-
-    func listBranches(repoPath: String) async throws -> [PRBranch] {
-        // First, get the default branch name
-        let repoData = try await request(path: "/repos/\(repoPath)")
-        let repo = try Self.jsonDecoder.decode(GitHubRepository.self, from: repoData)
-        let defaultBranchName = repo.defaultBranch
-
-        // Then, fetch all branches
-        let branchesData = try await request(
-            path: "/repos/\(repoPath)/branches",
-            queryItems: [URLQueryItem(name: "per_page", value: "100")]
-        )
-        let branches = try Self.jsonDecoder.decode([GitHubBranch].self, from: branchesData)
-
-        // Convert to PRBranch, marking the default branch
-        var result = branches.map { branch in
-            branch.toPRBranch(isDefault: branch.name == defaultBranchName)
-        }
-
-        // Sort with default branch first
-        result.sort { lhs, rhs in
-            if lhs.isDefault { return true }
-            if rhs.isDefault { return false }
-            return lhs.name < rhs.name
-        }
-
-        return result
-    }
-
-    // MARK: - Write Operations
-
-    func postComment(repoPath: String, prNumber: Int, body: String) async throws {
-        let payload = ["body": LogRedactor.scrubForPosting(body)]
-        let bodyData = try Self.jsonEncoder.encode(payload)
-
-        _ = try await request(
-            path: "/repos/\(repoPath)/issues/\(prNumber)/comments",
-            method: "POST",
-            body: bodyData
-        )
-    }
-
-    func postInlineComment(repoPath: String, prNumber: Int, file: String, line: Int, body: String) async throws {
-        // First, get the HEAD commit SHA for this PR
-        let prData = try await request(path: "/repos/\(repoPath)/pulls/\(prNumber)")
-        let pr = try Self.jsonDecoder.decode(GitHubPullRequest.self, from: prData)
-        let commitSha = pr.head.sha
-
-        // Create inline comment on the diff
-        let payload: [String: Any] = [
-            "body": LogRedactor.scrubForPosting(body),
-            "commit_id": commitSha,
-            "path": file,
-            "line": line,
-            "side": "RIGHT"  // Comment on new version of the file
-        ]
-        let bodyData = try JSONSerialization.data(withJSONObject: payload)
-
-        _ = try await request(
-            path: "/repos/\(repoPath)/pulls/\(prNumber)/comments",
-            method: "POST",
-            body: bodyData
-        )
-    }
-
     // MARK: - HTTP Infrastructure
 
-    /// Make an authenticated request to the GitHub API
+    /// Make an authenticated GET request to the GitHub API
     /// - Parameters:
-    ///   - path: API path (e.g., "/repos/owner/repo/pulls")
-    ///   - method: HTTP method (default: GET)
-    ///   - body: Request body for POST/PUT requests
+    ///   - path: API path (e.g., "/search/issues")
     ///   - queryItems: URL query parameters
     /// - Returns: Response data
     /// - Throws: GitHostingError for auth, rate limit, and API errors
-    func request(
-        path: String,
-        method: String = "GET",
-        body: Data? = nil,
-        queryItems: [URLQueryItem]? = nil
-    ) async throws -> Data {
+    private func request(path: String, queryItems: [URLQueryItem]? = nil) async throws -> Data {
         let token = try getAccessToken(repoPath: repositoryPath(path: path, queryItems: queryItems))
         let url = try buildURL(path: path, queryItems: queryItems)
         var request = URLRequest(url: url)
-        request.httpMethod = method
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
-
-        if let body = body {
-            request.httpBody = body
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        }
 
         let (data, response) = try await session.data(for: request)
         try validateResponse(response, data: data)
@@ -413,70 +253,16 @@ final class GitHubRESTService: GitHostingService, Sendable {
     }
 
     /// JSON decoder configured for GitHub API responses
-    static let jsonDecoder: JSONDecoder = {
+    private static let jsonDecoder: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return decoder
-    }()
-
-    /// JSON encoder for request bodies
-    static let jsonEncoder: JSONEncoder = {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        return encoder
     }()
 }
 
 // MARK: - GitHub REST API Response Models
 
 extension GitHubRESTService {
-
-    /// GitHub PR response from REST API
-    struct GitHubPullRequest: Codable {
-        let id: Int
-        let number: Int
-        let title: String
-        let body: String?
-        let state: String
-        let createdAt: Date
-        let updatedAt: Date
-        let mergedAt: Date?
-        let closedAt: Date?
-        let htmlUrl: String
-        let user: GitHubUser
-        let head: GitHubRef
-        let base: GitHubRef
-
-        private enum CodingKeys: String, CodingKey {
-            case id, number, title, body, state
-            case createdAt = "created_at"
-            case updatedAt = "updated_at"
-            case mergedAt = "merged_at"
-            case closedAt = "closed_at"
-            case htmlUrl = "html_url"
-            case user, head, base
-        }
-
-        func toPullRequest(repoPath: String) -> PullRequest {
-            PullRequest(
-                id: String(id),
-                number: number,
-                title: title,
-                author: user.login,
-                state: PRState(from: state, serviceType: .github),
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                mergedAt: mergedAt,
-                closedAt: closedAt,
-                url: URL(string: htmlUrl) ?? URL(string: "https://github.com/\(repoPath)/pull/\(number)")!,
-                sourceBranch: head.ref,
-                targetBranch: base.ref,
-                description: body,
-                repoPath: repoPath,
-                serviceType: .github
-            )
-        }
-    }
 
     /// GitHub user reference
     struct GitHubUser: Codable {
@@ -487,160 +273,6 @@ extension GitHubRESTService {
         private enum CodingKeys: String, CodingKey {
             case login, id
             case avatarUrl = "avatar_url"
-        }
-    }
-
-    /// GitHub branch reference in PR
-    struct GitHubRef: Codable {
-        let ref: String
-        let sha: String
-        let repo: GitHubRefRepo?
-    }
-
-    /// Repository reference in branch ref
-    struct GitHubRefRepo: Codable {
-        let fullName: String
-
-        private enum CodingKeys: String, CodingKey {
-            case fullName = "full_name"
-        }
-    }
-
-    /// GitHub review response
-    struct GitHubReview: Codable {
-        let id: Int
-        let user: GitHubUser
-        let state: String
-        let body: String?
-        let submittedAt: Date?
-
-        private enum CodingKeys: String, CodingKey {
-            case id, user, state, body
-            case submittedAt = "submitted_at"
-        }
-
-        func toPRReview() -> PRReview {
-            PRReview(
-                id: String(id),
-                author: user.login,
-                state: ReviewState(from: state, serviceType: .github),
-                body: body,
-                submittedAt: submittedAt ?? Date()
-            )
-        }
-    }
-
-    /// GitHub comment response
-    struct GitHubComment: Codable {
-        let id: Int
-        let user: GitHubUser
-        let body: String
-        let createdAt: Date
-
-        private enum CodingKeys: String, CodingKey {
-            case id, user, body
-            case createdAt = "created_at"
-        }
-
-        func toPRComment() -> PRComment {
-            PRComment(
-                id: String(id),
-                author: user.login,
-                body: body,
-                createdAt: createdAt
-            )
-        }
-    }
-
-    /// GitHub review comment (inline comment on diff)
-    struct GitHubReviewComment: Codable {
-        let id: Int
-        let user: GitHubUser
-        let body: String
-        let createdAt: Date
-        let path: String?
-        let line: Int?
-
-        private enum CodingKeys: String, CodingKey {
-            case id, user, body, path, line
-            case createdAt = "created_at"
-        }
-
-        func toPRComment() -> PRComment {
-            var commentBody = body
-            if let path = path, let line = line {
-                commentBody = "[\(path):\(line)] \(body)"
-            }
-            return PRComment(
-                id: String(id),
-                author: user.login,
-                body: commentBody,
-                createdAt: createdAt
-            )
-        }
-    }
-
-    /// GitHub commit in PR
-    struct GitHubCommit: Codable {
-        let sha: String
-        let commit: GitHubCommitDetails
-
-        func toPRCommit() -> PRCommit {
-            PRCommit(
-                id: sha,
-                message: commit.message,
-                author: commit.author?.name ?? commit.committer?.name ?? "Unknown",
-                date: commit.author?.date ?? commit.committer?.date ?? Date()
-            )
-        }
-    }
-
-    /// Commit details (nested in GitHubCommit)
-    struct GitHubCommitDetails: Codable {
-        let message: String
-        let author: GitHubCommitAuthor?
-        let committer: GitHubCommitAuthor?
-    }
-
-    /// Commit author info
-    struct GitHubCommitAuthor: Codable {
-        let name: String
-        let email: String
-        let date: Date
-    }
-
-    /// GitHub branch response
-    struct GitHubBranch: Codable {
-        let name: String
-        let commit: GitHubBranchCommit
-        let protected: Bool?
-
-        func toPRBranch(isDefault: Bool) -> PRBranch {
-            PRBranch(
-                name: name,
-                isDefault: isDefault,
-                lastCommitDate: nil // Would need additional API call for commit date
-            )
-        }
-    }
-
-    /// Commit reference in branch
-    struct GitHubBranchCommit: Codable {
-        let sha: String
-        let url: String
-    }
-
-    /// GitHub repository response (for getting default branch)
-    struct GitHubRepository: Codable {
-        let id: Int
-        let name: String
-        let fullName: String
-        let defaultBranch: String
-
-        private enum CodingKeys: String, CodingKey {
-            case id, name
-            case fullName = "full_name"
-            case defaultBranch = "default_branch"
         }
     }
 
@@ -701,8 +333,6 @@ extension GitHubRESTService {
                 state: prState,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
-                mergedAt: pullRequest?.mergedAt,
-                closedAt: closedAt,
                 url: URL(string: htmlUrl) ?? URL(string: "https://github.com/\(repoPath)/pull/\(number)")!,
                 sourceBranch: "unknown", // Not available in search results
                 targetBranch: "unknown",

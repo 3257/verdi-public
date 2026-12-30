@@ -93,7 +93,6 @@ final class GitHubCLIServiceAdapter: GitHostingService, Sendable {
             dateRange: dateRange,
             state: state,
             purpose: "PR search",
-            rawQuery: "",
             involvement: query.involvement,
             requestedTeamPaths: query.requestedTeamPaths
         )
@@ -123,8 +122,6 @@ final class GitHubCLIServiceAdapter: GitHostingService, Sendable {
             state: prState,
             createdAt: item.createdAt,
             updatedAt: item.updatedAt,
-            mergedAt: prState == .merged ? item.createdAt : nil,
-            closedAt: prState == .closed ? item.createdAt : nil,
             url: item.url,
             sourceBranch: item.branch ?? "unknown",
             targetBranch: "main",

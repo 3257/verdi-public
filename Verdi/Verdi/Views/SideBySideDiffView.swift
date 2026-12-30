@@ -414,7 +414,7 @@ struct SideBySideDiffView: View {
                     externalThreadView(thread, leadingPadding: 60)
                         .id("external-\(thread.id)")
                 case .commentEntry(let line):
-                    splitCommentEntryView(for: line)
+                    splitCommentEntryView
                         .id(lineId(for: line))
                 case .code:
                     // Not used in split view
@@ -541,8 +541,7 @@ struct SideBySideDiffView: View {
         .background(rec.line == targetLine ? Color.appAction.opacity(0.15) : Color.clear)
     }
 
-    @ViewBuilder
-    private func splitCommentEntryView(for line: Int) -> some View {
+    private var splitCommentEntryView: some View {
         CommentEntryView(
             viewModel: commentViewModel,
             onSave: { recommendation in
@@ -607,7 +606,7 @@ struct SideBySideDiffView: View {
                     externalThreadView(thread, leadingPadding: 110)
                         .id("external-\(thread.id)")
                 case .commentEntry(let line):
-                    commentEntryView(for: line)
+                    commentEntryView
                         .id(lineId(for: line))
                 case .splitCode:
                     // Not used in unified view
@@ -853,8 +852,7 @@ struct SideBySideDiffView: View {
         .accessibilityIdentifier("diff-external-thread-\(thread.id)")
     }
 
-    @ViewBuilder
-    private func commentEntryView(for line: Int) -> some View {
+    private var commentEntryView: some View {
         CommentEntryView(
             viewModel: commentViewModel,
             onSave: { recommendation in

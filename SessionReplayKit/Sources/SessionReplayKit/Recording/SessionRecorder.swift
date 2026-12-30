@@ -299,8 +299,7 @@ public actor SessionRecorder {
         SessionSnapshot(
             events: events,
             currentScreen: currentScreen,
-            totalEventsRecorded: totalEventsRecorded,
-            isEnabled: isEnabled
+            totalEventsRecorded: totalEventsRecorded
         )
     }
 
@@ -365,12 +364,10 @@ public struct SessionSnapshot: Sendable {
     public let events: [ReplayEvent]
     public let currentScreen: ScreenSnapshot
     public let totalEventsRecorded: Int
-    public let isEnabled: Bool
 
     public static let empty = SessionSnapshot(
         events: [],
         currentScreen: .unknown,
-        totalEventsRecorded: 0,
-        isEnabled: true
+        totalEventsRecorded: 0
     )
 }

@@ -13,10 +13,6 @@ actor TransportLog {
 
     struct InlineCall: Sendable {
         var commitSha: String?
-        var body: String
-        var file: String
-        var line: Int
-        var endLine: Int?
     }
 
     private(set) var reviewCalls: [ReviewCall] = []
@@ -66,8 +62,8 @@ func makePostingCoordinator(
             }
             return isGrouped ? 900 : nil
         },
-        postInlineComment: { commitSha, body, file, line, endLine in
-            await log.recordInline(.init(commitSha: commitSha, body: body, file: file, line: line, endLine: endLine))
+        postInlineComment: { commitSha, _, file, line, _ in
+            await log.recordInline(.init(commitSha: commitSha))
             if failInlineFiles.contains(file) { throw GitHubService.GitHubError.cliError("gh: Validation Failed (HTTP 422)") }
             return 1000 + line
         },
