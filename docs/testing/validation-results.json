@@ -186,7 +186,6 @@
   "manualPending": [
     "Deferred until GitHub transport/account routing can be exercised through mocks: live authentication, posting selected findings, review-thread reply/resolve, and two-account routing. No live writes are in scope.",
     "Deferred until OS notification authorization, delivery, and activation routing can be driven through mocks; request no live permission prompts.",
-    "Deferred until Sentry delivery can be captured through a mock sink; consent and sanitization remain covered by tests.",
     "Deferred until gh/provider readiness has a mock seam for a fresh-profile walkthrough; the fixture onboarding paths are already covered."
   ]
 }

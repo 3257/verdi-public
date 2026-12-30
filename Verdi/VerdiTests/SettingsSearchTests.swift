@@ -200,10 +200,10 @@ struct SettingsSearchTests {
 
     @Test("Search returns named settings below the pane level, with their real destination")
     func deepSearchResults() throws {
-        let privacy = try #require(SettingsSearchItem.results(for: "  PRIVACY   and diagnostics  ").first)
-        #expect(privacy.title == "Privacy and diagnostics")
-        #expect(privacy.pane == .general)
-        #expect(privacy.anchor == "general.privacy")
+        let filters = try #require(SettingsSearchItem.results(for: "  QUERY   filters  ").first)
+        #expect(filters.title == "Query Filters")
+        #expect(filters.pane == .general)
+        #expect(filters.anchor == "general.filters")
 
         let worktrees = try #require(SettingsSearchItem.results(for: "worktree").first {
             $0.id == "review.worktrees"
@@ -238,8 +238,8 @@ struct SettingsSearchTests {
         #expect(worktrees.isFiltering)
         #expect(worktrees.anchors == ["review.worktrees"])
 
-        let privacy = SettingsSearchScope.make(query: "privacy and diagnostics", pane: .general)
-        #expect(privacy.anchors == ["general.privacy"])
+        let filters = SettingsSearchScope.make(query: "query filters", pane: .general)
+        #expect(filters.anchors == ["general.filters"])
 
         let wrongReviewPage = SettingsSearchScope.make(query: "worktree", pane: .review, reviewPage: .review)
         #expect(wrongReviewPage.anchors.isEmpty)

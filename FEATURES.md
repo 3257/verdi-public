@@ -160,11 +160,10 @@ Codex authentication is checked through `codex login status` using the selected 
 
 ## Diagnostics
 
-- **Diagnostics consent in setup** -- A skippable guide offers an optional diagnostics choice that defaults off while connecting GitHub, selecting a review provider and adding the first repository.
+- **Setup guide** -- A skippable guide connects GitHub, selects a review provider and adds the first repository.
 - **Session recording** -- User actions, screen views and operations are recorded locally with SessionReplayKit and can be copied as JSONL or readable text for debugging.
-- **Crash reporting consent** -- A single optional "Help improve Verdi" choice appears in first-run setup and Settings → General. It defaults off; only an explicit opt-in enables configured Sentry reporting. The same choice gates future usage signals; Verdi currently sends no usage analytics. Local diagnostics remain available when off.
-- **Crash reporting** -- When enabled and configured with `SENTRY_DSN`, Sentry receives crashes, non-fatal error domains and codes, and breadcrumbs of the app's log lines, which name repositories and PR numbers. The Sentry SDK's own records of network requests are off. Arbitrary error details stay local, default PII collection is disabled, and without consent or a DSN diagnostics stay local.
-- **Debug pane** -- Recording on or off, copy or clear the session logs, session statistics, Sentry test actions, and Recent Commands: every gh, git and provider command the app ran, with exit status, a "failures only" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).
+- **No diagnostics leave the Mac** -- Verdi sends no crash reports, usage analytics or log lines to any service. Session logs and command history stay local until you copy them.
+- **Debug pane** -- Recording on or off, copy or clear the session logs, session statistics, and Recent Commands: every gh, git and provider command the app ran, with exit status, a "failures only" filter, copyable one line at a time or as a block (prompt bodies and tokens left out).
 - **Stale lock sweep** -- Worktree locks left behind by a crash are released at launch, and can be released by hand from Settings → Review.
 - **Bug report in one click** -- Settings → Debug → Copy bug report gathers versions, the settings that shape behaviour, the Health results, the recent commands and the session log into one block, with home folder names, e-mail addresses and tokens removed. Every command the app runs is also written to the session log as it finishes.
 - **Errors you can reproduce** -- A failed post shows the message, the exact command that failed and a likely cause (moved repository, missing scope, comment outside the diff, rate limit), with Copy details.

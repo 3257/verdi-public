@@ -1,5 +1,4 @@
 import Foundation
-import Sentry
 import Testing
 @testable import Verdi
 
@@ -67,15 +66,6 @@ struct LogRedactorPostingTests {
     func lookalikesAreKept(text: String) {
         #expect(LogRedactor.maskSecrets(text) == text)
         #expect(LogRedactor.scrubForPosting(text, homeDirectory: "/Users/alice") == text)
-    }
-
-    @Test("Sentry records no request URLs: network breadcrumbs and failed-request events are off")
-    func sentryRecordsNoRequestURLs() {
-        let options = Options()
-        SentryStartOptions.apply(to: options, dsn: "https://public@example.invalid/1")
-        #expect(!options.enableNetworkBreadcrumbs)
-        #expect(!options.enableCaptureFailedRequests)
-        #expect(!options.sendDefaultPii)
     }
 
     @Test("Log text still drops personal data")

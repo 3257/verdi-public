@@ -17,8 +17,6 @@ public struct VerdiApp: App {
         UITourScreenshotBridge.shared.start()
         ViewTreeDump.startIfRequested()
 #endif
-        // The provider reads its own configuration and starts only after opt-in.
-        CrashReportingService.shared.configure()
 
         // The `verdi` command line tool reaches the app through this socket.
         CLICommandServer.shared.startForApp()

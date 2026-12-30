@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_sources": {
-    "FEATURES.md": "030d23f9de95d5f75f9814fa27a926c3e5d134d4db8a312da1e426a397105484"
+    "FEATURES.md": "51185fc7ba70d0f6cd27aea4493af062e8a974e859f48525e5bf121c4f9d595f"
   },
   "flows": [
     {
@@ -10,7 +10,7 @@
       "mode": "manual",
       "features": [
         "First-run setup",
-        "Diagnostics consent in setup"
+        "Setup guide"
       ],
       "preconditions": "Use a disposable fresh profile with no configured repositories, reviews or saved queries. Exercise fixture states for missing gh/provider, provider sign-in required, ready prerequisites, Skip, Done and reopening Settings. Live GitHub and provider accounts are deferred; do not use a real profile to complete this flow.",
       "steps": [
@@ -1321,39 +1321,25 @@
       "cleanup": "Restore recorder setting and clipboard; keep generated logs local."
     },
     {
-      "id": "crash-reporting",
-      "title": "Validate optional Sentry configuration",
+      "id": "no-remote-diagnostics",
+      "title": "Confirm that no diagnostics leave the Mac",
       "mode": "manual",
       "features": [
-        "First-run setup",
-        "Crash reporting consent",
-        "Crash reporting"
+        "No diagnostics leave the Mac"
       ],
-      "preconditions": "Dedicated test app build/config and approved telemetry destination; isolated local recorder.",
+      "preconditions": "A build from this repository and a network monitor that records the app's outgoing connections.",
       "steps": [
         {
-          "action": "Launch a fresh install with a test SENTRY_DSN and inspect first-run setup.",
-          "expected": "Help improve Verdi is off by default; skipping setup records a decline and Sentry remains inactive."
+          "action": "Complete first-run setup and open Settings → General and Debug.",
+          "expected": "No diagnostics or crash reporting choice appears."
         },
         {
-          "action": "Enable the choice in first-run setup, then disable it again in Settings → General.",
-          "expected": "The setting persists across relaunch, Sentry collection follows the explicit choice, and the local diagnostic recorder remains available."
-        },
-        {
-          "action": "Launch without SENTRY_DSN and trigger a controlled nonfatal fixture.",
-          "expected": "App works and local diagnostic evidence exists without remote reporting."
-        },
-        {
-          "action": "Launch configured test build and send a test nonfatal event.",
-          "expected": "With consent enabled, the event and expected breadcrumbs appear at the test telemetry destination."
-        },
-        {
-          "action": "Trigger a controlled crash, relaunch and inspect reporting.",
-          "expected": "Crash is delivered after relaunch with the intended test context."
+          "action": "Run a fixture review and trigger a logged error, while the monitor records connections.",
+          "expected": "The app connects only to GitHub and the configured review provider; the error appears in the local session log."
         }
       ],
-      "evidence": "Crash/nonfatal report IDs and local logs; OS crash dialog screenshot optional. This is excluded from fast tours.",
-      "cleanup": "Close only test app and remove test telemetry/config according to test environment policy."
+      "evidence": "The monitor's connection list and the local session log. This is excluded from fast tours.",
+      "cleanup": "Stop the monitor and close only the test app."
     },
     {
       "id": "bug-report",

@@ -16,7 +16,7 @@ struct FeatureCatalogTests {
         #expect(VerdiResources.text(named: "PaletteLicenses", withExtension: "txt")?.contains("MIT License") == true)
         let notices = VerdiResources.text(named: "THIRD_PARTY_NOTICES", withExtension: "md")
         #expect(notices?.hasPrefix("# Third-party notices") == true)
-        #expect(notices?.contains("Copyright (c) 2015 Sentry") == true)
+        #expect(notices?.contains("PaletteLicenses.txt") == true)
         #expect(VerdiResources.text(named: "NoSuchFile", withExtension: "txt") == nil)
     }
     private let sample = """

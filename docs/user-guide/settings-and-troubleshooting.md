@@ -4,7 +4,7 @@
 
 **Settings** has panes for General, Layout, Repositories, Review, Watch, Notes & Findings, Health, Insights, Debug, and About.
 Use **Search Settings** to find controls inside those panes. Results appear under the matching pane
-with a page path; click a result to open its section. For example, **Privacy and diagnostics** goes
+with a page path; click a result to open its section. For example, **Query Filters** goes
 to General, while **Review Worktrees** opens Review → Advanced. The right pane filters to matching
 sections while you search. Search also covers explanatory sentences, control labels and loaded content such as Health
 results, repository names and notes, with matching words highlighted throughout. Built-in copy is
