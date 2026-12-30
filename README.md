@@ -273,7 +273,7 @@ You choose which PRs to review. Verdi posts findings only after you confirm them
 
 Verdi has no packaged download yet. You build it from source, which takes a few minutes.
 
-**You need:** macOS 14 or later, a current Xcode (verified with Xcode 26.3 and 27.2; CI uses the `macos-latest` runner), the [GitHub CLI](https://cli.github.com/) signed in, and one review provider: [Claude Code](https://claude.com/claude-code), [Codex CLI](https://github.com/openai/codex), or a custom CLI.
+**You need:** macOS 14 or later, a current Xcode (verified with Xcode 27.2; CI uses the `macos-latest` runner), the [GitHub CLI](https://cli.github.com/) signed in, and one review provider: [Claude Code](https://claude.com/claude-code), [Codex CLI](https://github.com/openai/codex), or a custom CLI.
 
 1. Clone the repository and open the project.
 
