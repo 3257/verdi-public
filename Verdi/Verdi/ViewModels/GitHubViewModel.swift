@@ -431,7 +431,6 @@ final class GitHubViewModel {
             dateRange: dateRange,
             state: prState,
             purpose: "PR search",
-            rawQuery: "All last \(timeValue) \(timeUnit.rawValue)",
             involvement: .any,
             requestedTeamPaths: []
         )

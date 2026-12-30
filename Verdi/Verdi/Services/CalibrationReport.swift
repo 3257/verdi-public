@@ -4,7 +4,6 @@ import Foundation
 
 /// One review, flattened from the files on disk into what the report needs
 struct ReviewSample: Equatable, Sendable {
-    var id: UUID? = nil
     var provider: PRReviewProviderType? = nil
     let reviewedAt: Date
     let repoPath: String
@@ -334,7 +333,6 @@ enum CalibrationLoader {
         let provider = review.providerType ?? pack?.providerType
         let ledgerEntry = ReviewLedgerEntry(review: review, findingCount: recommendations.count, tier: pack?.tier, providerType: provider)
         return ReviewSample(
-            id: review.id,
             provider: provider,
             reviewedAt: review.reviewedAt,
             repoPath: review.repoPath,
@@ -375,7 +373,6 @@ enum CalibrationLoader {
             }
             samples.append(contentsOf: ledgerOnly.map { entry in
                 ReviewSample(
-                    id: entry.id,
                     provider: entry.providerType,
                     reviewedAt: entry.reviewedAt,
                     repoPath: entry.repoPath,

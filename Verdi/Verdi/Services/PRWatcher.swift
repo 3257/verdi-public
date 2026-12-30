@@ -680,7 +680,6 @@ final class PRWatcher {
         let prNumber: String
         let prTitle: String
         let repoPath: String
-        let prURL: URL
         let detail: String
     }
     private var notices: [CheckNotice] = []
@@ -819,7 +818,7 @@ final class PRWatcher {
             let query = ParsedQuery(
                 source: .github, ticketPrefix: nil,
                 dateRange: DateInterval(start: environment.now.addingTimeInterval(-365 * 86_400), end: environment.now),
-                state: .open, purpose: "watch", rawQuery: authors.isEmpty ? "needs me" : "by watched authors",
+                state: .open, purpose: "watch",
                 involvement: authors.isEmpty ? .needsMe : .any
             )
             let items: [WorkItem]
@@ -898,7 +897,7 @@ final class PRWatcher {
                                 let flag = "\(key)@\(item.headSha ?? "")"
                                 if notReadyFlagged[flag] != report.signature {
                                     notReadyFlagged[flag] = report.signature
-                                    notices.append(CheckNotice(kind: .notReady, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, prURL: item.url, detail: report.summary))
+                                    notices.append(CheckNotice(kind: .notReady, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, detail: report.summary))
                                     journal(.notReady, item: item, repoPath: repo.repoPath, prNumber: prNumber,
                                             note: report.summary, details: report.issues.map(\.detail))
                                 }
@@ -919,7 +918,7 @@ final class PRWatcher {
                         scheduleQueueSave()
                     } else {
                         handledHeads[key] = item.headSha ?? ""
-                        notices.append(CheckNotice(kind: .needsYou, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, prURL: item.url,
+                        notices.append(CheckNotice(kind: .needsYou, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath,
                                                    detail: decision == .incrementalReview ? "new commits since your last review"
                                                        : byWatchedAuthor ? "opened by a watched author" : "your review was requested"))
                         journal(.needsYou, item: item, repoPath: repo.repoPath, prNumber: prNumber,
@@ -968,7 +967,7 @@ final class PRWatcher {
             let posted = await postAutomatically(saved, item: item, key: key, store: store)
             if let posted { record("#\(prNumber) \(repo.displayName): \(posted)") }
             let outcome = [saved.findingOutcomes?.shortSummary, posted].compactMap { $0 }.joined(separator: " · ")
-            notices.append(CheckNotice(kind: .reviewed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, prURL: item.url,
+            notices.append(CheckNotice(kind: .reviewed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath,
                                        detail: outcome.isEmpty ? "\(kind) finished" : outcome))
             journal(incrementalFrom == nil ? .reviewed : .reviewedDelta, item: item, repoPath: repo.repoPath, prNumber: prNumber,
                     reviewId: saved.id, note: outcome.isEmpty ? nil : outcome)
@@ -980,7 +979,7 @@ final class PRWatcher {
                 // The other review's result decides; the next check sees it
                 handledHeads.removeValue(forKey: key)
             } else if case ReviewGateError.oversized = error {
-                notices.append(CheckNotice(kind: .oversized, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, prURL: item.url,
+                notices.append(CheckNotice(kind: .oversized, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath,
                                            detail: "above the size limit; not reviewed automatically"))
                 journal(.oversized, item: item, repoPath: repo.repoPath, prNumber: prNumber, note: error.localizedDescription)
             } else {
@@ -999,7 +998,7 @@ final class PRWatcher {
                     record("#\(prNumber) \(repo.displayName): failed \(failure.attempts) times on this commit; "
                         + "not retried until a new push")
                 }
-                notices.append(CheckNotice(kind: .failed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, prURL: item.url, detail: error.localizedDescription))
+                notices.append(CheckNotice(kind: .failed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath, detail: error.localizedDescription))
                 journal(.failed, item: item, repoPath: repo.repoPath, prNumber: prNumber, note: error.localizedDescription)
             }
         }
@@ -1063,7 +1062,7 @@ final class PRWatcher {
             PRWatchSettings.setAutoPostPendingApproval(nil, for: key, in: defaults)
             return
         }
-        guard await openThreadsOfOthers(item: item, review: review) == nil else { return }
+        guard await openThreadsOfOthers(review: review) == nil else { return }
         let outcome = await environment.postAutomaticReview(
             [], verdict: .approve,
             summary: WatcherAutoPost.summary(
@@ -1078,7 +1077,7 @@ final class PRWatcher {
         let note = "approved automatically: the open review threads are resolved"
         record("#\(prNumber) \(repo.displayName): \(note)")
         notices.append(CheckNotice(kind: .reviewed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath,
-                                   prURL: item.url, detail: note))
+                                   detail: note))
         journal(.reviewed, item: item, repoPath: repo.repoPath, prNumber: prNumber, reviewId: review.id, note: note)
     }
 
@@ -1093,7 +1092,7 @@ final class PRWatcher {
         record("#\(prNumber) \(repo.displayName): \(note)")
         if approval?.posted == true {
             notices.append(CheckNotice(kind: .reviewed, prNumber: prNumber, prTitle: item.title, repoPath: repo.repoPath,
-                                       prURL: item.url, detail: note))
+                                       detail: note))
         }
         journal(.reviewed, item: item, repoPath: repo.repoPath, prNumber: prNumber, reviewId: review.id, note: note)
     }
@@ -1109,7 +1108,7 @@ final class PRWatcher {
               await environment.approvalStands(repoPath: review.repoPath, prNumber: review.prNumber, login: login) == false
         else { return nil }
         if PRWatchSettings.autoPostDryRun(in: defaults) { return ("dry run: would approve again", false) }
-        if let threads = await openThreadsOfOthers(item: item, review: review) {
+        if let threads = await openThreadsOfOthers(review: review) {
             return ("not approved again: \(threads)", false)
         }
         // The approval must name the new head; one on the reviewed commit is stale on GitHub
@@ -1127,7 +1126,7 @@ final class PRWatcher {
     }
 
     /// Open review threads by other people and bots, when the approval must wait for them
-    private func openThreadsOfOthers(item: WorkItem, review: ReviewedPR) async -> String? {
+    private func openThreadsOfOthers(review: ReviewedPR) async -> String? {
         guard PRWatchSettings.autoPostWaitForThreads(in: environment.defaults) else { return nil }
         let login = await environment.currentIdentity(repoPath: review.repoPath)?.login
         let report = await environment.readinessReport(
@@ -1176,12 +1175,12 @@ final class PRWatcher {
         var waitsForThreads = false
         switch plan {
         case .approve:
-            if let threads = await openThreadsOfOthers(item: item, review: review) {
+            if let threads = await openThreadsOfOthers(review: review) {
                 plan = .hold("not approved yet: \(threads); Verdi approves when they are resolved")
                 waitsForThreads = true
             }
         case .comment(let ids, approve: true):
-            if await openThreadsOfOthers(item: item, review: review) != nil {
+            if await openThreadsOfOthers(review: review) != nil {
                 plan = .comment(ids, approve: false)
                 waitsForThreads = true
             }

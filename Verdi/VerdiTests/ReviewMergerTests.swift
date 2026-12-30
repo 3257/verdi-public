@@ -1633,7 +1633,7 @@ struct PullRequestRoundTripTests {
     func roundTrip() {
         let pr = PullRequest(
             id: "1", number: 1, title: "T", author: "a", state: .open, createdAt: Date(), updatedAt: Date(),
-            mergedAt: nil, closedAt: nil, url: URL(string: "https://x/1")!, sourceBranch: "b", targetBranch: "main",
+            url: URL(string: "https://x/1")!, sourceBranch: "b", targetBranch: "main",
             description: nil, repoPath: "o/r", serviceType: .github,
             changedFiles: ["A.swift"], reviewRequests: ["org/team"], assignees: ["me"], isDraft: true
         )
@@ -2447,7 +2447,7 @@ struct ClaudeConfigTests {
     func account() {
         let json = Data(#"{"oauthAccount":{"emailAddress":"me@example.com","organizationName":"Acme","displayName":"Me"},"other":1}"#.utf8)
         let account = ClaudeConfigSettings.parseAccount(json)
-        #expect(account == ClaudeConfigSettings.Account(email: "me@example.com", organization: "Acme", displayName: "Me"))
+        #expect(account == ClaudeConfigSettings.Account(email: "me@example.com", organization: "Acme"))
         #expect(account?.label == "me@example.com (Acme)")
         #expect(ClaudeConfigSettings.parseAccount(Data("{}".utf8)) == nil)
     }
@@ -2456,7 +2456,7 @@ struct ClaudeConfigTests {
     func health() {
         #expect(HealthChecker.claudeConfigCheck(summary: "x", directoryExists: false, account: nil).state == .error)
         #expect(HealthChecker.claudeConfigCheck(summary: "x", directoryExists: true, account: nil).state == .warning)
-        let ok = HealthChecker.claudeConfigCheck(summary: "Personal, me@x", directoryExists: true, account: .init(email: "me@x", organization: nil, displayName: nil))
+        let ok = HealthChecker.claudeConfigCheck(summary: "Personal, me@x", directoryExists: true, account: .init(email: "me@x", organization: nil))
         #expect(ok.state == .ok && ok.detail == "Personal, me@x")
     }
 }
@@ -2635,7 +2635,7 @@ struct PRListFilterTests {
 @Suite("Watcher Notifications")
 struct WatcherNotificationTests {
     private func notice(_ kind: PRWatcher.CheckNotice.Kind, _ n: String, repo: String = "o/sample-ios", detail: String = "d") -> PRWatcher.CheckNotice {
-        PRWatcher.CheckNotice(kind: kind, prNumber: n, prTitle: "T\(n)", repoPath: repo, prURL: URL(string: "https://x/\(n)")!, detail: detail)
+        PRWatcher.CheckNotice(kind: kind, prNumber: n, prTitle: "T\(n)", repoPath: repo, detail: detail)
     }
 
     @Test("A single notice keeps its own title; several fold into one summary")

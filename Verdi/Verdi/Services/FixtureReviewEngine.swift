@@ -29,7 +29,6 @@ enum FixtureReviewEngine {
         let toolCalls: [(name: String, summary: String)]
         let usage: ReviewUsage
         let sessionId: String
-        let model: String
     }
 
     static func fakeReviewOutput(repoPath: String, prNumber: String) -> FakeReviewOutput? {
@@ -52,8 +51,7 @@ enum FixtureReviewEngine {
             markdown: markdown,
             toolCalls: calls,
             usage: usage,
-            sessionId: json["sessionId"] as? String ?? "fake-sess-\(number)",
-            model: json["model"] as? String ?? ""
+            sessionId: json["sessionId"] as? String ?? "fake-sess-\(number)"
         )
     }
 

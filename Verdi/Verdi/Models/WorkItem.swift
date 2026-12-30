@@ -9,13 +9,11 @@ struct WorkItem: Identifiable, Hashable, Sendable {
     let author: String
     let createdAt: Date
     let updatedAt: Date  // When the item was last updated
-    let resolvedAt: Date?  // When the item was resolved/completed
     let url: URL
     let status: String?
     var description: String?
     let repoPath: String?  // GitHub repository path (e.g., "owner/repo-name")
     let branch: String?    // Branch name (for GitHub PRs)
-    let components: [String]  // Components (e.g., ["iOS", "Android"])
     let serviceType: GitServiceType?  // Git hosting service type
     var changedFiles: [String] = []   // Files the PR touches (GitHub PRs, up to the API's 100-file cap)
     var overlaps: [PROverlap] = []    // Other open PRs in the listing touching the same files
@@ -33,20 +31,18 @@ struct WorkItem: Identifiable, Hashable, Sendable {
         case github
     }
 
-    init(id: String, title: String, source: Source, author: String, createdAt: Date, updatedAt: Date? = nil, resolvedAt: Date? = nil, url: URL, status: String?, description: String?, repoPath: String? = nil, branch: String? = nil, components: [String] = [], serviceType: GitServiceType? = nil) {
+    init(id: String, title: String, source: Source, author: String, createdAt: Date, updatedAt: Date? = nil, url: URL, status: String?, description: String?, repoPath: String? = nil, branch: String? = nil, serviceType: GitServiceType? = nil) {
         self.id = id
         self.title = title
         self.source = source
         self.author = author
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt  // Default to createdAt if not provided
-        self.resolvedAt = resolvedAt
         self.url = url
         self.status = status
         self.description = description
         self.repoPath = repoPath
         self.branch = branch
-        self.components = components
         self.serviceType = serviceType
     }
 
@@ -95,7 +91,6 @@ struct ParsedQuery {
     let dateRange: DateInterval
     let state: QueryState
     let purpose: String
-    let rawQuery: String
     /// Relation to the signed-in person; `.any` means no filter
     var involvement: QueryInvolvement = .any
     /// GitHub teams whose review requests should be included; empty means any team

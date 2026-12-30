@@ -111,7 +111,6 @@ enum GitHubRepositoryAccessParser {
 }
 
 final class GitHubService: Sendable {
-    private let credentialStore: CredentialStoreProtocol
     private let repoPath: String
     private let processRunner: any ProcessRunning
     private let ghExecutable: @Sendable () -> URL?
@@ -124,7 +123,6 @@ final class GitHubService: Sendable {
         ghExecutable: @escaping @Sendable () -> URL? = { ExecutableFinder.find("gh") },
         processConfigurator: (@Sendable (Process, String?) -> Void)? = nil
     ) {
-        self.credentialStore = credentialStore
         self.repoPath = repoPath
         self.processRunner = processRunner
         self.ghExecutable = ghExecutable
@@ -465,23 +463,6 @@ final class GitHubService: Sendable {
             closedAt: response.closedAt.flatMap { formatter.date(from: $0) },
             checkedAt: checkedAt
         )
-    }
-
-    // MARK: - Branch Fetching
-
-    /// Represents a GitHub branch
-    struct Branch: Identifiable, Hashable {
-        let id: String
-        let name: String
-        let isDefault: Bool
-        let lastCommitDate: Date?
-
-        init(name: String, isDefault: Bool = false, lastCommitDate: Date? = nil) {
-            self.id = name
-            self.name = name
-            self.isDefault = isDefault
-            self.lastCommitDate = lastCommitDate
-        }
     }
 
     // MARK: - Comment Posting

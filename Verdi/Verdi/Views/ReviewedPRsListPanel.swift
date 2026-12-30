@@ -6,7 +6,6 @@ struct PRReviewGroup: Identifiable {
     let id: String  // "prNumber-repoPath"
     let prNumber: String
     let prTitle: String
-    let prURL: URL
     let repoPath: String
     let author: String
     let reviews: [ReviewedPR]  // Sorted newest first
@@ -149,7 +148,6 @@ struct ReviewedPRsListPanel: View {
                 id: "\(latest.prNumber)-\(latest.repoPath)",
                 prNumber: latest.prNumber,
                 prTitle: latest.prTitle,
-                prURL: latest.prURL,
                 repoPath: latest.repoPath,
                 author: latest.author,
                 reviews: sortedReviews,

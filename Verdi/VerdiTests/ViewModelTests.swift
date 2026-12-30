@@ -330,7 +330,7 @@ struct GitHubViewModelRequestTests {
             if repo == slowRepo { await withCheckedContinuation { pending = $0 } }
             let pullRequest = PullRequest(
                 id: repo, number: 1, title: "PR in \(repo)", author: "author", state: .open,
-                createdAt: FixedClock.now, updatedAt: FixedClock.now, mergedAt: nil, closedAt: nil,
+                createdAt: FixedClock.now, updatedAt: FixedClock.now,
                 url: URL(string: "https://github.com/\(repo)/pull/1")!, sourceBranch: "feature",
                 targetBranch: "main", description: nil, repoPath: repo, serviceType: .github
             )

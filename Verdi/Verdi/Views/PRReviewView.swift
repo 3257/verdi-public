@@ -517,21 +517,17 @@ struct ReviewConversationView: View {
                             subtitle: "New GitHub replies and threads; they did not influence the saved review",
                             threads: sinceReviewThreads,
                             marksNew: true,
-                            canReply: snapshot == nil || live != nil,
-                            onReply: postReply,
-                            onSetResolved: setThreadResolved
+                            canReply: snapshot == nil || live != nil
                         )
                         conversationSection(
                             "Open threads",
                             subtitle: snapshot == nil ? "Current unresolved inline discussion" : "Unresolved inline discussion at review time",
                             threads: openThreads,
-                            canReply: snapshot == nil || live != nil,
-                            onReply: postReply,
-                            onSetResolved: setThreadResolved
+                            canReply: snapshot == nil || live != nil
                         )
                         conversationSection(
                             "General discussion", subtitle: "PR comments and review summaries", threads: generalDiscussion,
-                            canReply: false, onReply: postReply, onSetResolved: setThreadResolved
+                            canReply: false
                         )
 
                         if !archivedThreads.isEmpty {
@@ -655,9 +651,7 @@ struct ReviewConversationView: View {
         subtitle: String,
         threads: [ReviewConversationThread],
         marksNew: Bool = false,
-        canReply: Bool,
-        onReply: @escaping (Int, String) async throws -> Void,
-        onSetResolved: @escaping (String, Bool) async throws -> Void
+        canReply: Bool
     ) -> some View {
         if !threads.isEmpty {
             VStack(alignment: .leading, spacing: 10) {

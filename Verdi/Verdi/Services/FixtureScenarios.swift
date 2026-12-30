@@ -460,7 +460,7 @@ final class FixtureScenarioRunner {
             createdAt: Date(timeIntervalSince1970: 1_700_000_000), updatedAt: nil,
             url: URL(string: "https://github.com/fixture/repo-a/pull/\(id)")!,
             status: "open", description: nil, repoPath: "fixture/repo-a",
-            branch: "feature", components: [], serviceType: .github
+            branch: "feature", serviceType: .github
         )
         item.reviewRequests = requests
         item.assignees = assignees
@@ -775,9 +775,9 @@ final class FixtureScenarioRunner {
         FixtureEvidence.record("overlap.assert", ["shared": withOverlap.joined(separator: ","), "unrelated": withoutOverlap.joined(separator: ",")])
 
         // Review summaries arrive on the detail endpoint
-        let detail = try? await fake.getPullRequest(repoPath: "fixture/repo-a", number: 1)
-        let approved = (detail?.reviews ?? []).filter { $0.state == .approved }.count
-        let changes = (detail?.reviews ?? []).filter { $0.state == .changesRequested }.count
+        let states = (try? await fake.reviewStates(repoPath: "fixture/repo-a", number: 1)) ?? []
+        let approved = states.filter { $0 == .approved }.count
+        let changes = states.filter { $0 == .changesRequested }.count
         assert(approved == 1 && changes == 1, "approval + change request map from fixture")
         FixtureEvidence.record("pr.reviews.assert", ["approved": String(approved), "changes": String(changes)])
         await screenshot("04-overlap")

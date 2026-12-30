@@ -225,7 +225,7 @@ enum ReviewNotesLayout {
 
     /// The readable mirror. Generated on every export and never read back, so editing it by hand
     /// changes nothing; the JSON beside it is what syncs.
-    static func markdown(for notes: [ReviewNote], repoPath: String?, now: Date = Date()) -> String {
+    static func markdown(for notes: [ReviewNote], repoPath: String?) -> String {
         var lines = ["# Review notes\(repoPath.map { " for \($0)" } ?? " (all repositories)")", ""]
         lines.append("Written by Verdi from `\(basename(for: repoPath)).json`, which is the copy that syncs.")
         lines.append("Edit the notes in the app; this file is regenerated and hand edits here are lost.")
@@ -285,7 +285,6 @@ enum ReviewNotesSync {
     /// One place notes are written to, with the notes that belong there
     struct Target: Equatable, Sendable {
         var directory: URL
-        var repoPath: String?
         var notes: [ReviewNote]
     }
 
@@ -298,7 +297,7 @@ enum ReviewNotesSync {
             guard !path.isEmpty else { return ([], ["No notes folder chosen."]) }
             let directory = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
             // One folder holds every repository's file, so a single target carries them all
-            return ([Target(directory: directory, repoPath: nil, notes: notes)], [])
+            return ([Target(directory: directory, notes: notes)], [])
 
         case .inRepository:
             let folder = ReviewNotesSyncSettings.repositoryFolder
@@ -311,7 +310,7 @@ enum ReviewNotesSync {
                     problems.append("\(repository.repoPath): no local clone, so its notes have nowhere to go.")
                     continue
                 }
-                targets.append(Target(directory: clone.appending(path: folder), repoPath: repository.repoPath, notes: mine))
+                targets.append(Target(directory: clone.appending(path: folder), notes: mine))
             }
             let global = notes.filter { $0.repoPath == nil }
             if !global.isEmpty {

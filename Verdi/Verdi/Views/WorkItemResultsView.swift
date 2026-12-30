@@ -9,7 +9,6 @@ struct WorkItemResultsView: View {
     let isLoading: Bool
     let isLoadingMore: Bool
     let canLoadMore: Bool
-    let errorMessage: String?
     let onItemSelected: (WorkItem) -> Void
     var onItemAppeared: ((WorkItem) -> Void)?
     var onLoadMore: (() -> Void)?
@@ -116,7 +115,6 @@ struct WorkItemResultsView: View {
         isLoading: Bool,
         isLoadingMore: Bool = false,
         canLoadMore: Bool = false,
-        errorMessage: String?,
         searchText: Binding<String>,
         repoFilter: Binding<String?>,
         openItemID: String? = nil,
@@ -134,7 +132,6 @@ struct WorkItemResultsView: View {
         self.isLoading = isLoading
         self.isLoadingMore = isLoadingMore
         self.canLoadMore = canLoadMore
-        self.errorMessage = errorMessage
         self.onItemSelected = onItemSelected
         self.onItemAppeared = onItemAppeared
         self.onLoadMore = onLoadMore

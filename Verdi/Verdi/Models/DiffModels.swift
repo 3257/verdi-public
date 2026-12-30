@@ -164,12 +164,10 @@ struct DiffSegment: Identifiable, Hashable {
     /// `ForEach` replace every code block on any checkbox click or progress event.
     let id: UUID
     let lines: [DiffLine]
-    let endLineNumber: Int?
 
     init(lines: [DiffLine]) {
         self.id = lines.first?.id ?? UUID()
         self.lines = lines
-        self.endLineNumber = lines.last?.newLineNumber
     }
 }
 
@@ -178,12 +176,10 @@ struct SplitDiffSegment: Identifiable, Hashable {
     /// The first pair's line id, stable across renders for the same reason as `DiffSegment.id`
     let id: UUID
     let pairs: [LinePair]
-    let endLineNumber: Int?
 
     init(pairs: [LinePair]) {
         self.id = pairs.first.flatMap { $0.old?.id ?? $0.new?.id } ?? UUID()
         self.pairs = pairs
-        self.endLineNumber = pairs.last?.new?.newLineNumber ?? pairs.last?.old?.oldLineNumber
     }
 }
 
