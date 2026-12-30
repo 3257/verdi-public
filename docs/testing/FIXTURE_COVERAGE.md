@@ -120,8 +120,8 @@ python3 scripts/validate_fixture_evidence.py --evidence artifacts/ui-tour/operat
 4. **Validator** (`scripts/validate_fixture_evidence.py`): add the scenario's ops
    to `REQUIRED_OPS`, then `python3 scripts/evidence_manifest.py generate` to
    refresh the committed manifests.
-5. **CI** (`.github/workflows/fixture-tests.yml`): add the scenario to the matrix
-   list. One line; generate/run/validate/upload are shared.
+5. **CI** (`.github/workflows/fixture-tests.yml`): add the scenario to the
+   `SCENARIOS` list. One job builds the fixture app and runs every scenario in turn.
 6. **Docs**: extend the `COVERAGE` map in `scripts/fixture_coverage_table.py` and
    re-paste the table above.
 
