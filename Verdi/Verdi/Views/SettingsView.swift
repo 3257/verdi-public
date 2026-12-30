@@ -433,20 +433,6 @@ struct SettingsSection<Content: View>: View {
     }
 }
 
-struct SettingsLabeledContent: View {
-    let title: String
-    let value: String
-
-    init(_ title: String, value: String) {
-        self.title = title
-        self.value = value
-    }
-
-    var body: some View {
-        LabeledContent { SettingsSearchableText(value) } label: { SettingsSearchableText(title) }
-    }
-}
-
 /// Search indexes field labels and prompts, never editable values or credentials.
 struct SettingsTextField: View {
     let title: String
@@ -741,37 +727,6 @@ private struct SettingsPaneView: View {
 }
 
 // MARK: - Shared Components
-
-/// Shows the source of a credential value (App Settings, Environment Variable, or Not Set)
-struct SourceIndicator: View {
-    let source: CredentialStore.CredentialSource
-
-    var body: some View {
-        SettingsSearchableText(source.rawValue)
-            .font(AppTypography.font(.caption2))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(backgroundColor)
-            .foregroundStyle(foregroundColor)
-            .clipShape(RoundedRectangle(cornerRadius: AppCornerRadius.compact, style: .continuous))
-    }
-
-    private var backgroundColor: Color {
-        switch source {
-        case .appSettings: return .appPrimary.opacity(0.2)
-        case .environmentVariable: return Color.appSuccess.opacity(0.2)
-        case .notSet: return .gray.opacity(0.2)
-        }
-    }
-
-    private var foregroundColor: Color {
-        switch source {
-        case .appSettings: return .appPrimary
-        case .environmentVariable: return Color.appSuccess
-        case .notSet: return .gray
-        }
-    }
-}
 
 /// A toggle row for feature flags with icon, name, and description
 struct FeatureToggleRow: View {

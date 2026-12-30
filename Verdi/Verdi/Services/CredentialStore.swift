@@ -14,13 +14,6 @@ struct GitHubTokenProfile: Identifiable, Hashable, Sendable {
 /// Sendable so services that run off the main actor can hold a store; the implementations are
 /// backed by the Keychain and UserDefaults, which are safe to call from any thread
 protocol CredentialStoreProtocol: Sendable {
-    // MARK: - GitHub Settings
-    var githubRepo: String? { get set }
-    var githubToken: String? { get set }
-
-    func githubRepoSource() -> CredentialStore.CredentialSource
-    func githubTokenSource() -> CredentialStore.CredentialSource
-
     // MARK: - Bitrise Settings
     /// Bitrise personal access token. Read only to look up the failing tests of an optional check.
     var bitriseToken: String? { get set }
@@ -28,10 +21,7 @@ protocol CredentialStoreProtocol: Sendable {
     // MARK: - Instance-Specific GitHub Credentials
     func githubToken(for instance: ConfiguredGitHubInstance) -> String?
     func setGithubToken(_ value: String?, for instance: ConfiguredGitHubInstance)
-    func deleteCredentials(for instance: ConfiguredGitHubInstance)
     func hasCredentials(for instance: ConfiguredGitHubInstance) -> Bool
-    @discardableResult
-    func migrateLegacyCredentials(to instance: ConfiguredGitHubInstance) -> Bool
     /// Token the app should actually use for GitHub requests. Resolution order:
     /// instance token in Keychain → legacy global token in Keychain.
     func effectiveGithubToken(for instance: ConfiguredGitHubInstance) -> String?
@@ -41,10 +31,6 @@ protocol CredentialStoreProtocol: Sendable {
     func githubToken(for profileID: UUID, instance: ConfiguredGitHubInstance) -> String?
     func saveGithubTokenProfile(_ profile: GitHubTokenProfile, token: String, for instance: ConfiguredGitHubInstance)
     func deleteGithubTokenProfile(_ profileID: UUID, for instance: ConfiguredGitHubInstance)
-
-
-    // MARK: - Migration
-    func migrateToAccessibleAfterFirstUnlock()
 }
 
 // MARK: - Shared Provider
@@ -72,12 +58,6 @@ enum CredentialStoreProvider {
         shared = CredentialStore()
 #endif
     }
-
-    /// Switches to a mock credential store (no Keychain access).
-    /// Useful for explicitly setting up mock state in tests.
-    static func useMockStore() {
-        shared = MockCredentialStore()
-    }
 }
 
 // MARK: - Production Implementation
@@ -88,49 +68,6 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
     /// the in-memory cache is not, and this store is used from arbitrary threads (it is
     /// `@unchecked Sendable` by protocol), so every cache read and write goes through this lock.
     private let cacheLock = NSLock()
-
-    // MARK: - GitHub Settings
-
-    var githubRepo: String? {
-        get {
-            let raw = keychainValue(for: "github_repo") ?? envValue("GITHUB_REPO")
-            return normalizeGitHubRepo(raw)
-        }
-        set { setKeychainValue(newValue, for: "github_repo") }
-    }
-
-    /// Converts full GitHub URL to owner/repo format
-    private func normalizeGitHubRepo(_ value: String?) -> String? {
-        guard let value = value, !value.isEmpty else { return nil }
-
-        // If already in owner/repo format, return as-is
-        if !value.contains("://") && value.contains("/") {
-            return value
-        }
-
-        // Extract owner/repo from URL like https://github.com/owner/repo
-        if let url = URL(string: value),
-           url.pathComponents.count >= 3 {
-            let owner = url.pathComponents[1]
-            var repo = url.pathComponents[2]
-            // Remove .git suffix if present
-            if repo.hasSuffix(".git") {
-                repo = String(repo.dropLast(4))
-            }
-            return "\(owner)/\(repo)"
-        }
-
-        return value
-    }
-
-    func githubRepoSource() -> CredentialSource {
-        if keychainValue(for: "github_repo") != nil {
-            return .appSettings
-        } else if envValue("GITHUB_REPO") != nil {
-            return .environmentVariable
-        }
-        return .notSet
-    }
 
     // MARK: - GitHub Token (for REST API)
 
@@ -166,22 +103,9 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         setKeychainValue(value, for: "\(instance.credentialKeyPrefix)_token")
     }
 
-    /// Delete all credentials for a specific GitHub instance
-    func deleteCredentials(for instance: ConfiguredGitHubInstance) {
-        setKeychainValue(nil, for: "\(instance.credentialKeyPrefix)_token")
-    }
-
     /// Check if credentials are set for a specific GitHub instance
     func hasCredentials(for instance: ConfiguredGitHubInstance) -> Bool {
         githubToken(for: instance) != nil
-    }
-
-    /// Migrate legacy GitHub credentials to a specific instance
-    @discardableResult
-    func migrateLegacyCredentials(to instance: ConfiguredGitHubInstance) -> Bool {
-        guard let token = githubToken else { return false }
-        setGithubToken(token, for: instance)
-        return true
     }
 
     /// Instance token first, then the legacy global token; both are stored in Keychain.
@@ -231,57 +155,6 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         case appSettings = "App Settings"
         case environmentVariable = "Environment Variable"
         case notSet = "Not Set"
-    }
-
-    // MARK: - Private Helpers
-
-    private func envValue(_ key: String) -> String? {
-        // First try ProcessInfo (works when launched from terminal)
-        if let value = ProcessInfo.processInfo.environment[key] {
-            return value
-        }
-
-        // Fall back to reading from shell config files (for GUI app launch)
-        return shellConfigValue(for: key)
-    }
-
-    private func shellConfigValue(for key: String) -> String? {
-        let homeDir = FileManager.default.homeDirectoryForCurrentUser
-        let configFiles = [
-            homeDir.appendingPathComponent(".zshrc"),
-            homeDir.appendingPathComponent(".bashrc"),
-            homeDir.appendingPathComponent(".bash_profile"),
-            homeDir.appendingPathComponent(".zprofile")
-        ]
-
-        for configFile in configFiles {
-            if let value = extractEnvValue(key: key, from: configFile) {
-                return value
-            }
-        }
-        return nil
-    }
-
-    private func extractEnvValue(key: String, from file: URL) -> String? {
-        guard let content = try? String(contentsOf: file, encoding: .utf8) else {
-            return nil
-        }
-
-        // Match patterns like: export KEY="value" or export KEY='value' or export KEY=value
-        let patterns = [
-            "export \(key)=\"([^\"]+)\"",
-            "export \(key)='([^']+)'",
-            "export \(key)=([^\\s#]+)"
-        ]
-
-        for pattern in patterns {
-            if let regex = try? NSRegularExpression(pattern: pattern),
-               let match = regex.firstMatch(in: content, range: NSRange(content.startIndex..., in: content)),
-               let range = Range(match.range(at: 1), in: content) {
-                return String(content[range])
-            }
-        }
-        return nil
     }
 
     // MARK: - Unified Keychain Storage
@@ -446,20 +319,6 @@ final class CredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         credentialsCache = credentials
         saveUnifiedCredentials(credentials)
     }
-
-    // MARK: - Migration
-
-    /// Migrate existing Keychain items to use kSecAttrAccessibleAfterFirstUnlock
-    /// This re-saves the credentials to apply the accessibility attribute,
-    /// which persists authorization across app launches and reduces prompts.
-    /// Call this on app launch to ensure credentials are properly migrated.
-    func migrateToAccessibleAfterFirstUnlock() {
-        let credentials = loadAllCredentials()
-        if !credentials.isEmpty {
-            // The update applies the accessibility attribute to the existing item
-            saveUnifiedCredentials(credentials)
-        }
-    }
 }
 
 // MARK: - Cold Load Decision
@@ -503,18 +362,9 @@ final class MockCredentialStore: CredentialStoreProtocol, @unchecked Sendable {
     private var storage: [String: String] = [:]
 
     // MARK: - GitHub Settings
-    var githubRepo: String? {
-        get { withStorageLock { storage["github_repo"] } }
-        set { withStorageLock { storage["github_repo"] = newValue } }
-    }
-
     var githubToken: String? {
         get { withStorageLock { storage["github_token"] } }
         set { withStorageLock { storage["github_token"] = newValue } }
-    }
-
-    func githubRepoSource() -> CredentialStore.CredentialSource {
-        withStorageLock { storage["github_repo"] != nil ? .appSettings : .notSet }
     }
 
     func githubTokenSource() -> CredentialStore.CredentialSource {
@@ -535,19 +385,8 @@ final class MockCredentialStore: CredentialStoreProtocol, @unchecked Sendable {
         withStorageLock { storage["\(instance.credentialKeyPrefix)_token"] = value }
     }
 
-    func deleteCredentials(for instance: ConfiguredGitHubInstance) {
-        withStorageLock { storage.removeValue(forKey: "\(instance.credentialKeyPrefix)_token") }
-    }
-
     func hasCredentials(for instance: ConfiguredGitHubInstance) -> Bool {
         githubToken(for: instance) != nil
-    }
-
-    @discardableResult
-    func migrateLegacyCredentials(to instance: ConfiguredGitHubInstance) -> Bool {
-        guard let token = githubToken else { return false }
-        setGithubToken(token, for: instance)
-        return true
     }
 
     func effectiveGithubToken(for instance: ConfiguredGitHubInstance) -> String? {
@@ -593,27 +432,6 @@ final class MockCredentialStore: CredentialStoreProtocol, @unchecked Sendable {
 
     private func profileKey(_ profileID: UUID, instance: ConfiguredGitHubInstance, field: String) -> String {
         "\(instance.credentialKeyPrefix)_\(GitHubTokenProfile.keyPrefix)_\(profileID.uuidString)_\(field)"
-    }
-
-
-    // MARK: - Migration
-
-    func migrateToAccessibleAfterFirstUnlock() {
-        // No-op for mock - no Keychain to migrate
-    }
-
-    // MARK: - Test Helpers
-
-    /// Pre-configure test credentials
-    func setTestCredentials(
-        githubToken: String? = nil
-    ) {
-        if let ghToken = githubToken { self.githubToken = ghToken }
-    }
-
-    /// Clear all stored credentials
-    func clearAll() {
-        withStorageLock { storage.removeAll() }
     }
 }
 

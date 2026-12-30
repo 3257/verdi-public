@@ -303,8 +303,7 @@ struct ReviewPresetSettingsSection: View {
         }
     }
 
-    /// Tags for "no choice", kept distinct from the empty id that means "send no flag".
-    private static let tierTableTag = "perTier"
+    /// Tag for "no choice", kept distinct from the empty id that means "send no flag".
     private static let appDefaultTag = "appDefault"
 
     private var presetAgentModels: [ReviewFocusArea: String] {

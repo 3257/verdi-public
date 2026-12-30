@@ -130,38 +130,22 @@ struct IssueDetailView: View {
         .trackScreen(AppScreen.issueDetail(key: issueKey))
     }
 }
-
-// String-based tracking (for migration or simple cases)
-struct LegacyView: View {
-    var body: some View {
-        Text("Hello")
-            .trackScreen("LegacyScreen", route: ["Home", "Legacy"])
-    }
-}
 ```
 
 ### 4. Track Button Taps
 
-**Using view modifier:**
-```swift
-Button("Submit") { performSubmit() }
-    .trackTap(AppAction.submitForm, perform: { })
+Record the tap in the button's action:
 
-// Or string-based
-Button("Delete") { deleteItem() }
-    .trackTap(id: "delete_button", label: "Delete", action: { })
-```
-
-**Using TrackedButton:**
 ```swift
-// Type-safe
-TypedTrackedButton(AppAction.submitForm, action: { performSubmit() }) {
-    Text("Submit")
+Button("Submit") {
+    Task { await SessionRecorder.shared.recordTap(AppAction.submitForm) }
+    performSubmit()
 }
 
-// String-based
-TrackedButton("Submit", id: "submit_btn") {
-    performSubmit()
+// Or string-based
+Button("Delete") {
+    Task { await SessionRecorder.shared.recordTap(targetId: "delete_button", label: "Delete") }
+    deleteItem()
 }
 ```
 
@@ -243,7 +227,6 @@ public final class SessionRecorder {
     // Screen tracking
     public func updateScreen(_ screen: ScreenSnapshot)
     public func updateScreen<S: TrackableScreen>(_ screen: S)
-    public func updateScreen(name: String, route: [String], data: [String: String], ui: [String: Bool])
 
     // Event recording
     public func record(_ type: EventType, screen: ScreenSnapshot?, action: ActionInfo?, result: ResultInfo?, context: [String: String])
@@ -265,30 +248,9 @@ public final class SessionRecorder {
     // Export
     public func exportJSONL() -> String      // For replay viewers
     public func exportReadable() -> String   // Human-readable log
-    public func exportJSON() -> String?      // JSON array format
 
     // Management
     public func clear()
-}
-```
-
-### Global Convenience Function
-
-```swift
-// Quick recording without accessing singleton
-session(.tap, action: ActionInfo(gesture: .tap, targetId: "myButton"))
-```
-
-### Async Operation Tracking
-
-```swift
-// Automatically tracks timing, success/failure
-let result = try await trackOperation(
-    service: "SearchService",
-    operation: "search",
-    params: ["query": "status=open"]
-) {
-    try await searchService.search(query)
 }
 ```
 
@@ -397,11 +359,11 @@ SessionReplayKit/
 3. **Set appropriate buffer size** based on your app's memory constraints
 4. **Forward selected events** through the app's crash reporting adapter when appropriate
 5. **Call lifecycle events** in your app's lifecycle handlers
-6. **Use `trackOperation`** for async network calls to automatically capture timing
+6. **Record network calls** with `recordNetworkStart` and `recordNetworkResult` to capture timing
 
 ## Thread Safety
 
-`SessionRecorder` is marked `@MainActor` and should be accessed from the main thread. The SwiftUI modifiers handle this automatically.
+`SessionRecorder` is marked `@MainActor` and should be accessed from the main thread. The `trackScreen` modifier handles this automatically.
 
 ## License
 

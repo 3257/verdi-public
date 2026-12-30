@@ -86,7 +86,7 @@ SOURCES = {
     "../AboutView.swift": [("", "about.features")],
 }
 CALL = re.compile(r'\b(?:SettingsSearchableText|SettingsLabel|SettingsButton|SettingsToggle|'
-                  r'SettingsPicker|SettingsSection|SettingsLabeledContent|SettingsTextField|SettingsSecureField|'
+                  r'SettingsPicker|SettingsSection|SettingsTextField|SettingsSecureField|'
                   r'SettingsUnavailableView|SettingsRelativeText|TextField|SecureField|AppMessageBanner|'
                   r'ProgressView|ModelPickerRow|SettingsEffortControl|SettingsIntegerSlider)\(\s*(?:(?:title|message|prefix):\s*)?')
 

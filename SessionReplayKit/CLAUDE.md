@@ -13,7 +13,7 @@ Sources/SessionReplayKit/
 ├── Core/               - Value types (immutable, Sendable)
 ├── Protocols/          - TrackableScreen, TrackableAction
 ├── Recording/          - SessionRecorder singleton
-├── SwiftUI/            - View modifiers (.trackScreen, .trackTap)
+├── SwiftUI/            - View modifier (.trackScreen)
 └── Export/             - JSONL and readable export
 ```
 
@@ -79,11 +79,6 @@ public extension TrackableScreen {
 // Good - generic constraint for type-safe tracking
 func trackScreen<S: TrackableScreen>(_ screen: S) -> some View {
     modifier(TypedScreenTrackingModifier(screen: screen))
-}
-
-// Good - string-based overload for migration
-func trackScreen(_ name: String, route: [String] = []) -> some View {
-    modifier(ScreenTrackingModifier(screenName: name, route: route))
 }
 ```
 

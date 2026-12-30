@@ -33,18 +33,9 @@ final class FixtureCredentialStore: CredentialStoreProtocol, @unchecked Sendable
     }
 
     // MARK: - GitHub Settings
-    var githubRepo: String? {
-        get { withStorageLock { storage["github_repo"] } }
-        set { withStorageLock { storage["github_repo"] = newValue } }
-    }
-
     var githubToken: String? {
         get { withStorageLock { storage["github_token"] } }
         set { withStorageLock { storage["github_token"] = newValue } }
-    }
-
-    func githubRepoSource() -> CredentialStore.CredentialSource {
-        withStorageLock { storage["github_repo"] != nil ? .appSettings : .notSet }
     }
 
     func githubTokenSource() -> CredentialStore.CredentialSource {
@@ -65,19 +56,8 @@ final class FixtureCredentialStore: CredentialStoreProtocol, @unchecked Sendable
         withStorageLock { storage["account_\(instance.credentialKeyPrefix)_token"] = value }
     }
 
-    func deleteCredentials(for instance: ConfiguredGitHubInstance) {
-        withStorageLock { storage.removeValue(forKey: "account_\(instance.credentialKeyPrefix)_token") }
-    }
-
     func hasCredentials(for instance: ConfiguredGitHubInstance) -> Bool {
         githubToken(for: instance) != nil
-    }
-
-    @discardableResult
-    func migrateLegacyCredentials(to instance: ConfiguredGitHubInstance) -> Bool {
-        guard let token = githubToken else { return false }
-        setGithubToken(token, for: instance)
-        return true
     }
 
     func effectiveGithubToken(for instance: ConfiguredGitHubInstance) -> String? {
@@ -123,11 +103,6 @@ final class FixtureCredentialStore: CredentialStoreProtocol, @unchecked Sendable
 
     private func profileKey(_ profileID: UUID, instance: ConfiguredGitHubInstance, field: String) -> String {
         "\(instance.credentialKeyPrefix)_\(GitHubTokenProfile.keyPrefix)_\(profileID.uuidString)_\(field)"
-    }
-
-    // MARK: - Migration
-    func migrateToAccessibleAfterFirstUnlock() {
-        // No-op — no Keychain in fixture mode
     }
 }
 

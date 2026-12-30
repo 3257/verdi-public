@@ -544,25 +544,11 @@ final class ReviewedPRStore {
         mirrorLedgerAfterChange()
     }
 
-    func delete(at offsets: IndexSet) {
-        for index in offsets {
-            deleteReviewFiles(reviewedPRs[index])
-        }
-        reviewedPRs.remove(atOffsets: offsets)
-        saveReviews()
-        mirrorLedgerAfterChange()
-    }
-
     // MARK: - Lookup
 
     /// Find a reviewed PR by its ID
     func review(withId id: UUID) -> ReviewedPR? {
         reviewedPRs.first { $0.id == id }
-    }
-
-    /// Check if a PR URL has been reviewed
-    func isReviewed(prURL: URL) -> ReviewedPR? {
-        reviewedPRs.first { $0.prURL == prURL }
     }
 
     /// Check if a PR number has been reviewed for a given repo (returns most recent review)
@@ -574,17 +560,6 @@ final class ReviewedPRStore {
     /// Get all reviews for a specific PR (newest first)
     func allReviews(prNumber: String, repoPath: String) -> [ReviewedPR] {
         reviewedPRs.filter { $0.prNumber == prNumber && $0.repoPath == repoPath }
-    }
-
-    /// Add a recommendation ID to the posted list for a review
-    func markRecommendationPosted(reviewId: UUID, recommendationId: String) {
-        guard let index = reviewedPRs.firstIndex(where: { $0.id == reviewId }) else { return }
-        if !reviewedPRs[index].postedRecommendationIds.contains(recommendationId) {
-            reviewedPRs[index].postedRecommendationIds.append(recommendationId)
-            reviewedPRs[index].lastUpdatedAt = Date()
-            saveReviews()
-            mirrorLedgerAfterChange()
-        }
     }
 
     /// Add multiple recommendation IDs to the posted list for a review
@@ -879,12 +854,6 @@ final class ReviewedPRStore {
         guard !missing.isEmpty else { return }
         reviewedPRs = (reviewedPRs + missing).sorted { $0.reviewedAt > $1.reviewedAt }
         saveReviews()
-    }
-
-    /// Reload from disk
-    func reload() {
-        flushPendingWrites()
-        loadReviews()
     }
 }
 

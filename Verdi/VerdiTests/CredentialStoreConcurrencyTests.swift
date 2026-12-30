@@ -55,7 +55,7 @@ struct CredentialStoreConcurrencyTests {
                         let value = "token-\(i)"
                         store.setGithubToken(value, for: instance)
                         #expect(store.githubToken(for: instance) == value)
-                        store.deleteCredentials(for: instance)
+                        store.setGithubToken(nil, for: instance)
                         #expect(store.githubToken(for: instance) == nil)
                     }
                 }

@@ -18,7 +18,6 @@ final class FakeNotificationManager: NSObject, NotificationManagerProtocol {
         case reviewStarted(prNumber: String, prTitle: String)
         case reviewCompleted(prNumber: String, prTitle: String, repoPath: String?)
         case reviewFailed(prNumber: String, error: String)
-        case needsReview(prNumber: String, prTitle: String, repoPath: String, title: String?, body: String)
         case watcherSummary(title: String, body: String)
     }
 
@@ -58,16 +57,8 @@ final class FakeNotificationManager: NSObject, NotificationManagerProtocol {
         recordedCalls.append(.reviewFailed(prNumber: prNumber, error: error))
     }
 
-    func sendNeedsReviewNotification(prNumber: String, prTitle: String, repoPath: String, prURL: URL, title: String?, body: String) {
-        recordedCalls.append(.needsReview(prNumber: prNumber, prTitle: prTitle, repoPath: repoPath, title: title, body: body))
-    }
-
     func sendWatcherSummaryNotification(title: String, body: String) {
         recordedCalls.append(.watcherSummary(title: title, body: body))
-    }
-
-    func cancelAllNotifications() {
-        // No-op in fixture mode
     }
 
     @MainActor
@@ -75,17 +66,6 @@ final class FakeNotificationManager: NSObject, NotificationManagerProtocol {
         let action = pendingNotificationAction
         pendingNotificationAction = nil
         return action
-    }
-
-    /// Test helper: simulate a user tapping a delivered notification.
-    @MainActor
-    func simulateNotificationTap(identifier: String, userInfo: [String: String]) {
-        pendingNotificationAction = identifier
-        NotificationCenter.default.post(
-            name: .notificationTapped,
-            object: nil,
-            userInfo: userInfo
-        )
     }
 
     // MARK: - Protocol requirements for notification identification

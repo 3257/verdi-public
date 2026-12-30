@@ -18,7 +18,7 @@ def inspect_test_isolation(app_source: str, project: str) -> list[str]:
     for marker in ("XCTestConfigurationFilePath", "isRunningTests", "XCTestCase", "XCTestBundlePath"):
         if marker in app_source:
             issues.append(f"Production startup must not detect tests: {marker}")
-    for target in ("VerdiTests", "VerdiIntegrationTests"):
+    for target in ("VerdiTests",):
         section = re.search(rf"^  {target}:\n(.*?)(?=^  \w+:|\Z)", project, re.M | re.S)
         if not section or 'target: VerdiCore' not in section[1]:
             issues.append(f"{target} must link the shared framework directly")

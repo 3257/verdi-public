@@ -43,28 +43,6 @@ struct GitHubServiceWrapper: Sendable {
     func fetchDetail(for item: WorkItem) async throws -> WorkItemDetail {
         try await _fetchDetail(item)
     }
-
-    static func fetchPRFate(prNumber: String, repoPath: String) async -> PRFate? {
-        // This is a static method, we can't call it through the wrapper
-        // Call the underlying implementation directly
-        return await GitHubService.fetchPRFate(prNumber: prNumber, repoPath: repoPath)
-    }
-
-    static func fetchBranches(repoPath: String) async throws -> [Branch] {
-        try await GitHubService.fetchBranches(repoPath: repoPath)
-    }
-
-    static func postPRComment(prNumber: String, body: String, repoPath: String) async throws {
-        try await GitHubService.postPRComment(prNumber: prNumber, body: body, repoPath: repoPath)
-    }
-
-    static func postInlineComment(prNumber: String, body: String, file: String, line: Int, endLine: Int?, repoPath: String) async throws {
-        try await GitHubService.postInlineComment(prNumber: prNumber, body: body, file: file, line: line, endLine: endLine, repoPath: repoPath)
-    }
-
-    static func postReview(prNumber: String, repoPath: String, commitSha: String, body: String, event: ReviewVerdict, comments: [ReviewInlineComment]) async throws {
-        try await GitHubService.postReview(prNumber: prNumber, repoPath: repoPath, commitSha: commitSha, body: body, event: event, comments: comments)
-    }
 }
 
 /// Fixture-shared model aliases — the canonical shapes live nested in

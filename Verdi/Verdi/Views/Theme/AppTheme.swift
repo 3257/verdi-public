@@ -59,26 +59,6 @@ enum AppPalette: String, CaseIterable, Identifiable {
         }
     }
 
-    var primaryLight: Color {
-        switch self {
-        case .original: Color(hex: "#4DE8FF")
-        case .highContrast: Color(hex: "#5AC8FA")
-        case .dracula: Color(light: "#036A96", dark: "#8BE9FD")
-        case .catppuccin: Color(light: "#1E66F5", dark: "#89B4FA")
-        case .nord: Color(light: "#42658C", dark: "#8FBCBB")
-        }
-    }
-
-    var primaryDark: Color {
-        switch self {
-        case .original: Color(hex: "#00A8CC")
-        case .highContrast: Color(hex: "#0051D5")
-        case .dracula: Color(light: "#644AC9", dark: "#BD93F9")
-        case .catppuccin: Color(light: "#8839EF", dark: "#CBA6F7")
-        case .nord: Color(light: "#42658C", dark: "#81A1C1")
-        }
-    }
-
     var accent: Color {
         switch self {
         case .original: Color(hex: "#FF6B4A")
@@ -86,16 +66,6 @@ enum AppPalette: String, CaseIterable, Identifiable {
         case .dracula: Color(light: "#A3144D", dark: "#FF79C6")
         case .catppuccin: Color(light: "#D20F39", dark: "#F5C2E7")
         case .nord: Color(light: "#805579", dark: "#B48EAD")
-        }
-    }
-
-    var accentLight: Color {
-        switch self {
-        case .original: Color(hex: "#FF8A70")
-        case .highContrast: Color(hex: "#FF6482")
-        case .dracula: Color(light: "#A34D14", dark: "#FFB86C")
-        case .catppuccin: Color(light: "#FE640B", dark: "#FAB387")
-        case .nord: Color(light: "#965E49", dark: "#D08770")
         }
     }
 
@@ -116,16 +86,6 @@ enum AppPalette: String, CaseIterable, Identifiable {
         case .dracula: Color(light: "#EFEBDC", dark: "#282A36")
         case .catppuccin: Color(light: "#E6E9EF", dark: "#181825")
         case .nord: Color(light: "#E5E9F0", dark: "#3B4252")
-        }
-    }
-
-    var backgroundLight: Color {
-        switch self {
-        case .original: Color(hex: "#243B53")
-        case .highContrast: Color(hex: "#1C2A4A")
-        case .dracula: Color(light: "#CFCFDE", dark: "#44475A")
-        case .catppuccin: Color(light: "#CCD0DA", dark: "#313244")
-        case .nord: Color(light: "#D8DEE9", dark: "#434C5E")
         }
     }
 
@@ -225,12 +185,6 @@ extension Color {
     /// Primary brand color - cyan/electric blue
     static var appPrimary: Color { AppPalette.current.primary }
 
-    /// Lighter variant for glows and highlights
-    static var appPrimaryLight: Color { AppPalette.current.primaryLight }
-
-    /// Darker variant for pressed states
-    static var appPrimaryDark: Color { AppPalette.current.primaryDark }
-
     // MARK: - Accent Colors (Coral/Orange-red from icon)
 
     /// Accent color - coral/orange-red for important actions
@@ -250,20 +204,6 @@ extension Color {
         AppPalette.current.isCommunity ? appText.opacity(0.18) : Color(nsColor: .separatorColor)
     }
 
-    /// Lighter variant for backgrounds
-    static var appAccentLight: Color { AppPalette.current.accentLight }
-
-    // MARK: - Background Colors (Navy gradient from icon)
-
-    /// Dark navy background
-    static var appBackgroundDark: Color { AppPalette.current.backgroundDark }
-
-    /// Lighter navy for gradients
-    static var appBackgroundMedium: Color { AppPalette.current.backgroundMedium }
-
-    /// Lighter variant for cards on dark background
-    static var appBackgroundLight: Color { AppPalette.current.backgroundLight }
-
     // MARK: - Semantic Colors
 
     /// Selection highlight color
@@ -274,9 +214,6 @@ extension Color {
 
     /// Modified/changed indicator
     static var appModified: Color { appAccent }
-
-    /// In-progress state
-    static var appInProgress: Color { appAccent }
 
     // MARK: - Status Colors (keep system colors for universal meaning)
 
@@ -365,7 +302,6 @@ extension Font {
     static var appRowTitle: Font { AppTypography.font(.body) }
     static var appMetadata: Font { AppTypography.font(.caption) }
     static var appFinePrint: Font { AppTypography.font(.caption2) }
-    static var appCode: Font { AppTypography.font(.callout, design: .monospaced) }
     static var appCodeMetadata: Font { AppTypography.font(.caption, design: .monospaced) }
 }
 
@@ -406,29 +342,6 @@ extension Color {
             green: Double(g) / 255,
             blue: Double(b) / 255,
             opacity: Double(a) / 255
-        )
-    }
-}
-
-// MARK: - App Gradients
-
-@MainActor
-extension LinearGradient {
-    /// Background gradient matching app icon
-    static var appBackground: LinearGradient {
-        LinearGradient(
-        colors: [Color.appBackgroundMedium, Color.appBackgroundDark],
-        startPoint: .top,
-        endPoint: .bottom
-        )
-    }
-
-    /// Primary color gradient for buttons/highlights
-    static var appPrimaryGradient: LinearGradient {
-        LinearGradient(
-        colors: [Color.appPrimaryLight, Color.appPrimary],
-        startPoint: .top,
-        endPoint: .bottom
         )
     }
 }

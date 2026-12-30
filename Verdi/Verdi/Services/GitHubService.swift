@@ -484,50 +484,6 @@ final class GitHubService: Sendable {
         }
     }
 
-    /// Fetch branches for the given repo, sorted by most recent activity
-    static func fetchBranches(repoPath: String) async throws -> [Branch] {
-        let process = Process()
-        if let ghPath = ExecutableFinder.find("gh") {
-            process.executableURL = ghPath
-        }
-
-        // Fetch branches with their last commit info
-        process.arguments = [
-            "api",
-            "repos/\(repoPath)/branches",
-            "--jq", ".[].name"
-        ]
-
-        ExecutableFinder.configureGitHubEnvironment(for: process, repoPath: repoPath)
-
-
-        let (outputData, errorData, status) = try await Self.capture(process)
-
-        guard status == 0 else {
-            let errorMessage = String(data: errorData, encoding: .utf8) ?? "Unknown error"
-            throw GitHubError.cliError(errorMessage)
-        }
-
-        let output = String(data: outputData, encoding: .utf8) ?? ""
-        let branchNames = output.components(separatedBy: "\n")
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-
-        // Mark main/master as default, put them first
-        let branches = branchNames.map { name in
-            Branch(name: name, isDefault: name == "main" || name == "master")
-        }.sorted { lhs, rhs in
-            // Default branches first
-            if lhs.isDefault != rhs.isDefault {
-                return lhs.isDefault && !rhs.isDefault
-            }
-            // Then alphabetically
-            return lhs.name < rhs.name
-        }
-
-        return branches
-    }
-
     // MARK: - Comment Posting
 
     /// Post a general comment on a PR

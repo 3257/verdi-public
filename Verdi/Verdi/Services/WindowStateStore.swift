@@ -108,13 +108,6 @@ final class WindowStateStore {
         persist()
     }
 
-    func repositoryFilterBinding(scope: String) -> Binding<String> {
-        Binding(
-            get: { self.repositoryFilter(scope: scope) },
-            set: { self.setRepositoryFilter($0, scope: scope) }
-        )
-    }
-
     private func persist() {
         guard let data = try? JSONEncoder().encode(state) else { return }
         defaults.set(data, forKey: Self.key)

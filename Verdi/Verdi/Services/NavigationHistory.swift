@@ -131,21 +131,4 @@ final class NavigationHistory {
         history.removeAll()
         currentIndex = -1
     }
-
-    /// Remove invalid entries (e.g., deleted items) from history
-    /// - Parameter isValid: Closure that returns true if a selection is still valid
-    func pruneInvalid(where isValid: (AppLocation) -> Bool) {
-        let validHistory = history.enumerated().filter { isValid($0.element) }
-
-        // Find new index for current position
-        var newIndex = -1
-        for (originalIndex, _) in validHistory {
-            if originalIndex <= currentIndex {
-                newIndex += 1
-            }
-        }
-
-        history = validHistory.map { $0.element }
-        currentIndex = max(-1, min(newIndex, history.count - 1))
-    }
 }

@@ -412,17 +412,6 @@ enum HealthChecker {
         return HealthCheckResult(id: id, title: title, state: .ok, detail: summary)
     }
 
-    static func codexConfigCheck(id: String = "codexConfig", title: String = "Codex configuration", homePath: String, directoryExists: Bool) -> HealthCheckResult {
-        let trimmed = homePath.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else {
-            return HealthCheckResult(id: id, title: title, state: .info, detail: "Codex CLI default (~/.codex)")
-        }
-        guard directoryExists else {
-            return HealthCheckResult(id: id, title: title, state: .error, detail: "\(trimmed): folder does not exist")
-        }
-        return HealthCheckResult(id: id, title: title, state: .ok, detail: trimmed)
-    }
-
     /// Repositories that name their own gh account; a missing account otherwise silently falls
     /// back to whichever account is active.
     static func repositoryAccountsCheck(

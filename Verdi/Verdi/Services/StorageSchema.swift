@@ -16,7 +16,6 @@ enum StorageSchema {
     /// Bare payloads written before the envelope was introduced
     static let legacyVersion: Version = 0
 
-    private static let versionKey = "schemaVersion"
     private static let payloadKey = "payload"
 
     /// Rewrites payload JSON from `from` to the caller's current version. Called once per step with

@@ -147,17 +147,6 @@ final class FakeGitHubService: @unchecked Sendable {
         return WorkItemDetail(item: item.withDescription(detail.body), history: history, comments: comments)
     }
 
-    static func fetchPRFate(prNumber: String, repoPath: String) async -> PRFate? {
-        FixtureEvidence.record("gh.fetchPRFate", ["repo": repoPath, "pr": prNumber])
-        // Fate is never auto-fetched in fixture mode; only explicit Refresh calls.
-        return nil
-    }
-
-    static func fetchBranches(repoPath: String) async throws -> [Branch] {
-        FixtureEvidence.record("gh.fetchBranches", ["repo": repoPath])
-        return [Branch(name: "main", isDefault: true), Branch(name: "develop")]
-    }
-
     static func postPRComment(prNumber: String, body: String, repoPath: String) async throws {
         FixtureEvidence.record("gh.postPRComment", ["repo": repoPath, "pr": prNumber, "bytes": String(body.utf8.count)])
     }

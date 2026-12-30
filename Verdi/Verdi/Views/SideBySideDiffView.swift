@@ -1024,10 +1024,4 @@ struct SideBySideDiffView: View {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
     }
-
-    /// Copy all lines in a hunk to the clipboard
-    private func copyHunkToClipboard(_ hunk: DiffHunk) {
-        let text = hunk.lines.map { linePrefix($0) + $0.content }.joined(separator: "\n")
-        copyToClipboard(text)
-    }
 }

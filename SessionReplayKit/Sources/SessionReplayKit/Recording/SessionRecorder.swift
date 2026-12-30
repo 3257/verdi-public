@@ -79,16 +79,6 @@ public actor SessionRecorder {
         updateScreen(screen.toSnapshot())
     }
 
-    /// Convenience to update screen with just a name
-    public func updateScreen(
-        name: String,
-        route: [String] = [],
-        data: [String: String] = [:],
-        ui: [String: Bool] = [:]
-    ) {
-        updateScreen(ScreenSnapshot(name: name, route: route, displayData: data, uiState: ui))
-    }
-
     // MARK: - Recording Events
 
     /// Record an event with current screen state
@@ -382,31 +372,5 @@ public struct SessionSnapshot: Sendable {
         currentScreen: .unknown,
         totalEventsRecorded: 0,
         isEnabled: true
-    )
-}
-
-// MARK: - Global Convenience Function
-
-/// Global convenience function to record events
-/// Usage: await session(.tap, action: ActionInfo(gesture: .tap, targetId: "myButton"))
-public func session(
-    _ type: EventType,
-    screen: ScreenSnapshot? = nil,
-    action: ActionInfo? = nil,
-    result: ResultInfo? = nil,
-    context: [String: String] = [:],
-    file: String = #file,
-    function: String = #function,
-    line: Int = #line
-) async {
-    await SessionRecorder.shared.record(
-        type,
-        screen: screen,
-        action: action,
-        result: result,
-        context: context,
-        file: file,
-        function: function,
-        line: line
     )
 }

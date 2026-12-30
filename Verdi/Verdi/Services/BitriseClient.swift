@@ -224,10 +224,6 @@ struct BitriseClient: Sendable {
         return lines
     }
 
-    static func failureLines(in summary: LogSummary) -> [String] {
-        failedSteps(in: summary).map(\.line)
-    }
-
     static func failedSteps(in summary: LogSummary) -> [FailedStep] {
         let failedStatuses: Set<String> = ["failed", "preparation_failed", "aborted", "aborted_with_custom_timeout", "aborted_with_no_output"]
         var steps: [FailedStep] = []

@@ -237,11 +237,6 @@ enum GitHubAuthMode: String, CaseIterable, Identifiable, Sendable {
         self != .ghCLI
     }
 
-    /// Whether this mode runs the `gh` executable (always true: REST mode still falls back to it)
-    var usesGHCLI: Bool {
-        true
-    }
-
     /// Read the current mode from UserDefaults, migrating the legacy REST/CLI boolean if needed.
     /// - Parameter defaults: The defaults store to read (injectable for tests)
     static func current(defaults: UserDefaults = .standard) -> GitHubAuthMode {

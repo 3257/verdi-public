@@ -52,11 +52,6 @@ struct PRReviewProviderConfiguration: Codable, Hashable, Sendable {
     init(values: [String: String] = [:]) {
         self.values = values
     }
-
-    subscript(_ key: String) -> String? {
-        get { values[key] }
-        set { values[key] = newValue }
-    }
 }
 
 struct ReviewProviderModelChoice: Identifiable, Equatable, Sendable {

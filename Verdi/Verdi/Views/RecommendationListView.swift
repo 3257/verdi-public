@@ -1191,15 +1191,6 @@ struct RecommendationListView: View {
         }
     }
 
-    private func severityColor(for severity: RecommendationSeverity) -> Color {
-        switch severity {
-        case .critical: return Color.appError
-        case .warning: return Color.appAccent
-        case .suggestion: return .appPrimary
-        case .nitpick: return .gray
-        }
-    }
-
     private func severityTone(for severity: RecommendationSeverity) -> AppStatusTone {
         switch severity {
         case .critical: .destructive

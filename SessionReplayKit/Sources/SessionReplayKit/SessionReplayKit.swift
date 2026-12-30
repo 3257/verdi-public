@@ -9,7 +9,7 @@
 // - Core types: EventType, GestureType, ScreenSnapshot, ActionInfo, ResultInfo, ReplayEvent
 // - SessionRecorder: Records events to a ring buffer
 // - Export: JSONL and human-readable formats
-// - SwiftUI modifiers: trackScreen(), trackTap()
+// - SwiftUI modifier: trackScreen()
 //
 // ## App Provides:
 // - Concrete screen enum conforming to TrackableScreen
@@ -49,8 +49,9 @@
 //        var label: String? { ... }
 //    }
 //
-//    Button("Submit") { ... }
-//        .trackTap(AppAction.submit)
+//    Button("Submit") {
+//        Task { await SessionRecorder.shared.recordTap(AppAction.submit) }
+//    }
 //
 // 4. Set up lifecycle observers in your app (platform-specific):
 //

@@ -6,9 +6,7 @@ enum FixtureEvidence {
     nonisolated(unsafe) static var logFile: FileHandle?
     nonisolated(unsafe) static var fixedClock: Date = Date(timeIntervalSince1970: 1_700_000_000)
     private static let lock = NSLock()
-    
-    nonisolated static var isEnabled: Bool { FixtureContext.shared?.isActive ?? false }
-    
+
     nonisolated static func record(_ op: String, _ details: [String: String] = [:]) {
         guard let handle = logFile else { return }
         

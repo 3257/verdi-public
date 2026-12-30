@@ -50,10 +50,6 @@ struct FixtureSchemaTests {
         #expect(events.filter { $0.reviewId != nil }.count == 2)
     }
 
-    private func decode(_ string: String) throws -> [String: Any] {
-        try JSONSerialization.jsonObject(with: Data(string.utf8)) as? [String: Any] ?? [:]
-    }
-
     private func decodeReviewedPR(_ json: String) throws -> ReviewedPR {
         let data = Data(json.utf8)
         return try JSONDecoder().decode(ReviewedPR.self, from: data)

@@ -6,8 +6,6 @@ import Foundation
 struct CustomProvider: CLIReviewProvider {
     let type: PRReviewProviderType = .custom
     let name = "Custom Command"
-    let icon = "command"
-    let description = "User-defined command for PR review"
 
     var capabilities: ReviewProviderCapabilities { [] }
     /// The command is the user's own tool and may call gh for a repository on another account

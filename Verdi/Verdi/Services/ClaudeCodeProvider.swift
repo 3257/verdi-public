@@ -23,8 +23,6 @@ struct ClaudeCodeProvider: CLIReviewProvider {
     ].joined(separator: " ")
 
     let name = "Claude Code"
-    let icon = "brain.head.profile"
-    let description = "Anthropic's Claude Code CLI for AI-powered code review"
     let executableName = "claude"
     let configuration: PRReviewProviderConfiguration
 

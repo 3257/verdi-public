@@ -205,12 +205,6 @@ final class ReviewPresetStore {
         }
     }
 
-    /// Reload from disk
-    func reload() {
-        load()
-        ensureBuiltInPresetsExist()
-    }
-
     // MARK: - Built-in Preset Management
 
     /// Ensure all built-in presets exist, preserving user edits to focus areas/custom instructions

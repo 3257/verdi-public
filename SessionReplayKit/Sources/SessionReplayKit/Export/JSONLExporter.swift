@@ -54,19 +54,6 @@ public extension SessionRecorder {
         return lines.joined(separator: "\n")
     }
 
-    /// Export events as JSON array (alternative to JSONL)
-    func exportJSON() -> String? {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-
-        guard let data = try? encoder.encode(events),
-              let jsonString = String(data: data, encoding: .utf8) else {
-            return nil
-        }
-        return jsonString
-    }
-
     /// Parse JSONL string and return events
     static func parseJSONL(_ jsonl: String) -> [ReplayEvent] {
         jsonl

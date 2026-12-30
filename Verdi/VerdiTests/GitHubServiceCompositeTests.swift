@@ -222,13 +222,11 @@ final class GitHubServiceCompositeTestInitTests: XCTestCase {
     }
 }
 
-// MARK: - Factory Integration Tests
-// Note: GitHostingServiceFactory uses concrete CredentialStore type, not the protocol
-// These tests verify the factory works with real CredentialStore at the integration level
+// MARK: - Composite Type Tests
 
-final class GitHubServiceCompositeFactoryTests: XCTestCase {
+final class GitHubServiceCompositeTypeTests: XCTestCase {
 
-    func testCompositeCreatedByFactoryHasCorrectType() {
+    func testCompositeHasCorrectType() {
         // Verify that GitHubServiceComposite can be created and is the expected type
         let credentialStore = MockCredentialStore()
         let instance = ConfiguredGitHubInstance(
@@ -238,7 +236,6 @@ final class GitHubServiceCompositeFactoryTests: XCTestCase {
         )
         credentialStore.setGithubToken("token", for: instance)
 
-        // Create composite directly (factory uses concrete CredentialStore)
         let composite = GitHubServiceComposite(instance: instance, credentialStore: credentialStore)
 
         // Verify it has expected properties

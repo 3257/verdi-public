@@ -10,7 +10,6 @@ protocol NotificationCenterClient: AnyObject {
     func add(_ request: UNNotificationRequest) async throws
     func add(_ request: UNNotificationRequest, completion: @escaping @Sendable (Error?) -> Void)
     func removePendingNotificationRequests(withIdentifiers identifiers: [String])
-    func removeAllPendingNotificationRequests()
     func pendingNotificationRequests() async -> [UNNotificationRequest]
 }
 
@@ -40,10 +39,6 @@ final class SystemNotificationCenterClient: NotificationCenterClient, @unchecked
 
     func removePendingNotificationRequests(withIdentifiers identifiers: [String]) {
         center.removePendingNotificationRequests(withIdentifiers: identifiers)
-    }
-
-    func removeAllPendingNotificationRequests() {
-        center.removeAllPendingNotificationRequests()
     }
 
     func pendingNotificationRequests() async -> [UNNotificationRequest] {

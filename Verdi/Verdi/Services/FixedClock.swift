@@ -15,9 +15,4 @@ enum FixedClock {
 
     /// A Date() replacement that respects the fixture clock.
     nonisolated static func date() -> Date { now }
-
-    /// For Task.sleep and scheduling — still uses real time so the app doesn't hang.
-    static func sleep(for seconds: Double) async {
-        try? await Task.sleep(for: .seconds(seconds))
-    }
 }

@@ -297,25 +297,6 @@ struct AppSidebarView: View {
             Label("Delete", systemImage: "trash")
         }
     }
-
-    // MARK: - Reviewed PR Context Menu
-
-    @ViewBuilder
-    private func reviewedPRContextMenu(for review: ReviewedPR) -> some View {
-        Button {
-            NSWorkspace.shared.open(review.prURL)
-        } label: {
-            Label("Open PR in Browser", systemImage: "safari")
-        }
-
-        Divider()
-
-        Button(role: .destructive) {
-            reviewedPRStore.delete(review)
-        } label: {
-            Label("Delete Review", systemImage: "trash")
-        }
-    }
 }
 
 // MARK: - Saved Query Row
@@ -368,30 +349,6 @@ struct SavedQueryRow: View {
         case 6: return "Fri"
         case 7: return "Sat"
         default: return ""
-        }
-    }
-}
-
-// MARK: - Reviewed PR Row
-
-struct ReviewedPRRow: View {
-    let review: ReviewedPR
-
-    /// Display name for the repo (extracts from path like "owner/repo-name" -> "repo-name")
-    private var repoDisplayName: String {
-        review.repoPath.components(separatedBy: "/").last ?? review.repoPath
-    }
-
-    var body: some View {
-        HStack {
-            Label(review.shortName, systemImage: review.icon)
-            Text(review.prTitle)
-                .lineLimit(1)
-                .foregroundStyle(.secondary)
-            Spacer()
-            Text(repoDisplayName)
-                .font(AppTypography.font(.caption2))
-                .foregroundStyle(.secondary)
         }
     }
 }
