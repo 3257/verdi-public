@@ -294,7 +294,7 @@ The [setup guide](docs/user-guide/getting-started.md) covers tokens, signing wit
 - Verdi runs on your Mac. There is no Verdi server that receives your tokens, code, prompts or diffs.
 - A review sends the pull request and its code context to the provider you configured. That provider's terms apply.
 - GitHub credentials stay with the GitHub CLI. A token that you enter in Settings is stored in the macOS Keychain.
-- Crash reports are off until you turn them on.
+- Verdi sends no crash reports or usage analytics.
 - A pull request can contain text that tries to instruct the review agent. Verdi limits what an agent can do, and some risk remains.
 
 Read the full [privacy note](docs/PRIVACY.md) and the [security model](SECURITY.md#security-model).
@@ -314,6 +314,6 @@ Read the full [privacy note](docs/PRIVACY.md) and the [security model](SECURITY.
 
 [Contributing](CONTRIBUTING.md) · [Developer notes](docs/development.md) · [Security reporting](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Verdi is an independent project. It is not affiliated with or endorsed by GitHub, Anthropic, OpenAI, Bitrise, Sentry, Slack, Atlassian, Amazon Web Services, or any other company whose product it names or works with. Those names belong to their owners.
+Verdi is an independent project. It is not affiliated with or endorsed by GitHub, Anthropic, OpenAI, Bitrise, Slack, Atlassian, Amazon Web Services, or any other company whose product it names or works with. Those names belong to their owners.
 
 The pictures and the video on this page come from a scripted run over fictional demo data; any match with a real account is a coincidence. The [developer notes](docs/development.md#readme-media) say how to record them again. The [golden screenshots](docs/testing/golden-snapshots/README.md) are separate: they are regression baselines.

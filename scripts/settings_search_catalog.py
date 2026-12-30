@@ -21,8 +21,7 @@ SOURCES = {
     "GeneralSettingsPane.swift": [
         ("", "general.integrations"),
         ('.settingsSearchSection("general.integrations")', "general.ai"),
-        ('.settingsSearchSection("general.ai")', "general.privacy"),
-        ('.settingsSearchSection("general.privacy")', "general.filters"),
+        ('.settingsSearchSection("general.ai")', "general.filters"),
         ('.settingsSearchSection("general.filters")', "general.appearance"),
         ('.settingsSearchSection("general.appearance")', "general.display"),
         ('.settingsSearchSection("general.display")', "general.setup"),
@@ -82,7 +81,6 @@ SOURCES = {
         ("", "debug.recording"),
         ("private var exportSection", "debug.export"),
         ("private var statisticsSection", "debug.statistics"),
-        ("private var crashReportingSection", "debug.crashes"),
         ("struct RecentCommandsSection", "debug.commands"),
     ],
     "../AboutView.swift": [("", "about.features")],

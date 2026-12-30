@@ -43,16 +43,8 @@ reviewed before sharing.
   token and the app and build identifiers from a failed check's Bitrise link to `api.bitrise.io`.
   It reads the failed tests, failed steps or the end of the build log. These results go to the
   review provider with the rest of the review context.
-- **Sentry:** Crash reports and diagnostic breadcrumbs are sent only when the person has enabled
-  **Help improve Verdi** and the build has `SENTRY_DSN` configured. The choice defaults off, and
-  disabling it closes the SDK. A build from this repository has no `SENTRY_DSN` unless you add
-  one. While sending is on, every line that Verdi writes to its log becomes a breadcrumb. Verdi
-  removes home-folder names, email addresses and token-shaped strings from each line first.
-  Repository names and pull request numbers stay in these lines. Verdi turns off the
-  Sentry SDK's own records of network requests, so request URLs are not sent. Sentry's default PII collection is
-  disabled; explicitly assigned user context can be included while consent is enabled. Arbitrary
-  error `userInfo` remains in the local session log. Sentry's collection and retention are
-  governed by its terms and the configured Sentry project.
+- **Diagnostics:** Verdi sends no crash reports, usage analytics or log lines to any service.
+  Session logs and command history stay on your Mac until you copy them.
 
 Verdi does not operate a Verdi-hosted service that receives your tokens, repository contents,
 prompts or diffs. It does not send tokens to the review provider as prompt text; credentials are
@@ -87,4 +79,4 @@ session log entries can also remain. Review a bug report before you send it.
 ## Contact
 
 For a privacy question about Verdi, open an issue in the project repository. For data held by
-GitHub, Bitrise, Sentry or a review provider, contact that service under its own privacy policy.
+GitHub, Bitrise or a review provider, contact that service under its own privacy policy.

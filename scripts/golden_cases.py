@@ -86,7 +86,7 @@ SHARED_CHECKPOINTS = {
 
 NOT_APPLICABLE_CHECKPOINTS = {
     # No app-window surface at all.
-    "crash-reporting": "telemetry/consent is SDK and OS-level; there is no app window to baseline",
+    "no-remote-diagnostics": "network connections are not app-window content",
     "reminders": "OS notification banners are not app-window content",
     "notification-routing": "OS notification banners are not app-window content",
     "command-line-tool": "terminal output only; the reviews it queues show in the progress panel that batch-and-progress baselines",

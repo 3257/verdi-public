@@ -88,7 +88,7 @@ final class FeatureFlags {
             case .bitrise: return "Name the failing tests of an optional Bitrise check in a review"
             case .githubAuthMode: return "How the app authenticates with GitHub"
             case .teamQueryFilter: return "Filter repository pull requests by requested GitHub team"
-            case .ticketPrefixQueryFilter: return "Filter pull request titles by a Jira-style prefix"
+            case .ticketPrefixQueryFilter: return "Filter pull request titles by a prefix"
             case .prReview: return "Review PRs with AI assistance"
             case .batchPRReview: return "Review multiple PRs in one batch"
             case .filePathDisplayDepth: return "Parent folders to show in file paths"

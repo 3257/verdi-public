@@ -1110,8 +1110,6 @@ private struct FirstRunSetupView: View {
     let onFinish: () -> Void
     @Environment(\.openSettings) private var openSettings
 
-    @State private var telemetryConsent = TelemetryConsent.shared
-
     @State private var ghInstalled = false
     @State private var ghAccount: String?
     @State private var providerSetupStatuses: [PRReviewProviderType: ReviewProviderSetupStatus] = [:]
@@ -1338,13 +1336,6 @@ private struct FirstRunSetupView: View {
                         .font(AppTypography.font(.caption)).foregroundStyle(.secondary)
                     Button("Find repositories from my teams…") { showRepositoryDiscovery = true }
                         .disabled(!ghInstalled || ghAccount == nil)
-                }
-
-                setupSection("4", title: "Optional diagnostics", subtitle: "Your choice is off by default and can be changed later in Settings → General.") {
-                    Toggle("Help improve Verdi", isOn: telemetryBinding)
-                        .accessibilityIdentifier("telemetry-consent-toggle")
-                    Text("When enabled, Sentry can receive crash reports and diagnostic breadcrumbs, which may contain technical details about errors and app state. Verdi does not currently send usage analytics.")
-                        .font(AppTypography.font(.caption)).foregroundStyle(.secondary)
                 }
 
                 setupSection("✓", title: "Readiness", subtitle: "Verdi checks these requirements without reading credentials or secret values.") {
@@ -1601,15 +1592,7 @@ private struct FirstRunSetupView: View {
         }
     }
 
-    private var telemetryBinding: Binding<Bool> {
-        Binding(
-            get: { telemetryConsent.isEnabled },
-            set: { telemetryConsent.setEnabled($0) }
-        )
-    }
-
     private func finishSetup() {
-        telemetryConsent.recordDefaultDeclineIfNeeded()
         onFinish()
     }
 

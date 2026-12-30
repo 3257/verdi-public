@@ -6,7 +6,6 @@ struct GeneralSettingsPane: View {
     @Environment(\.openWindow) private var openWindow
     @State private var featureFlags = FeatureFlags.shared
     @State private var appearance = AppAppearanceSettings.shared
-    @State private var telemetryConsent = TelemetryConsent.shared
 
     var body: some View {
         Form {
@@ -61,29 +60,18 @@ struct GeneralSettingsPane: View {
             .settingsSearchSection("general.ai")
 
             Section {
-                SettingsToggle("Help improve Verdi", isOn: telemetryBinding)
-                    .accessibilityIdentifier("telemetry-consent-toggle")
-                SettingsSearchableText("Optional crash reports and diagnostic breadcrumbs are sent to Sentry only when enabled and configured. Reports may contain technical details about errors and app state. Verdi does not currently send usage analytics.")
-                    .font(AppTypography.font(.caption))
-                    .foregroundStyle(.secondary)
-            } header: {
-                SettingsLabel("Privacy and diagnostics", systemImage: "hand.raised")
-            }
-            .id("general.privacy")
-            .settingsSearchSection("general.privacy")
-
-            Section {
                 FeatureToggleRow(
                     icon: "person.3",
                     name: "Team filter",
                     description: "Filter repository PRs by the GitHub team requested to review",
                     isEnabled: $featureFlags.teamQueryFilterEnabled
                 )
+                .accessibilityIdentifier("team-filter-toggle")
 
                 FeatureToggleRow(
                     icon: "tag",
                     name: "Ticket prefix filter",
-                    description: "Keep Jira-style title prefixes available for older or specialized queries",
+                    description: "Keep title prefix filters available for older or specialized queries",
                     isEnabled: $featureFlags.ticketPrefixQueryFilterEnabled
                 )
             } header: {
@@ -218,12 +206,6 @@ struct GeneralSettingsPane: View {
         )
     }
 
-    private var telemetryBinding: Binding<Bool> {
-        Binding(
-            get: { telemetryConsent.isEnabled },
-            set: { telemetryConsent.setEnabled($0) }
-        )
-    }
 }
 
 /// Shows each palette in semantic groups, rather than presenting a loose collection of colours.

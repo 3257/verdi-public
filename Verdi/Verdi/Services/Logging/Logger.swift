@@ -4,7 +4,7 @@ import SessionReplayKit
 
 // MARK: - Logger Utility
 
-/// Structured logger that records to console (os.log), session replay, and Sentry when configured.
+/// Structured logger that records to console (os.log) and session replay.
 /// Thread-safe - can be called from any thread without await.
 enum Logger {
     enum Level: String {
@@ -69,11 +69,6 @@ enum Logger {
             // Only record in session if explicitly needed (to avoid noise)
             break
         }
-
-        // Send to Sentry as a breadcrumb (dispatch to main actor)
-        Task { @MainActor in
-            CrashReportingService.shared.log("[\(category)] \(message)")
-        }
     }
 
     // MARK: - Convenience Methods
@@ -96,13 +91,5 @@ enum Logger {
             ctx["errorDescription"] = error.localizedDescription
         }
         log(.error, category: category, message: message, context: ctx, file: file, function: function, line: line)
-
-        // Also report actual errors to Sentry when configured.
-        if let error = error {
-            let userInfo = ctx.reduce(into: [:]) { $0[$1.key] = $1.value as Any }
-            Task { @MainActor in
-                CrashReportingService.shared.recordError(error, userInfo: userInfo)
-            }
-        }
     }
 }
