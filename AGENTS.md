@@ -9,10 +9,8 @@ paths, bundle identifiers, storage keys and test imports unless a migration is e
 - `README.md` — setup, user workflow and supported features.
 - `FEATURES.md` — bundled user-facing feature inventory; update it when a feature changes.
 - `Verdi/CLAUDE.md` — detailed architecture, design constraints and provider/review internals.
-- `docs/testing/PLAN.md` — UI walkthrough and smoke-test expectations.
 - `docs/testing/VALIDATION_REPORT.md` — the generated per-flow × 4-layer handoff, results and
   external checks deferred until mock seams exist.
-- `docs/ARCHITECTURE_AUDIT.md` — implemented boundaries, evidence and remaining work.
 
 ## Build and test
 
@@ -60,8 +58,8 @@ app and its storage; planned flow coverage is not evidence that a UI walkthrough
 
 ## Regression and golden baseline workflow
 
-- Treat `docs/testing/VALIDATION_REPORT.md`, `docs/testing/FIXTURE_COVERAGE.md`, and
-  `docs/testing/REMAINING_VALIDATION_PLAN.md` as the current evidence map. Check the affected flow
+- Treat `docs/testing/VALIDATION_REPORT.md` and `docs/testing/FIXTURE_COVERAGE.md` as the current
+  evidence map. Check the affected flow
   before changing behavior; add or extend assertions at the owning unit, integration, fixture UI, or
   AX-tour boundary in the same change. A test plan or generated screenshot alone is not behavioral
   evidence. Keep regression tests when fixing bugs; replace coverage only with an equally strong

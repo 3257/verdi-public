@@ -97,8 +97,7 @@ python3 scripts/ui-tour/run.py --fixture --foreground \\
   --app <DerivedData>/Build/Products/Debug/VerdiFixture.app
 ```
 
-UI runs pin `-parallel-testing-enabled NO` and the fixture seed is build-generated; see the
-environment rules in `REMAINING_VALIDATION_PLAN.md`.
+UI runs pin `-parallel-testing-enabled NO` and the fixture seed is build-generated.
 """
 
 
