@@ -2,7 +2,7 @@
 
 [← Overview](../../README.md) · [Review a PR →](review-a-pr.md)
 
-Verdi runs on macOS 14 or later. Building it from source requires a current Xcode; the project is verified with Xcode 26.3 and 27.2. Reviews require [GitHub CLI](https://cli.github.com/) and at least one supported AI CLI provider.
+Verdi runs on macOS 14 or later. Building it from source requires a current Xcode; the project is verified with Xcode 27.2. Reviews require [GitHub CLI](https://cli.github.com/) and at least one supported AI CLI provider.
 
 ## 1. Build and open
 
