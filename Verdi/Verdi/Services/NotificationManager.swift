@@ -118,11 +118,6 @@ final class NotificationManager: NSObject, @unchecked Sendable {
 
     // MARK: - General Notifications
 
-    /// Cancel all scheduled notifications
-    func cancelAllNotifications() {
-        notificationCenter.removeAllPendingNotificationRequests()
-    }
-
     /// Get all pending notification requests
     func getPendingNotifications() async -> [UNNotificationRequest] {
         await notificationCenter.pendingNotificationRequests()
@@ -198,25 +193,6 @@ final class NotificationManager: NSObject, @unchecked Sendable {
             if let error = error {
                 Task { @MainActor in
                     Logger.error("NotificationManager", "Failed to send PR review completed notification", error: error)
-                }
-            }
-        }
-    }
-
-    /// A PR needs the person's review: sent by the watcher, with the PR link for the tap handler
-    func sendNeedsReviewNotification(prNumber: String, prTitle: String, repoPath: String, prURL: URL, title: String? = nil, body: String) {
-        let content = UNMutableNotificationContent()
-        content.title = title ?? "PR #\(prNumber) needs you"
-        content.subtitle = prTitle
-        content.body = body
-        content.sound = .default
-        content.userInfo = ["prNumber": prNumber, "prTitle": prTitle, "repoPath": repoPath, "prURL": prURL.absoluteString]
-        let repoId = repoPath.replacing("/", with: "-")
-        let request = UNNotificationRequest(identifier: "needs-review-\(prNumber)-\(repoId)-\(Int(Date().timeIntervalSince1970))", content: content, trigger: nil)
-        notificationCenter.add(request) { error in
-            if let error {
-                Task { @MainActor in
-                    Logger.error("NotificationManager", "Failed to send needs-review notification", error: error)
                 }
             }
         }

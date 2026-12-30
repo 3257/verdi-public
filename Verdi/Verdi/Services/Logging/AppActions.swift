@@ -4,7 +4,7 @@ import SessionReplayKit
 // MARK: - App Actions
 
 /// Type-safe action tracking for Verdi app.
-/// Use with `.trackTap(.generateSummary)` or `TypedTrackedButton(.copyToClipboard) { ... }`.
+/// Record one with `SessionRecorder.shared.recordTap(_:)`.
 enum AppAction: TrackableAction, Sendable {
     // MARK: - Navigation
     case navigateBack

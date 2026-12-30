@@ -16,10 +16,7 @@ protocol NotificationManagerProtocol: QueryReminderScheduling {
     func sendPRReviewStartedNotification(prNumber: String, prTitle: String)
     func sendPRReviewCompletedNotification(prNumber: String, prTitle: String, repoPath: String?)
     func sendPRReviewFailedNotification(prNumber: String, error: String)
-    func sendNeedsReviewNotification(prNumber: String, prTitle: String, repoPath: String, prURL: URL, title: String?, body: String)
     func sendWatcherSummaryNotification(title: String, body: String)
-    func cancelAllNotifications()
-    var pendingNotificationAction: String? { get }
     func consumePendingAction() -> String?
     
     // Query reminder identification

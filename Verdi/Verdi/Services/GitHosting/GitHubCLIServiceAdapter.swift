@@ -52,66 +52,6 @@ final class GitHubCLIServiceAdapter: GitHostingService, Sendable {
         return PRSearchResult(items: pullRequests, total: nil, nextPageToken: hasMore ? String(page + 1) : nil)
     }
 
-    func getPullRequest(repoPath: String, number: Int) async throws -> PullRequestDetail {
-        let service = GitHubService(credentialStore: credentialStore, repoPath: repoPath)
-
-        // Create a minimal WorkItem to fetch details
-        let tempItem = WorkItem(
-            id: "#\(number)",
-            title: "",
-            source: .github,
-            author: "",
-            createdAt: Date(),
-            url: URL(string: "https://github.com/\(repoPath)/pull/\(number)")!,
-            status: "open",
-            description: nil,
-            repoPath: repoPath,
-            serviceType: .github
-        )
-
-        let detail = try await service.fetchDetail(for: tempItem)
-        return convertToPullRequestDetail(detail, repoPath: repoPath, number: number)
-    }
-
-    func getPullRequestComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        // Fetch full detail and extract comments
-        let detail = try await getPullRequest(repoPath: repoPath, number: number)
-        return detail.comments
-    }
-
-    func getPullRequestReviews(repoPath: String, number: Int) async throws -> [PRReview] {
-        // Fetch full detail and extract reviews
-        let detail = try await getPullRequest(repoPath: repoPath, number: number)
-        return detail.reviews
-    }
-
-    // MARK: - Branch Operations
-
-    func listBranches(repoPath: String) async throws -> [PRBranch] {
-        let branches = try await GitHubService.fetchBranches(repoPath: repoPath)
-        return branches.map { convertToPRBranch($0) }
-    }
-
-    // MARK: - Write Operations
-
-    func postComment(repoPath: String, prNumber: Int, body: String) async throws {
-        try await GitHubService.postPRComment(
-            prNumber: String(prNumber),
-            body: body,
-            repoPath: repoPath
-        )
-    }
-
-    func postInlineComment(repoPath: String, prNumber: Int, file: String, line: Int, body: String) async throws {
-        try await GitHubService.postInlineComment(
-            prNumber: String(prNumber),
-            body: body,
-            file: file,
-            line: line,
-            repoPath: repoPath
-        )
-    }
-
     // MARK: - WorkItem Detail (for backwards compatibility)
 
     /// Fetch detailed information for a WorkItem (for WorkItemDetailView)
@@ -195,68 +135,6 @@ final class GitHubCLIServiceAdapter: GitHostingService, Sendable {
             reviewRequests: item.reviewRequests,
             assignees: item.assignees,
             isDraft: item.isDraft
-        )
-    }
-
-    private func convertToPullRequestDetail(_ detail: WorkItemDetail, repoPath: String, number: Int) -> PullRequestDetail {
-        let pr = convertToPullRequest(detail.item, repoPath: repoPath)
-
-        // Convert history entries to reviews and commits
-        var reviews: [PRReview] = []
-        var commits: [PRCommit] = []
-
-        for entry in detail.history {
-            if entry.field == "Review" {
-                let state: ReviewState
-                switch entry.toValue?.uppercased() {
-                case "APPROVED": state = .approved
-                case "CHANGES_REQUESTED": state = .changesRequested
-                case "COMMENTED": state = .commented
-                case "PENDING": state = .pending
-                case "DISMISSED": state = .dismissed
-                default: state = .commented
-                }
-
-                reviews.append(PRReview(
-                    id: UUID().uuidString,
-                    author: entry.author,
-                    state: state,
-                    body: nil,
-                    submittedAt: entry.date
-                ))
-            } else if entry.field == "Commit" {
-                commits.append(PRCommit(
-                    id: UUID().uuidString,
-                    message: entry.toValue ?? "",
-                    author: entry.author,
-                    date: entry.date
-                ))
-            }
-        }
-
-        // Convert comments
-        let prComments = detail.comments.map { comment in
-            PRComment(
-                id: comment.id,
-                author: comment.author,
-                body: comment.body,
-                createdAt: comment.date
-            )
-        }
-
-        return PullRequestDetail(
-            pullRequest: pr,
-            comments: prComments,
-            reviews: reviews,
-            commits: commits
-        )
-    }
-
-    private func convertToPRBranch(_ branch: GitHubService.Branch) -> PRBranch {
-        PRBranch(
-            name: branch.name,
-            isDefault: branch.isDefault,
-            lastCommitDate: branch.lastCommitDate
         )
     }
 }

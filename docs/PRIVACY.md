@@ -15,10 +15,6 @@ holds your credentials. Verdi asks `gh` for the token of the account it needs (`
 and keeps that token in memory only. A GitHub token that you enter in Settings is stored in the
 macOS Keychain. The Bitrise token, if you save one, is also stored in the Keychain.
 
-When no default repository is saved, Verdi looks for a `GITHUB_REPO` value in its environment and
-then in `~/.zshrc`, `~/.bashrc`, `~/.bash_profile` and `~/.zprofile`. It reads those files on your
-Mac and uses only that value.
-
 Provider credentials are managed by the configured provider CLI and its configuration; Verdi does
 not include their values in review prompts or its bug report. Local session diagnostics can contain
 error descriptions and command metadata. Review prompts, credentials and repository file contents

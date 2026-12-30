@@ -445,35 +445,6 @@ struct InlineCommentView: View {
     }
 }
 
-/// Compact inline comment badge (for minimal display)
-struct InlineCommentBadge: View {
-    let recommendation: PRRecommendation
-
-    var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: recommendation.severity.icon)
-                .font(AppTypography.font(.caption2))
-            Text(recommendation.title)
-                .font(AppTypography.font(.caption2))
-                .lineLimit(1)
-        }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 2)
-        .background(severityColor.opacity(0.15))
-        .foregroundStyle(severityColor)
-        .clipShape(RoundedRectangle(cornerRadius: AppCornerRadius.compact, style: .continuous))
-    }
-
-    private var severityColor: Color {
-        switch recommendation.severity {
-        case .critical: return Color.appError
-        case .warning: return Color.appAccent
-        case .suggestion: return .appPrimary
-        case .nitpick: return .gray
-        }
-    }
-}
-
 // MARK: - Review repository in the environment
 
 private struct ReviewRepoPathKey: EnvironmentKey {

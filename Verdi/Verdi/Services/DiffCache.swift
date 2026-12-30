@@ -5,11 +5,6 @@ struct DiffCacheKey: Hashable {
     let repoPath: String
     let prNumber: String
     let commitSha: String
-
-    /// String representation for debugging
-    var description: String {
-        "\(repoPath):\(prNumber):\(commitSha)"
-    }
 }
 
 /// Memory-based LRU cache for PR diffs
@@ -68,33 +63,5 @@ actor DiffCache {
         // Insert new entry
         cache[key] = diff
         accessOrder.append(key)
-    }
-
-    /// Clear cache entries for a specific PR
-    /// - Parameters:
-    ///   - repoPath: Repository path
-    ///   - prNumber: PR number
-    func clear(repoPath: String, prNumber: String) {
-        let keysToRemove = cache.keys.filter {
-            $0.repoPath == repoPath && $0.prNumber == prNumber
-        }
-
-        for key in keysToRemove {
-            cache.removeValue(forKey: key)
-            if let index = accessOrder.firstIndex(of: key) {
-                accessOrder.remove(at: index)
-            }
-        }
-    }
-
-    /// Clear all cached diffs
-    func clearAll() {
-        cache.removeAll()
-        accessOrder.removeAll()
-    }
-
-    /// Current number of cached entries (for debugging/testing)
-    var count: Int {
-        cache.count
     }
 }

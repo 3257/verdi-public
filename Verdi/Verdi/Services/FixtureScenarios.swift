@@ -828,8 +828,3 @@ final class FixtureScenarioRunner {
     }
 
 }
-
-/// Notification for UI tour screenshot capture
-extension Notification.Name {
-    static let uiTourCapture = Notification.Name("com.verdi.app.uiTourCapture.v2")
-}

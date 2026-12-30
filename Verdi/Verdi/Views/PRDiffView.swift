@@ -136,11 +136,6 @@ struct PRDiffView: View {
         recommendations.filter { $0.file == file.displayPath }.count
     }
 
-    /// Get recommendations for a specific file
-    private func recommendations(for file: FileDiff) -> [PRRecommendation] {
-        recommendations.filter { $0.file == file.displayPath }
-    }
-
     private var externalThreads: [ReviewConversationThread] {
         (liveConversation ?? conversation ?? review?.conversation)?.diffThreads ?? []
     }
@@ -1195,16 +1190,6 @@ struct PRDiffView: View {
         case "R": return .action
         default: return .warning
         }
-    }
-
-    // MARK: - Binary File View
-
-    private func binaryFileView(_ file: FileDiff) -> some View {
-        ContentUnavailableView(
-            "Binary File",
-            systemImage: "doc.fill",
-            description: Text("\(file.displayPath) is a binary file and cannot be displayed")
-        )
     }
 
     // MARK: - File Expansion

@@ -21,17 +21,6 @@ enum ReviewMarkdownBlock: Equatable, Sendable {
     case table(headers: [String], rows: [[String]])
     /// `---`
     case rule
-
-    /// The text a reader sees, without the marker
-    var plainText: String {
-        switch self {
-        case .heading(_, let text), .paragraph(let text), .quote(let text), .code(_, let text): text
-        case .listItem(_, let text): text
-        case .table(let headers, let rows):
-            ([headers] + rows).flatMap { $0 }.joined(separator: " ")
-        case .rule: ""
-        }
-    }
 }
 
 // MARK: - Parser

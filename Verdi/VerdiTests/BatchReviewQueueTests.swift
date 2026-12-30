@@ -197,25 +197,6 @@ struct QueuedReviewTests {
 @MainActor
 struct BatchReviewQueueTests {
 
-    private func createTestWorkItem(
-        id: String = "#123",
-        title: String = "Test PR",
-        author: String = "testuser",
-        repoPath: String = "example-org/sample-ios"
-    ) -> WorkItem {
-        WorkItem(
-            id: id,
-            title: title,
-            source: .github,
-            author: author,
-            createdAt: Date(),
-            url: URL(string: "https://github.com/test/repo/pull/\(id.replacingOccurrences(of: "#", with: ""))")!,
-            status: "open",
-            description: nil,
-            repoPath: repoPath
-        )
-    }
-
     // MARK: - Initial State Tests
 
     @Test("Queue starts empty")

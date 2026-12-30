@@ -15,11 +15,6 @@ class TestIsolationChecks(unittest.TestCase):
       - target: VerdiCore
     TEST_HOST: ""
     BUNDLE_LOADER: ""
-  VerdiIntegrationTests:
-    dependencies:
-      - target: VerdiCore
-    TEST_HOST: ""
-    BUNDLE_LOADER: ""
 '''
 
     def test_framework_tests_need_no_app_detection(self):

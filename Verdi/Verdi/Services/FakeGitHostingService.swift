@@ -225,32 +225,8 @@ final class FakeGitHostingService: GitHostingService, Sendable {
         return PullRequestDetail(pullRequest: pr, comments: comments, reviews: reviews, commits: commits)
     }
 
-    func getPullRequestComments(repoPath: String, number: Int) async throws -> [PRComment] {
-        try await getPullRequest(repoPath: repoPath, number: number).comments
-    }
-
-    func getPullRequestReviews(repoPath: String, number: Int) async throws -> [PRReview] {
-        []
-    }
-
-    func listBranches(repoPath: String) async throws -> [PRBranch] {
-        FixtureEvidence.record("gh.fetchBranches", ["repo": repoPath])
-        return [PRBranch(name: "main", isDefault: true), PRBranch(name: "develop")]
-    }
-
-    func postComment(repoPath: String, prNumber: Int, body: String) async throws {
-        FixtureEvidence.record("gh.postPRComment", ["repo": repoPath, "pr": String(prNumber), "bytes": String(body.utf8.count)])
-    }
-
     func postInlineComment(repoPath: String, prNumber: Int, file: String, line: Int, body: String) async throws {
         FixtureEvidence.record("gh.postInlineComment", ["repo": repoPath, "pr": String(prNumber), "file": file, "line": String(line)])
-    }
-
-    func fetchDetail(for item: WorkItem) async throws -> WorkItemDetail {
-        let prNumber = Int(item.id.replacingOccurrences(of: "#", with: "")) ?? 0
-        let repo = item.repoPath ?? repoPath ?? "fixture/repo-a"
-        let detail = try await getPullRequest(repoPath: repo, number: prNumber)
-        return detail.toWorkItemDetail()
     }
 }
 

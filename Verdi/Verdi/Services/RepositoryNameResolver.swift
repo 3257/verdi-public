@@ -85,10 +85,6 @@ actor RepositoryNameResolver {
         return canonical.lowercased() == repoPath.lowercased() ? nil : canonical
     }
 
-    func forget(_ repoPath: String) {
-        cache.removeValue(forKey: repoPath.lowercased())
-    }
-
     /// One trimmed "owner/name" line, or nil for anything else
     nonisolated static func parse(_ output: String?) -> String? {
         guard let line = output?.split(separator: "\n").first?.trimmingCharacters(in: .whitespacesAndNewlines),

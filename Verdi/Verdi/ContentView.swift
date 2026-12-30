@@ -21,8 +21,6 @@ struct ContentView: View {
     @State private var browsingQueryRestore: UUID?
     /// Every main window runs `prepareLaunch`; the recovery offer belongs to the app launch
     private static var didOfferInterruptedRecovery = false
-    /// Use the shared credential store provider - configured in onAppear
-    private var credentialStore: CredentialStoreProtocol { CredentialStoreProvider.shared }
     private var columnVisibility: NavigationSplitViewVisibility {
         windowStateStore.columnVisibility
     }

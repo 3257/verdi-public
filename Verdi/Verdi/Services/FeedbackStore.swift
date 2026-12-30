@@ -204,11 +204,6 @@ final class FeedbackStore {
         }
     }
 
-    /// Reload from disk
-    func reload() {
-        load()
-    }
-
     private func mirrorAfterChangeIfEnabled() {
         guard automaticMirroring, ReviewNotesSyncSettings.enabled,
               ReviewNotesSyncSettings.feedbackEnabled,

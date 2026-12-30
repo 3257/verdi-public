@@ -329,9 +329,6 @@ private struct ClaudeConfigPicker: View {
     @State private var authStatus: ClaudeConfigSettings.AuthStatus?
     @State private var authRefresh = 0
 
-    private var account: ClaudeConfigSettings.Account? { ClaudeConfigSettings.account(for: choice, customPath: customPath) }
-    private var exists: Bool { ClaudeConfigSettings.directoryExists(for: choice, customPath: customPath) }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             SettingsPicker("Claude configuration", selection: $choice) {

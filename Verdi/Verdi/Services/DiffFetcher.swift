@@ -105,17 +105,6 @@ enum DiffFetcher {
         return diffText
     }
 
-    /// Fetch and parse the diff for a PR
-    /// - Parameters:
-    ///   - prNumber: The PR number
-    ///   - repoPath: The repository path
-    /// - Returns: Parsed PRDiff structure
-    static func fetchParsedDiff(prNumber: String, repoPath: String) async throws -> PRDiff {
-        let diffText = try await fetchDiff(prNumber: prNumber, repoPath: repoPath)
-        let files = DiffParser.parse(diffText)
-        return PRDiff(files: files)
-    }
-
     /// Fetch and parse the diff for a PR with caching support
     ///
     /// Uses commit SHA as part of the cache key for automatic invalidation

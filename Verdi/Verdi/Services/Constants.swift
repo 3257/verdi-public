@@ -17,19 +17,6 @@ enum Constants {
     /// Default cache staleness threshold (5 minutes)
     static let defaultCacheMaxAge: TimeInterval = 300
 
-    // MARK: - Pagination
-
-    /// Default page size for API queries
-    static let defaultPageSize: Int = 50
-
-    /// Threshold for triggering infinite scroll load (items from end)
-    static let loadMoreThreshold: Int = 30
-
-    // MARK: - Text Formatting
-
-    /// Maximum length for truncated descriptions
-    static let maxDescriptionLength: Int = 150
-
     // MARK: - Batch Review
 
     /// UserDefaults key for batch review concurrency setting
@@ -124,12 +111,6 @@ enum ReviewModelSettings {
     static let choices: [(id: String, label: String)] =
         ClaudeCodeProvider().modelCatalog.choices.map { ($0.id, $0.label) }
 
-    /// Codex accepts a model id with `codex exec --model`. Keep this list intentionally small
-    /// and current; a person can still use the CLI default when their account offers another
-    /// model. These are not Claude aliases and must never share their saved settings.
-    static let codexChoices: [(id: String, label: String)] =
-        CodexProvider().modelCatalog.choices.map { ($0.id, $0.label) }
-
     static func choices(for provider: PRReviewProviderType, including savedModel: String? = nil,
                         defaults: UserDefaults = .standard) -> [ReviewProviderModelChoice] {
         let catalog = PRReviewProviderRegistry.make(type: provider).modelCatalog.choices
@@ -190,12 +171,6 @@ enum ReviewModelSettings {
     static func setDedupModel(_ model: String, provider: PRReviewProviderType = .claudeCode) {
         let key = provider == .claudeCode ? dedupKey : "\(dedupKey).\(provider.rawValue)"
         UserDefaults.standard.set(model, forKey: key)
-    }
-
-    /// Compatibility shorthand for the legacy Claude setting.
-    static var dedupModel: String {
-        get { dedupModel(for: .claudeCode) }
-        set { setDedupModel(newValue, provider: .claudeCode) }
     }
 
     /// Display label for a stored value
@@ -505,11 +480,6 @@ enum ReviewAgentContextSettings {
 
     static func reset() {
         for key in [scopeKey, mcpKey, toolsKey] { UserDefaults.standard.removeObject(forKey: key) }
-    }
-
-    /// CLI flags for the current settings
-    static var cliArguments: [String] {
-        arguments(scope: instructionFiles, loadMCP: loadMCPServers, restrictTools: restrictTools)
     }
 
     /// The app-wide settings, with a repository's overrides applied where it has any

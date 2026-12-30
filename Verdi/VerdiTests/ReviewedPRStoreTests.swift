@@ -25,11 +25,6 @@ struct ReviewedPRStoreTests {
         }
     }
 
-    /// Create a store with in-memory storage for testing
-    private func makeTestStore() -> ReviewedPRStore {
-        ReviewedPRStore(storage: InMemoryStorage(), reviewsDirectory: Self.disposableReviewsDirectory())
-    }
-
     /// Disposable reviews directory so injected stores never touch Application Support
     static func disposableReviewsDirectory() -> URL {
         FileManager.default.temporaryDirectory.appending(path: "ReviewedPRStoreTests-\(UUID().uuidString)")

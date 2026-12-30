@@ -117,17 +117,6 @@ struct FileDiff: Identifiable, Hashable {
         newPath ?? oldPath ?? "unknown"
     }
 
-    /// File name without directory
-    var fileName: String {
-        (displayPath as NSString).lastPathComponent
-    }
-
-    /// Directory path without file name
-    var directory: String {
-        let path = (displayPath as NSString).deletingLastPathComponent
-        return path.isEmpty ? "" : path
-    }
-
     /// File status indicator
     var statusIndicator: String {
         if oldPath == nil {
@@ -139,11 +128,6 @@ struct FileDiff: Identifiable, Hashable {
         } else {
             return "M" // Modified
         }
-    }
-
-    /// Whether this file has any changes
-    var hasChanges: Bool {
-        !hunks.isEmpty || isBinary
     }
 }
 
@@ -158,24 +142,9 @@ struct PRDiff {
                    uniquingKeysWith: { first, _ in first })
     }
 
-    /// Total lines added across all files
-    var totalAdditions: Int {
-        files.reduce(0) { $0 + $1.additions }
-    }
-
-    /// Total lines deleted across all files
-    var totalDeletions: Int {
-        files.reduce(0) { $0 + $1.deletions }
-    }
-
     /// Number of files changed
     var filesChanged: Int {
         files.count
-    }
-
-    /// Stats summary string
-    var statsSummary: String {
-        "+\(totalAdditions) -\(totalDeletions) (\(filesChanged) files)"
     }
 }
 
@@ -185,13 +154,6 @@ enum DiffViewMode: String, CaseIterable, Identifiable {
     case unified = "Unified"
 
     var id: String { rawValue }
-
-    var icon: String {
-        switch self {
-        case .split: return "rectangle.split.2x1"
-        case .unified: return "rectangle.stack"
-        }
-    }
 }
 
 // MARK: - Segment Types for Inline Comments

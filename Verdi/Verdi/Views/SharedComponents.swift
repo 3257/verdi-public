@@ -344,47 +344,6 @@ struct AppNotice: View {
     }
 }
 
-// MARK: - Reviewed Button Style
-
-/// Button style for "Reviewed" button that matches the ReviewedBadge styling (green background with hover)
-struct ReviewedButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        ReviewedButtonContent(
-            label: configuration.label,
-            isPressed: configuration.isPressed
-        )
-    }
-}
-
-/// Content wrapper for reviewed button with hover tracking
-private struct ReviewedButtonContent<Label: View>: View {
-    let label: Label
-    let isPressed: Bool
-
-    @State private var isHovered = false
-
-    var body: some View {
-        label
-            .font(AppTypography.font(.callout).weight(.medium))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(backgroundColor)
-            .foregroundStyle(Color.appSuccess)
-            .clipShape(RoundedRectangle(cornerRadius: AppCornerRadius.control, style: .continuous))
-            .onHover { hovering in
-                withAnimation(.easeInOut(duration: 0.15)) {
-                    isHovered = hovering
-                }
-            }
-            .scaleEffect(isPressed ? 0.98 : 1.0)
-            .animation(.easeInOut(duration: 0.1), value: isPressed)
-    }
-
-    private var backgroundColor: Color {
-        isPressed ? Color.appSuccess.opacity(0.32) : (isHovered ? Color.appSuccess.opacity(0.26) : .appSuccessFill)
-    }
-}
-
 // MARK: - Expandable Icon Button
 
 /// The look every expandable control shares: an icon that grows its label on hover, in a quiet,

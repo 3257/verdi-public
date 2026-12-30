@@ -121,12 +121,6 @@ enum ClaudeConfigSettings {
 
     // MARK: Current state
 
-    static var resolvedDirectory: String? { directory(for: choice, customPath: customPath) }
-
-    static func apply(to env: inout [String: String]) {
-        apply(choice: choice, customPath: customPath, to: &env)
-    }
-
     /// The configuration a repository's reviews run under: its own when set, else the app default.
     static func resolved(forRepoPath repoPath: String?) -> (choice: Choice, customPath: String) {
         resolved(
@@ -162,18 +156,11 @@ enum ClaudeConfigSettings {
         return isOwn ? resolved.choice.displayName : "\(resolved.choice.displayName) · app default"
     }
 
-    static var settingsFilePath: String? { settingsFile(for: choice, customPath: customPath) }
-
     /// Account signed in to the chosen configuration, read from disk each time (cheap, small file)
     static func account(for choice: Choice = choice, customPath: String = customPath) -> Account? {
         guard let path = accountFile(for: choice, customPath: customPath),
               let data = FileManager.default.contents(atPath: path) else { return nil }
         return parseAccount(data)
-    }
-
-    static func account(forRepoPath repoPath: String?) -> Account? {
-        let resolved = resolved(forRepoPath: repoPath)
-        return account(for: resolved.choice, customPath: resolved.customPath)
     }
 
     typealias AuthStatus = ProviderAuthenticationStatus
@@ -221,25 +208,6 @@ enum ClaudeConfigSettings {
                 ? label
                 : "Not authenticated. Run claude with this configuration to sign in or configure your provider."
         )
-    }
-
-    static func directoryExists(for choice: Choice = choice, customPath: String = customPath) -> Bool {
-        guard let dir = directory(for: choice, customPath: customPath) else { return false }
-        var isDir: ObjCBool = false
-        return FileManager.default.fileExists(atPath: dir, isDirectory: &isDir) && isDir.boolValue
-    }
-
-    static func directoryExists(forRepoPath repoPath: String?) -> Bool {
-        let resolved = resolved(forRepoPath: repoPath)
-        return directoryExists(for: resolved.choice, customPath: resolved.customPath)
-    }
-
-    /// One line for logs and Health, e.g. "Personal (~/.claude-personal), you@example.com (Org)"
-    static var summary: String {
-        var text = choice.displayName
-        if choice == .custom { text += customPath.isEmpty ? " (not set)" : " (\(customPath))" }
-        if let account = account(), !account.label.isEmpty { text += ", \(account.label)" }
-        return text
     }
 
     private static func expand(_ path: String) -> String { (path as NSString).expandingTildeInPath }

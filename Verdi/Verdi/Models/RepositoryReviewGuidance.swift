@@ -51,8 +51,6 @@ struct ReviewGuidanceSnapshot: Equatable, Sendable {
     /// Requested files the PR adds or edits. Their base version is what the prompt carries.
     var changedByPR: [String] = []
 
-    var isEmpty: Bool { instructions.isEmpty && files.isEmpty && omitted.isEmpty }
-
     /// Total bytes of guidance pasted into a prompt
     static let budget = 30_000
 

@@ -6,8 +6,6 @@ import Foundation
 struct CodexProvider: CLIReviewProvider {
     let type: PRReviewProviderType = .codex
     let name = "Codex CLI"
-    let icon = "terminal"
-    let description = "OpenAI Codex CLI for AI-powered code review"
     let executableName = "codex"
     let configuration: PRReviewProviderConfiguration
 

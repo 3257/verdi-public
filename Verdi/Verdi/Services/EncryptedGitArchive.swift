@@ -488,19 +488,6 @@ enum GitExportFiles {
         }
     }
 
-    static func read(path: String, directory: URL) throws -> Data? {
-        if FileManager.default.fileExists(atPath: directory.appending(path: EncryptedGitArchive.manifestName).path) {
-            return try readForSession(directory: directory).first { $0.path == path }?.data
-        }
-        guard !ReviewNotesSyncSettings.encryptExports else {
-            // Empty new destination is fine; plaintext archives are never interpreted as encrypted.
-            try EncryptedGitArchive.requireCleanDestination(directory)
-            return nil
-        }
-        let url = directory.appending(path: path)
-        return FileManager.default.fileExists(atPath: url.path) ? try Data(contentsOf: url) : nil
-    }
-
     static func readForSession(directory: URL) throws -> [EncryptedGitArchive.File] {
         if let configuration = ReviewExportContext.configuration, !configuration.usesSessionPassword {
             return try readAll(directory: directory, password: configuration.password)
@@ -551,17 +538,6 @@ enum GitExportFiles {
     }
 
     /// Validate every selected destination before the Settings action mutates any local store.
-    static func preflightImport(repositories: [ConfiguredRepository]) throws -> [String: [EncryptedGitArchive.File]] {
-        let directories = try configuredDirectories(repositories: repositories)
-        var snapshots: [String: [EncryptedGitArchive.File]] = [:]
-        for directory in directories {
-            let files = try readForSession(directory: directory)
-            for file in files { try validatePayload(file) }
-            snapshots[directory.path] = files
-        }
-        return snapshots
-    }
-
     static func preflightImportAsync(repositories: [ConfiguredRepository]) async throws -> [String: [EncryptedGitArchive.File]] {
         let directories = try configuredDirectories(repositories: repositories)
         let password = ReviewNotesSyncSettings.encryptExports

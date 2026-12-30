@@ -227,10 +227,6 @@ enum GitHubIdentityStore {
         return identity
     }
 
-    static func clear() {
-        UserDefaults.standard.removeObject(forKey: key)
-    }
-
     /// One team per line: organization, slug, name separated by tabs (gh's `@tsv`); sorted by path
     static func parseTeams(tsv: String) -> [GitHubTeam] {
         var seen = Set<String>()

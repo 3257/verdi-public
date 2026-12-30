@@ -30,15 +30,6 @@ schemes:
       config: Debug
       targets:
         - VerdiTests
-  VerdiIntegrationTests:
-    build:
-      targets:
-        VerdiIntegrationTests: [test]
-        VerdiCore: [test]
-    test:
-      config: Debug
-      targets:
-        - VerdiIntegrationTests
   VerdiUITests:
     build:
       targets:
@@ -242,21 +233,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.verdi.app.tests
-        GENERATE_INFOPLIST_FILE: true
-        TEST_HOST: ""
-        BUNDLE_LOADER: ""
-
-  VerdiIntegrationTests:
-    type: bundle.unit-test
-    platform: macOS
-    sources:
-      - path: VerdiIntegrationTests
-        type: group
-    dependencies:
-      - target: VerdiCore
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.verdi.app.integration-tests
         GENERATE_INFOPLIST_FILE: true
         TEST_HOST: ""
         BUNDLE_LOADER: ""

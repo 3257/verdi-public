@@ -163,7 +163,6 @@
 		321AAA00E60064135F5C5E52 /* WatcherMenuSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3180CB51594CE990092C8787 /* WatcherMenuSummary.swift */; };
 		335B40E9342AFCF6755C05FE /* CLICommandHandler+Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A61A4B2008F5FE4A365F71D /* CLICommandHandler+Post.swift */; };
 		336F803BA922671C9823127A /* DiffFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAB92D80A64A6476DAD748D /* DiffFetcher.swift */; };
-		33897900D585D5DBB7E0052E /* SessionTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A485EE03E8826BBF83FB8 /* SessionTracking.swift */; };
 		347E3A4566D7C29DCC83B216 /* ReviewTerminalHandoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF1B4B12D8839B87606B3EB /* ReviewTerminalHandoffTests.swift */; };
 		34E0C210BE9861CB15C660BB /* WatchSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF0FE3C7F87E064CFE42529 /* WatchSettingsPane.swift */; };
 		352B90320A50F803BE29CBFB /* PullRequestLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3564F8B528A2434CD5B8428A /* PullRequestLink.swift */; };
@@ -196,7 +195,6 @@
 		40B4CF0C656D8B450686056C /* PRSizeFetcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6FF2EDA56A48DA1327DDAFC /* PRSizeFetcherTests.swift */; };
 		40ED39F5430054715883DC83 /* ReviewPostingCoordinator+Record.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA269CF2751488CEA064D9C4 /* ReviewPostingCoordinator+Record.swift */; };
 		416C3ABC6C11F4647A6E674D /* RepositoryReviewGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C832E377867C3DD7F53ED6D /* RepositoryReviewGuidance.swift */; };
-		41DBB3890DCF00CEC95F2DD9 /* SessionTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A485EE03E8826BBF83FB8 /* SessionTracking.swift */; };
 		42667551A404BC026956EDFA /* PostedFindingOutcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB381A298B705DFC93355EA8 /* PostedFindingOutcome.swift */; };
 		42696BE082A061D80265B80B /* ReviewPresetOverrideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 873923E6FB18E3D506779A83 /* ReviewPresetOverrideTests.swift */; };
 		42FAE07CD715CF5875F561E1 /* WorkItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08275511BE49B8AF065AC29A /* WorkItem.swift */; };
@@ -206,7 +204,6 @@
 		4601A1A84C9E9B207B334B24 /* FixtureReviewEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D861025E1EC09AF6E3FF697 /* FixtureReviewEngine.swift */; };
 		461780F727C1CFB2E6065F31 /* ReviewCustomModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3544343DB812564B4BDBC6C1 /* ReviewCustomModelsTests.swift */; };
 		4641D8F749B58123ACA238E1 /* ApproveReviewBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88B514DA386C81A1FCE3BBCE /* ApproveReviewBar.swift */; };
-		46507792FEC8190839742426 /* Verdi.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 93D1BE78760AC58259D1FC11 /* Verdi.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		46844D18D774B38E12D2D32A /* PostedFindingOutcomeHarvester.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2D65B64D119B4B1A71513B /* PostedFindingOutcomeHarvester.swift */; };
 		46B138C2792E7687E83BB2D0 /* FakeGitHubService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3E696177FAE53733721E98 /* FakeGitHubService.swift */; };
 		46D2F24EB1E3A12997585297 /* ReviewDiffWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA786BE7E7157303E58A04B4 /* ReviewDiffWindow.swift */; };
@@ -362,7 +359,6 @@
 		80156D28F36105E593A3B738 /* ReviewedPRFateRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D93E4AB6D5B8F3DEADBE4D4 /* ReviewedPRFateRefresher.swift */; };
 		80AFB51CD2E35A002115A57B /* DiffCommentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F406BA49886A09289EFE0082 /* DiffCommentViewModel.swift */; };
 		80C8A865A61009F37EDA35D6 /* SingleInstance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0C92F12381503645E476D /* SingleInstance.swift */; };
-		81D2832477AEBD9DCE61053E /* Verdi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93D1BE78760AC58259D1FC11 /* Verdi.framework */; };
 		823CC7C7DCC7DB9E28CB8A9E /* SessionReplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = 44AA4404FBF5306E5A97978E /* SessionReplayKit */; };
 		82698662D4CE3242FE7DB357 /* PastedPullRequestAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39251B06556943EA6B0B0B1D /* PastedPullRequestAlerts.swift */; };
 		832DD993FE92F6AAA3D1E975 /* ReviewSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD63A03362C3A2514074187E /* ReviewSummaryView.swift */; };
@@ -404,6 +400,7 @@
 		8FA404C1D0E2AB7F0A792101 /* BatchReviewQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C761FADF25D459B3F4FCC0E /* BatchReviewQueue.swift */; };
 		8FB85455606167ED4C586EAC /* ReviewCostBreakdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61192BF4A27468113D85F81 /* ReviewCostBreakdown.swift */; };
 		8FD90BCCA227E7669810F13B /* DestinationMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4413A9C3DAC24E4A6F6D1C /* DestinationMenu.swift */; };
+		8FE0823FD11891E19C60976F /* GitHubServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0460E6E6C42006B0B385AB7E /* GitHubServiceTests.swift */; };
 		9068028E18AD7ABF6DBA9E8F /* SingleInstance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A0C92F12381503645E476D /* SingleInstance.swift */; };
 		9117008507CAD99CF903E304 /* ClaudeConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF23657DC62BCDF4072A101 /* ClaudeConfig.swift */; };
 		918CFD55CA911A4B03910954 /* ReviewProgressDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42708BD3741A37D7AC40AEF7 /* ReviewProgressDetail.swift */; };
@@ -438,7 +435,6 @@
 		9B741144F6227A258A96C6CA /* WatcherActivityPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FA3DFB0334786BCA4EF8F1 /* WatcherActivityPanel.swift */; };
 		9B9812B5AA88DE69CB3E4384 /* SavedQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4224C5EBD5527159BAF776 /* SavedQueryTests.swift */; };
 		9C5F9DB306EA6B202EF36160 /* ReviewedPRStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9205B482DDEB4CEACBA21B6 /* ReviewedPRStoreTests.swift */; };
-		9CE78D9F0D539E9537A36D2B /* GitHubServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF04A379EDAE320775C236C4 /* GitHubServiceTests.swift */; };
 		9D163B44C8E6EF5691285BC4 /* PRReviewProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48018B0D298A9981FB47A1AF /* PRReviewProvider.swift */; };
 		9D945482F0727EAF66DB7910 /* WindowStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8E7E674B8311416E6D69DA /* WindowStateStore.swift */; };
 		9DAD948CB355A2465189D687 /* ReviewMemorySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD33A5101235C2FB8ABA074A /* ReviewMemorySync.swift */; };
@@ -696,13 +692,6 @@
 			remoteGlobalIDString = A42611EC085D7376EFA22095;
 			remoteInfo = VerdiCLI;
 		};
-		A008408340F8F9762DED5954 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = DEECEE12EFE1A9083DE12CF2 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 04C158E926FF50FF5A7A7921;
-			remoteInfo = VerdiCore;
-		};
 		B042F35EA60C4842D10FF72A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = DEECEE12EFE1A9083DE12CF2 /* Project object */;
@@ -713,17 +702,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		047EC7500ADF5940D08E682B /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				46507792FEC8190839742426 /* Verdi.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		7A56AF151766C516A5DACF10 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -766,6 +744,7 @@
 		0223180FEF8F452F27354BB5 /* PRReadiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PRReadiness.swift; sourceTree = "<group>"; };
 		025329DB189E809F800C6BC7 /* ReviewModelOverrideNoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewModelOverrideNoteTests.swift; sourceTree = "<group>"; };
 		03AB271FAA89BB007BE9C26C /* PRStackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PRStackTests.swift; sourceTree = "<group>"; };
+		0460E6E6C42006B0B385AB7E /* GitHubServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubServiceTests.swift; sourceTree = "<group>"; };
 		05D3C40FCB1F57ECEFD34B2F /* FindingsCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindingsCommands.swift; sourceTree = "<group>"; };
 		05D6143328C0B760EAAE9086 /* ClipboardReviewSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardReviewSession.swift; sourceTree = "<group>"; };
 		0692D5633A7927AFE386D20D /* ReviewHeaderLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewHeaderLayoutTests.swift; sourceTree = "<group>"; };
@@ -933,7 +912,6 @@
 		723F37D57690FD05F7473EC5 /* DiffExcerpt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffExcerpt.swift; sourceTree = "<group>"; };
 		7339A841F2A347DA3CCCFB46 /* WatcherReviewConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherReviewConfiguration.swift; sourceTree = "<group>"; };
 		7444B01A05030D64D17656BB /* ReviewWorktreeSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewWorktreeSettingsSection.swift; sourceTree = "<group>"; };
-		74E23640C695381BD7599E42 /* VerdiIntegrationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VerdiIntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7539EFEBDF73FF3BD672CEBC /* FindingLineBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindingLineBadge.swift; sourceTree = "<group>"; };
 		75E82E50B7F917870428CC21 /* PRListFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PRListFilterTests.swift; sourceTree = "<group>"; };
 		76107828F69B35C317F9D759 /* DiffCommentViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffCommentViewModelTests.swift; sourceTree = "<group>"; };
@@ -1055,7 +1033,6 @@
 		BB23E62C13ED493438096EC1 /* FindingKeyboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindingKeyboardTests.swift; sourceTree = "<group>"; };
 		BCC453147C9E3C2BBAA5F8EE /* BitriseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitriseClient.swift; sourceTree = "<group>"; };
 		BD6E49051A352E24ABABD8F9 /* DiffWindowHostedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffWindowHostedTests.swift; sourceTree = "<group>"; };
-		BF04A379EDAE320775C236C4 /* GitHubServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubServiceTests.swift; sourceTree = "<group>"; };
 		C0569C797817FC5E3291E867 /* InvestigationAvailabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvestigationAvailabilityTests.swift; sourceTree = "<group>"; };
 		C0B728905AF544FD2DDDE400 /* CLIControlCommandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIControlCommandTests.swift; sourceTree = "<group>"; };
 		C0FA3DFB0334786BCA4EF8F1 /* WatcherActivityPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherActivityPanel.swift; sourceTree = "<group>"; };
@@ -1100,7 +1077,6 @@
 		DEF80316502F78CBF7E62BEA /* VerdiAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerdiAppDelegate.swift; sourceTree = "<group>"; };
 		DFDCA734BA569B62D36FCB0F /* WorktreeSlotOwnershipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorktreeSlotOwnershipTests.swift; sourceTree = "<group>"; };
 		DFF23657DC62BCDF4072A101 /* ClaudeConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeConfig.swift; sourceTree = "<group>"; };
-		E01A485EE03E8826BBF83FB8 /* SessionTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTracking.swift; sourceTree = "<group>"; };
 		E0CF4EF37576C42D3C0923C2 /* CLISkipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLISkipTests.swift; sourceTree = "<group>"; };
 		E2AC4805BB79483798E0279F /* GitHubService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubService.swift; sourceTree = "<group>"; };
 		E36C518316E4403A45F989BE /* RepositoryEffortNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryEffortNote.swift; sourceTree = "<group>"; };
@@ -1177,14 +1153,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6828F55851F25A6955E7F074 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				81D2832477AEBD9DCE61053E /* Verdi.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		7C8EDB6123BBE7BCBCA6E2B8 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1204,14 +1172,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		04D5E94F8C1445200D44F150 /* VerdiIntegrationTests */ = {
-			isa = PBXGroup;
-			children = (
-				BF04A379EDAE320775C236C4 /* GitHubServiceTests.swift */,
-			);
-			path = VerdiIntegrationTests;
-			sourceTree = "<group>";
-		};
 		180CB0BBAABBA39DFFA1371A /* CommandPalette */ = {
 			isa = PBXGroup;
 			children = (
@@ -1232,7 +1192,6 @@
 				D0B833B14338C192E81BEEFB /* Logger.swift */,
 				2569631BD8F4DE430BA84285 /* LogRedactor.swift */,
 				EA800924EE32A0CCB45B7E9A /* SessionRecorder.swift */,
-				E01A485EE03E8826BBF83FB8 /* SessionTracking.swift */,
 			);
 			path = Logging;
 			sourceTree = "<group>";
@@ -1307,7 +1266,6 @@
 				702B2F63578D84B871DF5EE4 /* Repository */,
 				B2827589BE6DEEE6DC187BF3 /* Verdi */,
 				FF395A59A9C8809DE46EF522 /* VerdiCLI */,
-				04D5E94F8C1445200D44F150 /* VerdiIntegrationTests */,
 				916E3CB7477D4CC1DD45D77C /* VerdiLauncher */,
 				F7C693838B1A0BD87AF67186 /* VerdiTests */,
 				403C2AE51BC31E5815C38EF3 /* VerdiUITests */,
@@ -1322,7 +1280,6 @@
 				93D1BE78760AC58259D1FC11 /* Verdi.framework */,
 				A09773CEA3581091BC9683E4 /* VerdiCLI */,
 				200B8EC4CE8047F02257B53B /* VerdiFixtureApp.app */,
-				74E23640C695381BD7599E42 /* VerdiIntegrationTests.xctest */,
 				6D81A74F66E08345DB92AE0D /* VerdiTests.xctest */,
 				20A9BFB83C7DED49CFE4A2EA /* VerdiUITests.xctest */,
 			);
@@ -1713,6 +1670,7 @@
 				461138C756752A835484900A /* GitHubRepositoryVerificationTests.swift */,
 				CF1AC4DECF105607DF77F28C /* GitHubRESTServiceTests.swift */,
 				AF5B6EFF87F7363CA551B291 /* GitHubServiceCompositeTests.swift */,
+				0460E6E6C42006B0B385AB7E /* GitHubServiceTests.swift */,
 				0874E09AF4B9AF9DAB8B6243 /* HeadlessPRReviewTests.swift */,
 				D9B7BEB1C8EA7920924BE2E5 /* HostedViewSupport.swift */,
 				C0569C797817FC5E3291E867 /* InvestigationAvailabilityTests.swift */,
@@ -1884,26 +1842,6 @@
 			productReference = 20A9BFB83C7DED49CFE4A2EA /* VerdiUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		9AE2E4B7FEC1CD670120351E /* VerdiIntegrationTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 77FBBF3096EAFF07AD2C6FD6 /* Build configuration list for PBXNativeTarget "VerdiIntegrationTests" */;
-			buildPhases = (
-				D5CB77BD73760725C3537C56 /* Sources */,
-				6828F55851F25A6955E7F074 /* Frameworks */,
-				047EC7500ADF5940D08E682B /* Embed Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A624FF04AED0E97A3888CC32 /* PBXTargetDependency */,
-			);
-			name = VerdiIntegrationTests;
-			packageProductDependencies = (
-			);
-			productName = VerdiIntegrationTests;
-			productReference = 74E23640C695381BD7599E42 /* VerdiIntegrationTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 		A42611EC085D7376EFA22095 /* VerdiCLI */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 115599116AFF9D91CED0742E /* Build configuration list for PBXNativeTarget "VerdiCLI" */;
@@ -1991,7 +1929,6 @@
 				A42611EC085D7376EFA22095 /* VerdiCLI */,
 				04C158E926FF50FF5A7A7921 /* VerdiCore */,
 				5B2C28C1B51257ADB513E107 /* VerdiFixtureApp */,
-				9AE2E4B7FEC1CD670120351E /* VerdiIntegrationTests */,
 				1EA728BA55E16F09AAA6EE51 /* VerdiTests */,
 				71C49AEF70172EDA1D1186A3 /* VerdiUITests */,
 			);
@@ -2322,7 +2259,6 @@
 				0046AA93A88B8986490204C0 /* SavedQueryStore.swift in Sources */,
 				4F9E8E5B0ED1F1EE494F6689 /* SemanticDeduplicator.swift in Sources */,
 				3DE5EF6307BABC46D851F9AD /* SessionRecorder.swift in Sources */,
-				41DBB3890DCF00CEC95F2DD9 /* SessionTracking.swift in Sources */,
 				FBC578D6D3A753C0FA0AC6FA /* SettingsSearchCorpus.swift in Sources */,
 				6972A9C81F9FEAEC7FFE1730 /* SettingsValueControls.swift in Sources */,
 				4C2656F65469991B5FBB60A0 /* SettingsView.swift in Sources */,
@@ -2407,6 +2343,7 @@
 				F12832A8B05E6EC2950D98FC /* GitHubRepositoryCloneServiceTests.swift in Sources */,
 				0BAF8E9499467638A3EB4A8B /* GitHubRepositoryVerificationTests.swift in Sources */,
 				FD66763D2746ED6307F2D8B4 /* GitHubServiceCompositeTests.swift in Sources */,
+				8FE0823FD11891E19C60976F /* GitHubServiceTests.swift in Sources */,
 				FB21CCD9CFADE201C6351243 /* HeadlessPRReviewTests.swift in Sources */,
 				B59BD363C7B735FA6FB735E2 /* HostedViewSupport.swift in Sources */,
 				F7EE14510305B3D7CC4E9C73 /* InvestigationAvailabilityTests.swift in Sources */,
@@ -2501,14 +2438,6 @@
 				D72B8A7738D5A6BBDEB91448 /* CLISocket.swift in Sources */,
 				0EDD39F82582A63EDC911EC0 /* CLIWriteArguments.swift in Sources */,
 				8A20EEE31A24017A2D18A13C /* main.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		D5CB77BD73760725C3537C56 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				9CE78D9F0D539E9537A36D2B /* GitHubServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2739,7 +2668,6 @@
 				B4E63FC68686DCDAB2782E79 /* SavedQueryStore.swift in Sources */,
 				E526B1EAFAE16ECBE335DDA8 /* SemanticDeduplicator.swift in Sources */,
 				C3370D519F635F86E1AE6D48 /* SessionRecorder.swift in Sources */,
-				33897900D585D5DBB7E0052E /* SessionTracking.swift in Sources */,
 				76DB0E2003276DC0858F971F /* SettingsSearchCorpus.swift in Sources */,
 				60E421D5A3C1DE1D46081FC3 /* SettingsValueControls.swift in Sources */,
 				17DEA78DD543BA896AEF32BE /* SettingsView.swift in Sources */,
@@ -2795,11 +2723,6 @@
 			isa = PBXTargetDependency;
 			target = 5B2C28C1B51257ADB513E107 /* VerdiFixtureApp */;
 			targetProxy = B042F35EA60C4842D10FF72A /* PBXContainerItemProxy */;
-		};
-		A624FF04AED0E97A3888CC32 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 04C158E926FF50FF5A7A7921 /* VerdiCore */;
-			targetProxy = A008408340F8F9762DED5954 /* PBXContainerItemProxy */;
 		};
 		BE91360398EC342041784481 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2916,40 +2839,6 @@
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
-		};
-		2CD1735177B04BF7BDE6D3B8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "";
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.verdi.app.integration-tests";
-				SDKROOT = macosx;
-				TEST_HOST = "";
-			};
-			name = Debug;
-		};
-		3C78C6FAB6DF5CCF54345915 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "";
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.verdi.app.integration-tests";
-				SDKROOT = macosx;
-				TEST_HOST = "";
-			};
-			name = Release;
 		};
 		55B966DE49731CF8BD65F840 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -3254,15 +3143,6 @@
 			buildConfigurations = (
 				804800D26F0F66940F34F483 /* Debug */,
 				B6DFE0D98568560F2E8C01BA /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		77FBBF3096EAFF07AD2C6FD6 /* Build configuration list for PBXNativeTarget "VerdiIntegrationTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2CD1735177B04BF7BDE6D3B8 /* Debug */,
-				3C78C6FAB6DF5CCF54345915 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

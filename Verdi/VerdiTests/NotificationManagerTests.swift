@@ -28,15 +28,11 @@ struct NotificationManagerTests {
         try await manager.sendTestQueryReminder(for: daily)
         manager.sendPRReviewStartedNotification(prNumber: "41", prTitle: "Started")
         manager.sendPRReviewCompletedNotification(prNumber: "42", prTitle: "Completed", repoPath: "owner/repo")
-        manager.sendNeedsReviewNotification(
-            prNumber: "43", prTitle: "Needs review", repoPath: "owner/repo",
-            prURL: URL(string: "https://example.test/pull/43")!, title: nil, body: "Needs you"
-        )
         manager.sendWatcherSummaryNotification(title: "Watcher", body: "One update")
         manager.sendPRReviewFailedNotification(prNumber: "44", error: "Fixture failure")
 
         let requests = center.requests
-        #expect(requests.count == 8)
+        #expect(requests.count == 7)
         let dailyRequest = try #require(requests.first { $0.identifier == "query-reminder-\(queryID.uuidString)" })
         let dailyTrigger = try #require(dailyRequest.trigger as? UNCalendarNotificationTrigger)
         #expect(dailyTrigger.repeats)
@@ -54,8 +50,6 @@ struct NotificationManagerTests {
         let completed = try #require(requests.first { $0.identifier.hasPrefix("pr-review-completed-42-") })
         #expect(completed.content.userInfo["prTitle"] as? String == "Completed")
         #expect(completed.content.userInfo["repoPath"] as? String == "owner/repo")
-        let needsReview = try #require(requests.first { $0.identifier.hasPrefix("needs-review-43-") })
-        #expect(needsReview.content.userInfo["prURL"] as? String == "https://example.test/pull/43")
         let summary = try #require(requests.first { $0.identifier.hasPrefix("watcher-summary-") })
         #expect(summary.content.userInfo["open"] as? String == "activity")
         let failed = try #require(requests.first { $0.identifier.hasPrefix("pr-review-failed-44-") })
@@ -68,22 +62,19 @@ struct NotificationManagerTests {
         #expect(await manager.isQueryReminderScheduled(for: queryID) == false)
     }
 
-    @Test("Authorization denial is surfaced and bulk cancellation reaches the injected client")
-    func authorizationDenialAndBulkCancellation() async {
+    @Test("Authorization denial is surfaced")
+    func authorizationDenial() async {
         let center = CapturingNotificationCenter(authorizationGranted: false, authorizationStatus: .denied)
         let manager = NotificationManager(notificationCenter: center)
 
         #expect(await manager.requestAuthorization() == false)
         #expect(await manager.checkAuthorizationStatus() == .denied)
-        manager.cancelAllNotifications()
-        #expect(center.removeAllCount == 1)
     }
 
     private final class CapturingNotificationCenter: NotificationCenterClient, @unchecked Sendable {
         private let lock = NSLock()
         private var storedRequests: [UNNotificationRequest] = []
         private var storedRemovedIdentifiers: [String] = []
-        private var storedRemoveAllCount = 0
         let authorizationGranted: Bool
         let authorizationStatusValue: UNAuthorizationStatus
 
@@ -97,9 +88,6 @@ struct NotificationManagerTests {
         }
         var removedIdentifiers: [String] {
             lock.withLock { storedRemovedIdentifiers }
-        }
-        var removeAllCount: Int {
-            lock.withLock { storedRemoveAllCount }
         }
 
         func setDelegate(_ delegate: UNUserNotificationCenterDelegate?) {}
@@ -119,13 +107,6 @@ struct NotificationManagerTests {
             lock.withLock {
                 storedRemovedIdentifiers.append(contentsOf: identifiers)
                 storedRequests.removeAll { identifiers.contains($0.identifier) }
-            }
-        }
-
-        func removeAllPendingNotificationRequests() {
-            lock.withLock {
-                storedRemoveAllCount += 1
-                storedRequests.removeAll()
             }
         }
 

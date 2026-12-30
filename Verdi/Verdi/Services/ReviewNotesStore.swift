@@ -77,11 +77,6 @@ final class ReviewNotesStore {
         save()
     }
 
-    func replaceAll(_ notes: [ReviewNote]) {
-        all = notes
-        save()
-    }
-
     // MARK: Merging
 
     /// Fold incoming notes in: unseen ones are added, known ones win on `updatedAt`. A tombstone

@@ -183,11 +183,10 @@ struct PRReviewProviderTests {
     @Suite("Claude Code Provider")
     struct ClaudeCodeProviderTests {
 
-        @Test("Has correct name and icon")
+        @Test("Has correct name and executable")
         func hasCorrectProperties() {
             let provider = ClaudeCodeProvider()
             #expect(provider.name == "Claude Code")
-            #expect(provider.icon == "brain.head.profile")
             #expect(provider.executableName == "claude")
         }
 
@@ -860,11 +859,10 @@ struct PRReviewProviderTests {
             #expect(ClaudeCodeProvider().fallbackModels(for: request, after: OrchestratorError.providerReportedError("Model not available")).isEmpty)
         }
 
-        @Test("Has correct name and icon")
+        @Test("Has correct name and executable")
         func hasCorrectProperties() {
             let provider = CodexProvider()
             #expect(provider.name == "Codex CLI")
-            #expect(provider.icon == "terminal")
             #expect(provider.executableName == "codex")
         }
 
@@ -1202,7 +1200,6 @@ struct PRReviewProviderTests {
         func hasCorrectProperties() {
             let provider = CustomProvider(customCommand: "test", customArguments: "")
             #expect(provider.name == "Custom Command")
-            #expect(provider.icon == "command")
         }
     }
 

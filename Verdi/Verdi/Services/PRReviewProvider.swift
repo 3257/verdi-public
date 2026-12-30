@@ -23,12 +23,6 @@ protocol PRReviewProvider: Sendable {
     /// Display name for the provider
     var name: String { get }
 
-    /// Icon name (SF Symbol) for the provider
-    var icon: String { get }
-
-    /// Description of the provider
-    var description: String { get }
-
     /// Check if the provider's CLI tool is available
     var isAvailable: Bool { get }
 
@@ -483,13 +477,6 @@ final class PRReviewProviderManager {
     /// Check if the current provider is available
     var isCurrentProviderAvailable: Bool {
         currentProvider.isAvailable
-    }
-
-    /// Get availability status for all providers
-    var providerStatuses: [(type: PRReviewProviderType, isAvailable: Bool)] {
-        PRReviewProviderType.allCases.map { type in
-            (type, provider(for: type).isAvailable)
-        }
     }
 
     // MARK: - Persistence

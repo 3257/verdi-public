@@ -190,18 +190,4 @@ final class SavedQueryStore {
     func reload() {
         loadQueries()
     }
-
-    /// Reschedule all reminders (call on app launch)
-    func rescheduleAllReminders() {
-        guard let reminders else { return }
-        Task {
-            for query in savedQueries where query.reminderEnabled {
-                do {
-                    try await reminders.scheduleQueryReminder(for: query)
-                } catch {
-                    Logger.error("SavedQueryStore", "Failed to reschedule reminder", error: error, context: ["query": query.name])
-                }
-            }
-        }
-    }
 }

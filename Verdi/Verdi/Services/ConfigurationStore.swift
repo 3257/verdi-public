@@ -123,10 +123,6 @@ final class ConfigurationStore {
         repositories.filter(\.isEnabled)
     }
 
-    func repositories(withTag tag: String) -> [ConfiguredRepository] {
-        repositories.filter { $0.tags.contains(tag) }
-    }
-
     /// Get a repository by its repoPath (owner/name format)
     func repository(forPath path: String) -> ConfiguredRepository? {
         repositories.first { $0.repoPath == path }
