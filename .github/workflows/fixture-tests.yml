@@ -19,9 +19,9 @@ env:
 
 jobs:
   build-fixture:
-    name: Build fixture app
+    name: Build fixture app and run scenarios
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -48,87 +48,56 @@ jobs:
             -quiet \
             build
 
-      - name: Pack fixture app
+      # Every scenario runs in this job, because each one takes seconds and a macOS runner can take
+      # minutes to become free.
+      - name: Run scenarios
         run: |
-          tar -czf fixture-app.tgz -C Verdi/.derivedData/Build/Products/Debug VerdiFixture.app
-
-      - name: Upload fixture app
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: fixture-app
-          path: fixture-app.tgz
-          retention-days: 1
-
-  fixture-scenario:
-    name: Scenario ${{ matrix.scenario }}
-    runs-on: macos-latest
-    timeout-minutes: 15
-    needs: build-fixture
-    strategy:
-      fail-fast: false
-      matrix:
-        scenario: [main-smoke, provider-smoke, saved-query-lifecycle, involvement-and-drafts, finding-editing, notes-lifecycle, review-presets, investigation-smoke]
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download fixture app
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: fixture-app
-
-      - name: Unpack fixture app
-        run: |
-          mkdir -p Verdi/.derivedData/Build/Products/Debug
-          tar -xzf fixture-app.tgz -C Verdi/.derivedData/Build/Products/Debug
-
-      - name: Generate fixture data
-        run: |
-          python3 scripts/generate_fixtures.py \
-            --output-dir artifacts/fixtures/${{ matrix.scenario }} \
-            --scenario ${{ matrix.scenario }}
+          set -uo pipefail
+          app="Verdi/.derivedData/Build/Products/Debug/VerdiFixture.app/Contents/MacOS/VerdiFixture"
+          failed=""
           mkdir -p artifacts/ui-tour
-          mkdir -p artifacts/fixtures/${{ matrix.scenario }}/screenshots
-
-      - name: Run scenario
-        run: |
-          set -o pipefail
-          cd Verdi
-          ./.derivedData/Build/Products/Debug/VerdiFixture.app/Contents/MacOS/VerdiFixture \
-            --ui-fixture ${{ matrix.scenario }} \
-            --ui-fixture-root ../artifacts/fixtures \
-            --ui-evidence ../artifacts/ui-tour/operations-${{ matrix.scenario }}.jsonl \
-            2>&1 | tee ../artifacts/ui-tour/${{ matrix.scenario }}.log
-
-      - name: Validate fixture evidence
-        if: always()
-        run: |
-          python3 scripts/validate_fixture_evidence.py \
-            --evidence artifacts/ui-tour/operations-${{ matrix.scenario }}.jsonl \
-            --scenario-checks \
-            --screenshot-root artifacts/fixtures/${{ matrix.scenario }} \
-            --manifest docs/testing/evidence-manifests/${{ matrix.scenario }}.json
-          echo "Evidence validation passed for ${{ matrix.scenario }}"
-
-      - name: Assemble scenario evidence
-        if: always()
-        run: |
-          scenario_dir="artifacts/ci-evidence/${{ matrix.scenario }}"
-          mkdir -p "$scenario_dir/screenshots"
-          evidence="artifacts/ui-tour/operations-${{ matrix.scenario }}.jsonl"
-          log="artifacts/ui-tour/${{ matrix.scenario }}.log"
-          [[ ! -f "$evidence" ]] || cp "$evidence" "$scenario_dir/"
-          [[ ! -f "$log" ]] || cp "$log" "$scenario_dir/"
-          screenshots="artifacts/fixtures/${{ matrix.scenario }}/screenshots"
-          [[ ! -d "$screenshots" ]] || cp -R "$screenshots/." "$scenario_dir/screenshots/"
+          for scenario in $SCENARIOS; do
+            echo "::group::$scenario"
+            fixtures="artifacts/fixtures/$scenario"
+            evidence="artifacts/ui-tour/operations-$scenario.jsonl"
+            log="artifacts/ui-tour/$scenario.log"
+            result="artifacts/ci-evidence/$scenario"
+            mkdir -p "$fixtures/screenshots" "$result/screenshots"
+            # The scenarios share one settings domain. Clear it, so that none depends on an earlier one.
+            defaults delete com.verdi.fixture 2>/dev/null || true
+            ok=true
+            python3 scripts/generate_fixtures.py --output-dir "$fixtures" --scenario "$scenario" || ok=false
+            # macOS has no timeout command. The alarm stops a scenario that hangs.
+            perl -e 'alarm shift; exec @ARGV or die "cannot start: $!"' 120 "$app" \
+              --ui-fixture "$scenario" \
+              --ui-fixture-root "$PWD/artifacts/fixtures" \
+              --ui-evidence "$PWD/$evidence" \
+              2>&1 | tee "$log" || ok=false
+            python3 scripts/validate_fixture_evidence.py \
+              --evidence "$evidence" \
+              --scenario-checks \
+              --screenshot-root "$fixtures" \
+              --manifest "docs/testing/evidence-manifests/$scenario.json" || ok=false
+            [[ ! -f "$evidence" ]] || cp "$evidence" "$result/"
+            [[ ! -f "$log" ]] || cp "$log" "$result/"
+            cp -R "$fixtures/screenshots/." "$result/screenshots/"
+            echo "::endgroup::"
+            if $ok; then
+              echo "- $scenario: passed" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $scenario: **failed**" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::Scenario $scenario failed"
+              failed="$failed $scenario"
+            fi
+          done
+          [[ -z "$failed" ]]
 
       - name: Upload scenario evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fixture-evidence-${{ matrix.scenario }}
-          path: artifacts/ci-evidence/${{ matrix.scenario }}/
+          name: fixture-evidence
+          path: artifacts/ci-evidence/
           retention-days: 7
 
   manifest-check:
@@ -147,7 +116,7 @@ jobs:
     name: Build evidence galleries
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: fixture-scenario
+    needs: build-fixture
     if: always()
 
     steps:
@@ -157,7 +126,8 @@ jobs:
       - name: Download all scenario evidence
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: fixture-evidence-*
+          pattern: fixture-evidence
+          merge-multiple: true
           path: evidence
 
       - name: Generate HTML galleries
@@ -165,7 +135,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ui-tour
           for scenario in $SCENARIOS; do
-            scenario_dir="evidence/fixture-evidence-${scenario}"
+            scenario_dir="evidence/${scenario}"
             evidence_file="$scenario_dir/operations-${scenario}.jsonl"
             screenshots_dir="$scenario_dir/screenshots"
             if [[ -f "$evidence_file" ]]; then
