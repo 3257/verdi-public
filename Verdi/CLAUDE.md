@@ -46,7 +46,7 @@ open Verdi/.derivedData/Build/Products/Debug/Verdi.app
 ### Requirements
 
 - macOS 14.0+
-- Xcode with Swift 6 language mode (all targets use it). Verified locally with Xcode 26.3 and 27.2; CI uses the `macos-latest` runner
+- Xcode with Swift 6 language mode (all targets use it). Verified locally with Xcode 27.2; CI uses the `macos-latest` runner
 - [GitHub CLI](https://cli.github.com/) — required for all GitHub operations
 - [Claude Code](https://claude.com/claude-code) 2.x (default provider) — relies on `--output-format stream-json`, `--model`, `--tools`
 - An AI review provider: Claude Code, [Codex CLI](https://github.com/openai/codex), or a custom CLI tool
