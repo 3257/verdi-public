@@ -6,6 +6,8 @@ The app and its Xcode project live in `Verdi/`. `VerdiCore` contains shared prod
 
 The Xcode project is generated from `Verdi/project.yml` with XcodeGen. Edit the YAML and regenerate; do not hand-edit the project file.
 
+See also the [release notes](../RELEASE_NOTES.md) and the [provider model catalog](model-catalog.md), which says how to maintain the list of models.
+
 Package versions are pinned in `Verdi/Verdi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`. It is the only tracked file in that folder. When you update a package, commit the changed file.
 
 ## Build
